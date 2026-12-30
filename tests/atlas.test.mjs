@@ -53,6 +53,14 @@ for (const [year, lng, lat, name] of [
   [1914, 37.6, 55.7, /Russian Empire/], [1950, 37.6, 55.7, /Soviet/], [1943, -19, 65, /^Iceland$/], [1900, -19, 65, /^Iceland$/], [1950, -19, 65, /^Iceland$/],
   [2024, 43.4, -11.7, /^Comoros$/], [2024, 12.45, 43.94, /^San Marino$/], [2020, 30, 5, /South Sudan/], [1995, 14.4, 50.1, /Czech/]
 ]) assert.match(holder(year, lng, lat) || 'nobody', name, `${year} at ${lng}, ${lat}`);
+// Crimea is Ukraine's in every year since independence. The source's 2024 record says otherwise.
+for (let year = 1991; year <= ATLAS_END; year++) {
+  for (const [lng, lat, place] of [[34.1, 45, 'Simferopol'], [33.6, 44.65, 'Sevastopol'], [36, 45.3, 'Kerch'], [36.6, 45.38, 'the Kerch cape'], [34.74, 45.88, 'the Syvash shore']]) {
+    assert.equal(holder(year, lng, lat), 'Ukraine', `${place} in ${year}`);
+  }
+  // The far shore of the Kerch Strait is Russia's.
+  for (const [lng, lat] of [[36.65, 45.13], [36.68, 45.35]]) assert.equal(holder(year, lng, lat), 'Russian Federation', `Taman in ${year}`);
+}
 // The source gives Germany parts of North Holland, Friesland and the southwest
 // delta from 1936. The occupation began in May 1940.
 for (const [lng, lat] of [[5, 52.85], [5.05, 52.75], [4.8, 52.8], [5.32, 53.024], [3.99, 51.71], [4.54, 51.75]]) {

@@ -130,7 +130,8 @@ export default function Support({ path }) {
             <h3>Reading the borders with care</h3>
             <ul>
               {ATLAS_LIMITS.map((text) => <li key={text}>{text}</li>)}
-              <li>Disputed territories are drawn as the source records them. That is not a view on who they belong to.</li>
+              <li>Crimea is shown as part of Ukraine, as UN General Assembly Resolution 68/262 affirms.</li>
+              <li>Other disputed territories are drawn as the source records them. That is not a view on who they belong to.</li>
             </ul>
             <p>
               Sources, licences and the changes made to them are on
