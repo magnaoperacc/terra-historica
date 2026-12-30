@@ -1,5 +1,5 @@
 {
-  "about": "Land a state held by treaty, charter or statute that Cliopatria leaves blank because it maps effective control. Each claim fills only land no polity in the source holds that year; it never takes land from one. Outlines are present-day Natural Earth states, provinces and countries, cut by the generalized lines below. Years are inclusive. Joint, contested or unbounded claims are left blank: the Oregon Country 1818-1845, French Louisiana before 1763, Patagonia before 1881, Xinjiang 1864-1877, and African spheres of influence before occupation.",
+  "about": "Land a state held by treaty, charter or statute that Cliopatria leaves blank because it maps effective control. Each claim fills only land no polity in the source holds that year; it never takes land from one. An addition does take it: it is land the source draws only roughly as its owner's. Outlines are present-day Natural Earth states, provinces and countries, cut by the generalized lines below. Years are inclusive. Joint, contested or unbounded claims are left blank: the Oregon Country 1818-1845, French Louisiana before 1763, Patagonia before 1881, Xinjiang 1864-1877, and African spheres of influence before occupation.",
   "lines": {
     "purchase": {
       "about": "The Louisiana Purchase, with its western edge as settled in 1819: Sabine, Red River, 100 W, Arkansas River, then the continental divide to 49 N.",
@@ -19,6 +19,10 @@
     "rupert_canada": ["CA-ON","CA-QC","CA-NL","CA-MB","CA-SK","CA-AB","CA-NU","CA-NT"],
     "prairie_north": ["CA-MB","CA-SK","CA-AB","CA-YT"]
   },
+  "additions": [
+    { "id": "crimea", "from": 1991, "into": "Ukraine", "codes": ["UA-43", "UA-40"],
+      "basis": "UN General Assembly Resolution 68/262. The source's outline of Ukraine stops short of the Kerch cape, which left it to Russia, and of the eastern Syvash shore. Crimea and Sevastopol are joined to it whole." }
+  ],
   "claims": [
     { "id": "british-ruperts-land", "from": 1713, "to": 1820, "into": ["British Colonial Empire"],
       "areas": [{ "set": "rupert_canada", "inside": "ruperts" }],

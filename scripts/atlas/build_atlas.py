@@ -340,7 +340,16 @@ def main():
                      'wiki': name.replace(' ', '_'), 'member': '', 'g': snapped(seaward(areal(shape(f['geometry'])), land))})
     rows = split_possessions(rows, territories['splits']['rules'])
     print(len(rows), 'rows', flush=True)
-    claims, state_steps = legal_extents(territories, json.loads(Path(args.areas).read_text())['features'])
+    areas = json.loads(Path(args.areas).read_text())['features']
+    claims, state_steps = legal_extents(territories, areas)
+    # Land the source draws only roughly as its owner's. The larger neighbour
+    # gives way to it, as it does wherever two outlines overlap.
+    for a in territories['additions']:
+        g = seaward(union_all([areal(shape(f['geometry'])) for f in areas if f['properties']['code'] in a['codes']]), land)
+        for r in rows:
+            if r['name'] == a['into'] and r['to'] >= a['from']:
+                r['area'] += km2_of(minus(overlap(g, land), r['g']))
+                r['g'] = snapped(union([r['g'], g]))
 
     covered = union_all([r['g'] for r in rows])
     parts = tiled(covered)

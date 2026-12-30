@@ -55,7 +55,7 @@ for (const [year, lng, lat, name] of [
 ]) assert.match(holder(year, lng, lat) || 'nobody', name, `${year} at ${lng}, ${lat}`);
 // Crimea is Ukraine's in every year since independence. The source's 2024 record says otherwise.
 for (let year = 1991; year <= ATLAS_END; year++) {
-  for (const [lng, lat, place] of [[34.1, 45, 'Simferopol'], [33.6, 44.65, 'Sevastopol'], [36, 45.3, 'Kerch']]) {
+  for (const [lng, lat, place] of [[34.1, 45, 'Simferopol'], [33.6, 44.65, 'Sevastopol'], [36, 45.3, 'Kerch'], [36.6, 45.38, 'the Kerch cape'], [34.74, 45.88, 'the Syvash shore']]) {
     assert.equal(holder(year, lng, lat), 'Ukraine', `${place} in ${year}`);
   }
 }

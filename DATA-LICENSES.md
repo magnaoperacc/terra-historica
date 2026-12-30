@@ -20,7 +20,7 @@ Changes made here:
 - Land held by treaty, charter or statute that the source leaves blank, such as the American West and Rupert's Land, is given to its owner. `data/atlas/territories.json` lists each case with its legal basis. The outlines are present-day Natural Earth ones, cut by a few generalized lines drawn for this project. No other historical boundary data was used.
 - Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.
 - Every shoreline, of the sea and of lakes, is Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
-- Crimea and Sevastopol are shown as Ukraine's in 2024 through 2026, as in the source's 2023 record. The source's 2024 record gives them to Russia.
+- Crimea and Sevastopol are shown as Ukraine's in 2024 through 2026, as in the source's 2023 record. The source's 2024 record gives them to Russia. From 1991 their outline is Natural Earth's, because the source's leaves the Kerch cape to Russia.
 - Some dates and names are corrected. `data/atlas/corrections.json` lists each date change with its evidence, and `data/atlas/polity-rules.json` holds the names.
 - Each polity's form of state and dependency are added by the rules in `data/atlas/polity-rules.json`. They are this project's reading, not the source's.
 - Thirteen states and territories the source leaves out or files under another country are added from Natural Earth: Comoros, Iceland, Kiribati, Liechtenstein, the Maldives, the Marshall Islands, Namibia (as South West Africa), Nauru, Samoa, San Marino, Tonga, Tuvalu and Vatican City.
