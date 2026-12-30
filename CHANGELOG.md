@@ -2,6 +2,22 @@
 
 What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
+## December 30, 2026
+
+### Added
+
+- **Ask an assistant for any year.** Terra Historica is part of the new Terra Suite MCP. Claude and other AI assistants can make maps of any year from 0 AD to 2026, look up states and empires, change a map you shared, and export images, animations and files. Connect them to `https://terracognita.magnaopera.cc/mcp`. Setup is in the [MCP documentation](https://terracognita.magnaopera.cc/docs/mcp).
+- A history map opens beside the chat where the assistant supports it.
+
+### Changed
+
+- `https://terrahistorica.magnaopera.cc/mcp` now reaches the Terra Suite MCP. It was a separate server that could not use the atlas. Maps it already made still open. Remove the connector and add it again to get the new tools.
+
+### Fixed
+
+- In animations, the outline of a state in focus follows its borders from year to year. It stayed at the borders of the year on screen before.
+- The Support page no longer runs off the side of the screen on phones.
+
 ## December 29, 2026
 
 The first version. It is built on [Terra Cognita](https://github.com/magnaoperacc/terra-cognita) and has everything Terra Cognita had on this date. Its [change log](https://github.com/magnaoperacc/terra-cognita/blob/main/CHANGELOG.md) covers the work before this.

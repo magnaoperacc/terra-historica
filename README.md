@@ -23,7 +23,7 @@ npm run verify:offline
 - `npm run prepare:hero` regenerates the landing page's coarse land outline (`src/site/hero-land.json`) and the borders it plays over it (`src/site/hero-borders.json`, cut from `preview.json`). Run it after rebuilding the atlas.
 - Hosted deployments must rewrite unknown paths to `index.html`. If they cannot, use `?p=/about`-style routing.
 - The single-file offline build is written to `dist-offline/Terra Historica (offline).html` and opens directly into the workspace. Only `npm run build:offline` makes it. The hosted app has no button that downloads the workspace; its **Download interactive map** button saves one view-only map.
-- `npm run build` also writes `dist/mcp-data/`, which the MCP server reads. To run the server locally, build, then `npx wrangler dev`. Share links need it too: `npm run dev` and `npm start` have nowhere to save maps.
+- `npm run build` also writes `dist/mcp-data/atlas.json`, which the Worker reads to make maps for the MCP server. To run the Worker locally, build, then `npx wrangler dev`. Share links need it too: `npm run dev` and `npm start` have nowhere to save maps.
 - `npm run build` also writes `dist/viewer-shell.html`, which that button needs. Deploy the whole of `dist/`.
 
 ## Deploy
@@ -56,7 +56,7 @@ The first deployment creates the subdomain with its DNS record and certificate, 
 - Share links are short: the map is saved on the server and the link carries its id. It includes the area of focus and the year on screen. They carry only the destination on screen, and not the camera: zoom, pan, and globe position start fresh for the recipient unless a focus frames them. View-only links hide editing controls but are an interface restriction, not encryption.
 - A shared timeline is interactive by default — the dock opens on arrival and the recipient can play, scrub, set the frame rate, and toggle the value labels — or the sharer can withhold the controls and hand over one year. A view-only link always locks the data, the measure shown, its color scale, the projection, the map colors, and the layers.
 - Interactive map export: one view-only HTML file holding the current map, its data, and the geography it needs, which opens anywhere without a connection on the view it was left on. Its viewer can also change the projection, layers, and measure, which a view-only link locks.
-- An MCP server at `/mcp`, so Claude and other AI assistants can make maps from the user's data or a World Bank measure and hand back a short link. No account is needed.
+- History maps through the Terra Suite MCP, so Claude and other AI assistants can map any year from 0 AD to 2026, look up states, change maps and export files. No account is needed. The server is in [Terra Cognita](https://github.com/magnaoperacc/terra-cognita), at `https://terracognita.magnaopera.cc/mcp`, and `/mcp` here passes requests on to it. Setup and the tool reference are at [`/docs/mcp`](https://terracognita.magnaopera.cc/docs/mcp) there.
 - Hosted pages: `/`, `/app`, `/about`, and `/support`, plus the password-protected `/admin`. The workspace links to `/support`. The hash is reserved for share links.
 
 ## Code map
@@ -74,7 +74,7 @@ The first deployment creates the subdomain with its DNS record and certificate, 
 | Sharing and export | `src/share.js`, `src/savedMap.js`, `src/exporter.js`, `src/htmlExport.js`, `src/exportedMap.js` |
 | Geography | `src/geo.js`, `public/data/`, `scripts/prepare-geography.mjs` |
 | Admin and feature flags | `server/`, `src/features.js`, `src/featureFlagDefinitions.js` |
-| MCP server and saved maps | `worker/`, `scripts/mcp-data.mjs`, `wrangler.jsonc`, `src/savedMap.js` |
+| History maps for the Terra Suite MCP, and saved maps | `worker/` (`worker/history.js` builds them), `scripts/mcp-data.mjs`, `wrangler.jsonc`, `src/savedMap.js` |
 | Country names and codes | `src/regionNames.js`, `buildMatcher` in `src/parsers.js` |
 | Site and routing | `src/Root.jsx`, `src/router.js`, `src/site/` |
 | Brand and theme | `src/brand/`, `src/site/Brand.jsx`, `src/palette.js`, `src/favicon.js` |
@@ -104,11 +104,13 @@ Preserve these when extending the app:
 - Web geography is lazy-loaded; the offline builder gzip/base64-embeds it. Preserve zero external runtime assets, including fonts.
 - Share payloads are backward compatible and stay at `v: 1`. New fields are omitted when empty, so an older saved map decodes to the behavior it always had: missing `viewOnly` means editable, missing `focus` means no focus, missing `frameIndex` means the first year. Hash changes must also be handled after initial load.
 - A view-only map is never written to storage: `persist` skips it, so the visitor's own project survives and the next link opens without a prompt. `keepViewedCopy` turns it into a project, a new one if the current one has work in it.
-- A saved map (`/app#m=<id>`) is written once and never changed; copying a changed map, or `update_map`, saves a new one. It is kept for at least a year after it was last opened. `decodeState` validates it on opening, as it does an exported map. For a map made by an assistant, the request is stored beside it for later edits, and never served.
+- A saved map (`/app#m=<id>`) is written once and never changed; copying a changed map, or `update_map`, saves a new one. It is kept for at least a year after it was last opened. `decodeState` validates it on opening, as it does an exported map. `update_history_map` reads the settings back from the saved map, so nothing else is stored.
 - Anyone can call `POST /api/maps`, so `worker/maps.js` accepts only same-origin requests, limits size, rate and total (see [Limits on cost and abuse](#limits-on-cost-and-abuse)), and checks that the body unpacks to a map. `maps.js`, `budget.js` and `caller.js` are kept in step with the copies in Terra Cognita and Terra Altera.
 - Links that carried the whole map (`#d=`) were removed. The app only says that they no longer work.
 - The Worker runs only for `/mcp`, `/api/maps` and `/api/maps/*`. Everything else must stay a static asset, which costs nothing and keeps working if the Worker's daily limit is reached.
-- The MCP server builds maps with the app's own importer and coloring code. It reads small prebuilt indexes instead of geography, because parsing the full files takes over half a second of CPU per request.
+- The Terra Suite MCP server is Terra Cognita's Worker. It calls `HistoryMaps` in `worker/index.js` through a service binding, and `/mcp` here goes back to it through the `SUITE` binding. A deploy of Terra Cognita fails if this entrypoint is missing, so deploy this repository first when both change, and never rename it here alone.
+- `worker/history.js` uses the app's own atlas code on `dist/mcp-data/atlas.json`, which has the states of every year without their shapes. The shapes are 14 MB, too much to read on every request. A display setting added to the app needs a field in Terra Cognita's `worker/historyTools.js` and a line in `worker/history.js`.
+- Terra Cognita makes files for assistants by opening `/app?export=1` here in a browser and calling `window.__TC_EXPORTER__` from `src/exportService.js`. The map beside the chat loads `viewer-shell.html` and `/data/` from another origin, so those and `GET /api/maps/<id>` must keep `Access-Control-Allow-Origin: *`.
 - `buildMatcher(regions, ids)` needs the whole region column to place a subdivision name that two countries share. Never pass it a guess: an unmatched name is reported to the user, a wrong match is not.
 - Browser storage is reached only through `storage()` in `src/exportedMap.js`. Every `file://` page shares one localStorage, so an exported map that read or wrote it directly would reach the projects of whoever opened it.
 - An exported map is the app's own single-file build with the map injected ahead of it. `npm run build` writes that shell to `dist/viewer-shell.html` and it must be deployed with the rest of `dist/`; the offline build embeds it. The file holds one detail level, so nothing may load geography before the embedded map has been opened.
@@ -137,13 +139,12 @@ Saving a map and the MCP server need no account, and Cloudflare bills for use wi
 | Limit | Value | Where |
 | --- | --- | --- |
 | Requests to `/api/` and `/mcp` | 100 per address per 10 seconds, on all magnaopera.cc sites together | Cloudflare dashboard, magnaopera.cc, Security rules. Refused before the Worker runs, so not billed |
-| Maps saved | 20 per address per minute; 300 for each address Claude uses | `wrangler.jsonc` |
+| Maps saved | 20 per address per minute. Assistants' maps are counted by Terra Cognita | `wrangler.jsonc` |
 | Maps opened | 300 per address per minute | `wrangler.jsonc` |
-| MCP requests | 120 per address per minute; 600 for each address Claude uses | `wrangler.jsonc` |
+| MCP requests | 120 per address per minute; 600 for each address Claude uses | `wrangler.jsonc` in Terra Cognita |
 | CPU time | 3 seconds per request | `wrangler.jsonc` |
 | Maps saved each day | 100 maps or 40 MB per address, 3,000 maps or 250 MB for everyone, with a separate allowance of that size for Claude | `worker/budget.js` |
 | Everything saved | 10 GB, about $5 a month | `worker/budget.js` |
-| One MCP request | 5 tool calls, 1 MB of CSV, 300 columns | `worker/server.js`, `worker/buildMap.js` |
 
 - The per-minute limits are approximate and count separately in each Cloudflare location. `SaveBudget`, a Durable Object, is the one exact count. Without its `BUDGET` binding, saving is off.
 - When a daily or total limit is reached, nobody can save until it frees up, but saved maps still open. The Worker logs `Save refused` with the reason. To allow more, raise the number in `worker/budget.js`.
@@ -216,7 +217,7 @@ The intentional exception is `src/palette.js`. WebGL materials, SVG attributes, 
 
 ## Tests
 
-`npm test` runs every `tests/*.test.mjs` suite: the historical atlas, searchable dropdowns, World Bank data, workspace destinations, country insights, region names, the MCP server through a real client, the admin server, feature flags, pixel maps, choropleths, timelines, labels, focus, the landing globe, geography, globe geometry, CSV parsing, store persistence/history/projects, share validation, view-only locks, interactive HTML export, and region picking. The geometry suite checks area, world coverage, shared-edge subdivision, layer placement, border alignment, lakes, and open-water spill. Run the complete command set above after changes affecting data, rendering, export, branding, or offline packaging.
+`npm test` runs every `tests/*.test.mjs` suite: the historical atlas, searchable dropdowns, World Bank data, workspace destinations, country insights, region names, history maps for the MCP server, the admin server, feature flags, pixel maps, choropleths, timelines, labels, focus, the landing globe, geography, globe geometry, CSV parsing, store persistence/history/projects, share validation, view-only locks, interactive HTML export, and region picking. The geometry suite checks area, world coverage, shared-edge subdivision, layer placement, border alignment, lakes, and open-water spill. Run the complete command set above after changes affecting data, rendering, export, branding, or offline packaging.
 
 ## Password-protected admin portal
 
