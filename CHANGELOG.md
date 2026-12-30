@@ -7,7 +7,8 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 ### Fixed
 
 - Russia no longer stops at 180°. The Chukotka peninsula beyond it is Russian from 1778, and Wrangel Island is Soviet, then Russian, from 1926.
-- Land on the shores of large lakes, such as Great Bear, Ladoga, Onega, Baikal and the Aral Sea, is no longer blank, and stray border lines no longer cross their water.
+- Cape Dezhnev, the tip of Chukotka, is no longer drawn as part of Alaska.
+- Land on the shores of large lakes, such as Great Bear, Ladoga, Onega and Baikal, and land the Aral and Caspian Seas have left dry, is no longer blank, and stray border lines no longer cross their water.
 
 ## December 29, 2026
 

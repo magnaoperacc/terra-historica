@@ -268,9 +268,9 @@ class Shore:
         return mine
 
 
-def fill_lakes(resolved, by_year, lakes, shore):
+def fill_lakes(resolved, by_year, lakes, former, shore):
     """Give each lake the source cuts out to the shapes around it, year by year."""
-    groups = lake_groups(lakes)
+    groups = lake_groups(lakes) + [(f, box(*f.buffer(1).bounds)) for f in former]
     keys = list(resolved)
     tree = STRtree([resolved[k]['g'] for k in keys])
     near = {}
@@ -287,6 +287,9 @@ def fill_lakes(resolved, by_year, lakes, shore):
         frames[year] = [(i, tuple(ks)) for i, ks in there.items()]
         jobs.update(dict.fromkeys(frames[year]))
     grounds = [areal(union([overlap(shore.pieces[n], w) for n in shore.tree.query(w, predicate='intersects')])) for _, w in groups]
+    # A former lake is filled within its outline, wherever the gap runs on to.
+    for i, f in enumerate(former, len(groups) - len(former)):
+        grounds[i] = overlap(grounds[i], f)
 
     def work(job):
         i, ks = job
@@ -547,7 +550,7 @@ def main():
     lakes = [areal(shape(f['geometry'])) for f in json.loads(Path(args.lakes).read_text())['features']]
     shore = Shore(land, lakes, parts)
     former = [shape({'type': 'Polygon', 'coordinates': [v['ring']]}) for n, v in territories['former_lakes'].items() if n != 'about']
-    fill_lakes(resolved, by_year, [*lakes, *former], shore)
+    fill_lakes(resolved, by_year, lakes, former, shore)
     keys = sorted(resolved, key=repr)
     number = {k: n for n, k in enumerate(keys)}
     whole = {n: g for n, g in enumerate(spread(lambda k: shore.cut(resolved[k]['g']), keys)) if not g.is_empty}

@@ -12,7 +12,8 @@
   },
   "former_lakes": {
     "about": "Lakes the source cuts out at a greater extent than Natural Earth's. The land they left belongs to the states around them. Generalized outlines.",
-    "aral": { "about": "The Aral Sea before 1960.", "ring": [[57.9, 43.3], [61.3, 43.3], [61.9, 45.0], [61.9, 47.0], [58.9, 47.0], [57.9, 45.8], [57.9, 43.3]] }
+    "aral": { "about": "The Aral Sea before 1960.", "ring": [[57.9, 43.3], [61.3, 43.3], [61.9, 45.0], [61.9, 47.0], [58.9, 47.0], [57.9, 45.8], [57.9, 43.3]] },
+    "caspian_bays": { "about": "Dead Kultuk and Kaydak, bays of the northeast Caspian that have dried up.", "ring": [[52.6, 44.3], [54.5, 44.3], [54.5, 46.1], [52.6, 46.1], [52.6, 44.3]] }
   },
   "sets": {
     "east": ["US-ME","US-NH","US-VT","US-MA","US-RI","US-CT","US-NY","US-NJ","US-PA","US-DE","US-MD","US-DC","US-VA","US-WV","US-NC","US-SC","US-GA","US-KY","US-TN","US-OH","US-IN","US-IL","US-MI","US-WI","US-MN","US-MS","US-AL"],
@@ -126,7 +127,12 @@
       { "rows": "^German Empire$", "home": [[-10, 35, 60, 72]], "into": "German Pacific colonies" },
       { "rows": "^Kingdom of Belgium$", "home": [[2, 49, 7, 52]], "into": "Belgian Congo" },
       { "rows": "^Denmark(-Norway)?$", "carve": [[[-26, 62.8, -12, 67.5], "Iceland"], [[-75, 58, -10, 85], "Greenland"]] },
-      { "rows": "^Russian Empire$", "carve": [[[-170, 50, -128, 73], "Russian America"]] },
+      { "rows": "^Russian Empire$", "carve": [[[-170.5, 65.9, -169.5, 66.3], "Russian Empire"], [[-170, 50, -128, 73], "Russian America"]] },
+      { "about": "Cape Dezhnev, which the source draws as part of Alaska.", "rows": "^United States of America$", "from": 1868, "to": 1916, "carve": [[[-170.5, 65.9, -169.5, 66.3], "Russian Empire"]] },
+      { "about": "Cape Dezhnev, which the source draws as part of Alaska.", "rows": "^United States of America$", "from": 1917, "to": 1919, "carve": [[[-170.5, 65.9, -169.5, 66.3], "Russian Republic"]] },
+      { "about": "Cape Dezhnev, which the source draws as part of Alaska.", "rows": "^United States of America$", "from": 1920, "to": 1921, "carve": [[[-170.5, 65.9, -169.5, 66.3], "Republics of the Soviet Union"]] },
+      { "about": "Cape Dezhnev, which the source draws as part of Alaska.", "rows": "^United States of America$", "from": 1922, "to": 1990, "carve": [[[-170.5, 65.9, -169.5, 66.3], "Union of Soviet Socialist Republics"]] },
+      { "about": "Cape Dezhnev, which the source draws as part of Alaska.", "rows": "^United States of America$", "from": 1991, "carve": [[[-170.5, 65.9, -169.5, 66.3], "Russian Federation"]] },
       { "rows": "^Empire of Japan$", "from": 1895, "home": [[129.2, 30, 146, 45.7], [122, 24, 132, 30.5], [145, 43, 157, 51.5]], "into": "Japanese colonial empire" },
       { "rows": "^Commonwealth of Australia$", "carve": [[[140, -12, 161, 0], "Papua New Guinea"]] },
       { "rows": "^United States of America$", "from": 1940, "to": 1945, "carve": [[[-75, 58, -10, 85], "Greenland"]] },

@@ -72,12 +72,13 @@ for (const [year, lng, lat, expected] of [
 ]) if (!expected.test(owned(year, lng, lat))) wrong.push(`${year} at ${lng}, ${lat}: ${owned(year, lng, lat)}`);
 // The source stops Russia at 180° and leaves Wrangel Island out.
 for (const year of [1778, 1850, 1914, 1920, 1950, 1991, 2026]) if (!/^(Russia|Republics of the Soviet|Union of Soviet|Soviet)/.test(owned(year, -175, 67))) wrong.push(`Chukotka in ${year}: ${owned(year, -175, 67)}`);
+for (const year of [1850, 1900, 1918, 1921, 1950, 1991, 2026]) if (/America/.test(owned(year, -169.9, 66.05))) wrong.push(`Cape Dezhnev in ${year}: ${owned(year, -169.9, 66.05)}`);
 for (const lng of [-179, 179.4]) if (!/^Russia/.test(owned(2026, lng, 71.2))) wrong.push(`Wrangel Island at ${lng}: ${owned(2026, lng, 71.2)}`);
 // It cuts large lakes out by its own drawing, so land on their shores was blank.
 for (const [lng, lat, expected] of [
   [-121.15, 65.21, /^Canada/], [-121.88, 66.71, /^Canada/], [-112.56, 61.47, /^Canada/], [-97.04, 51.06, /^Canada/], [-88.53, 48.49, /^Canada/],
   [30.52, 60.5, /^Russia/], [34.22, 62.05, /^Russia/], [35.14, 62.98, /^Russia/], [27.55, 58.98, /^(Russia|Republic of Estonia|Estonia)/], [107.59, 53.65, /^Russia/],
-  [29.17, -5.86, /Tanzania|Congo|Burundi/], [34.03, -11.94, /Malawi/], [31.59, -1.88, /Tanzania/], [58.82, 44.35, /Uzbekistan/], [74.22, 46.52, /Kazakhstan/]
+  [29.17, -5.86, /Tanzania|Congo|Burundi/], [34.03, -11.94, /Malawi/], [31.59, -1.88, /Tanzania/], [58.82, 44.35, /Uzbekistan/], [74.22, 46.52, /Kazakhstan/], [53.33, 44.61, /Kazakhstan/], [54.09, 45.12, /Kazakhstan/], [52.94, 45.7, /Kazakhstan/]
 ]) if (!expected.test(owned(2026, lng, lat))) wrong.push(`lake shore at ${lng}, ${lat}: ${owned(2026, lng, lat)}`);
 assert.deepEqual(wrong, []);
 {
