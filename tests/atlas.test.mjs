@@ -26,7 +26,7 @@ for (const source of ATLAS_SOURCES) {
   assert.ok(licenses.includes(source.license.split(' v')[0]) || licenses.toLowerCase().includes(source.license.toLowerCase()), `${source.name} license`);
 }
 assert.equal(meta.source_sha256, sources.cliopatria.geojson_sha256, 'the atlas was built from the pinned Cliopatria release');
-assert.deepEqual(Object.keys(sources).sort(), ['cliopatria', 'natural_earth']);
+assert.deepEqual(Object.keys(sources).sort(), ['cliopatria', 'natural_earth', 'terrain_tiles']);
 const OTHER = /geacron|polity ?(5|iv|v)\b|cshapes|historical.basemaps|openhistoricalmap|euratlas/i;
 for (const name of [...packed, 'data/atlas/sources.json', 'data/atlas/corrections.json', 'data/atlas/polity-rules.json', 'data/atlas/chronology.json', 'src/atlas/sources.js']) {
   assert.doesNotMatch(text(name), OTHER, `${name} names no other border source`);

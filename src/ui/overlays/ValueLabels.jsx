@@ -27,6 +27,8 @@ export function ValueLabels({ apiRef, labels, active, placementRef, onHover, cla
     const host = ref.current;
     if (!host) return;
     const nodes = [...host.children];
+    const layer = host.parentElement;
+    let placed = [], over = null, pointer = null;
 
     // Measured once: the text never changes for a given frame, and reading
     // offsetWidth inside the per-frame loop would force a layout per label.
@@ -44,7 +46,7 @@ export function ValueLabels({ apiRef, labels, active, placementRef, onHover, cla
       // The same de-cluttering pass the exporter runs, so a frame drawn from
       // cached geometry cannot disagree with the screen about which numbers
       // survive; see `src/labels.js`.
-      const placed = placeLabels(labels, {
+      placed = placeLabels(labels, {
         project: (lng, lat) => api.project(lng, lat),
         width,
         height,
@@ -59,7 +61,26 @@ export function ValueLabels({ apiRef, labels, active, placementRef, onHover, cla
       // A still export draws exactly what survived here, so the image and the
       // screen can never disagree about which numbers are shown.
       if (placementRef) placementRef.current = placed;
+      name();
     };
+
+    // The labels take no pointer events, because one that did was a hole in the
+    // map: the wheel, a drag and a pinch all died on it. Where the pointer is
+    // gets compared with where they were placed instead.
+    const name = () => {
+      const hit = pointer && placed.find(({ index, x, y }) => Math.abs(pointer.x - x) <= boxes[index].w / 2 && Math.abs(pointer.y - y) <= boxes[index].h / 2);
+      const key = hit ? hit.key : null;
+      if (key !== over) { over = key; onHover?.(key); }
+    };
+    const point = (event) => {
+      const rect = host.getBoundingClientRect();
+      pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      if (event.type === 'pointerdown' || !event.buttons) name();
+    };
+    const leave = () => { pointer = null; name(); };
+    layer.addEventListener('pointermove', point, true);
+    layer.addEventListener('pointerdown', point, true);
+    layer.addEventListener('pointerleave', leave);
     // Placed synchronously, from inside the view-change callback.
     //
     // Deferring to `requestAnimationFrame` looked like the careful thing to do,
@@ -83,25 +104,22 @@ export function ValueLabels({ apiRef, labels, active, placementRef, onHover, cla
     return () => {
       clearTimeout(waiting);
       off?.();
+      layer.removeEventListener('pointermove', point, true);
+      layer.removeEventListener('pointerdown', point, true);
+      layer.removeEventListener('pointerleave', leave);
+      leave();
       if (placementRef) placementRef.current = [];
     };
-  }, [apiRef, labels, active, placementRef]);
+  }, [apiRef, labels, active, placementRef, onHover]);
 
   if (!active || !labels.length) return null;
   return (
-    // The numbers are their own hit targets. Without that they were holes in
-    // the map: a label sits at its region's visual centre, which for a coastal
-    // or crescent-shaped country can fall over a neighbour or open water, so
-    // pointing at a country's own number showed somebody else's data or none.
-    // Each one reports the region it belongs to, whatever it happens to cover.
+    // Pointing at a label reads the region it belongs to, whatever it happens to
+    // cover: it sits at the region's visual centre, which for a coastal or
+    // crescent-shaped country can fall over a neighbour or open water.
     <div className={`value-labels ${className}`} ref={ref}>
       {labels.map((l) => (
-        <span
-          key={l.key}
-          style={{ visibility: 'hidden' }}
-          onMouseEnter={() => onHover?.(l.key)}
-          onMouseLeave={() => onHover?.(null)}
-        >{l.text}</span>
+        <span key={l.key} style={{ visibility: 'hidden' }}>{l.text}</span>
       ))}
     </div>
   );

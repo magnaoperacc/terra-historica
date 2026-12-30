@@ -190,7 +190,7 @@ Runtime data is in `public/data/`:
 
 - `ne_10m_admin_0_countries_dissolved.topo.json`: country geometry dissolved from admin-1 so country and subdivision coastlines align.
 - `ne_10m_admin_1_states_provinces_sharp.topo.json`: worldwide admin-1 geometry plus whole-country fallbacks.
-- `atlas/`: the historical atlas. `world_topology.json` holds the outlines, `atlas_metadata.json` the polities and years, and `preview.json` the decades from 1900 to 2000 that the landing page plays.
+- `atlas/`: the historical atlas. `world_topology.json` holds the outlines, `atlas_metadata.json` the polities and years, `waters.json` former shorelines and when each lake existed, and `preview.json` the decades from 1900 to 2000 that the landing page plays.
 - `ne_50m_rivers_lake_centerlines.topo.json`: rivers.
 - `ne_10m_lakes_ranked.topo.json`: Natural Earth lake polygons ranked by spherical area.
 
