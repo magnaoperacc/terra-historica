@@ -6,10 +6,13 @@
  *     Decode the app's land and the microstate outlines for build_atlas.py.
  *   node scripts/atlas/pack_atlas.mjs pack <workdir>/atlas.json
  *     Share arcs, quantize, and write public/data/atlas/.
+ *   node scripts/atlas/pack_atlas.mjs preview
+ *     Cut the landing page's years out of the packed atlas.
  */
 import { createReadStream, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { packOutlines } from '../../src/atlas/outlines.js';
+import { packOutlines, readOutlines } from '../../src/atlas/outlines.js';
+import { inlandLines } from '../../src/atlas/frames.js';
 import { resolve } from 'node:path';
 import { geoArea } from 'd3-geo';
 import { feature, quantize } from 'topojson-client';
@@ -17,7 +20,9 @@ import { topology } from 'topojson-server';
 import { presimplify, simplify } from 'topojson-simplify';
 
 const ROOT = resolve(new URL('../..', import.meta.url).pathname);
-const PREVIEW_YEARS = [117, 800, 1279, 1500, 1783, 1914, 1945, 2026];
+// The years the landing page plays: tests/demo.test.mjs checks them.
+const PREVIEW_YEARS = Array.from({ length: 11 }, (_, i) => 1900 + i * 10);
+const OUT = resolve(ROOT, 'public/data/atlas');
 const [, , command, target] = process.argv;
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
@@ -40,6 +45,34 @@ function pack(features, weight, grid) {
   topo.outlines = packOutlines(topo.objects.shapes.geometries);
   topo.objects = {};
   return topo;
+}
+
+function write(name, value) {
+  const text = JSON.stringify(value);
+  writeFileSync(resolve(OUT, name), text);
+  console.log(name, (text.length / 1e6).toFixed(1), 'MB');
+}
+
+/** A few years for the landing page, coarser, so that it never loads the atlas. */
+function writePreview(topo, meta) {
+  const slices = [], years = {}, entities = {}, renumbered = new Map(), shapes = new Set();
+  for (const year of PREVIEW_YEARS) {
+    years[year] = { ...meta.years[year], events: [], slices: meta.years[year].slices.map(id => {
+      if (!renumbered.has(id)) {
+        const slice = meta.slices[id];
+        renumbered.set(id, slices.push({ ...slice, id: slices.length }) - 1);
+        entities[slice.eid] = meta.entities[slice.eid];
+        shapes.add(slice.shape);
+      }
+      return renumbered.get(id);
+    }) };
+  }
+  const shapeOf = readOutlines(topo.outlines);
+  const features = [...shapes].filter(shapeOf).map(shape => {
+    const outline = shapeOf(shape);
+    return { shape, geometry: feature(topo, outline).geometry, border: feature(topo, inlandLines(outline, topo.inland)).geometry.coordinates };
+  });
+  write('preview.json', { topology: pack(features, 3e-3, 2e4), meta: { ...meta, slices, years, entities } });
 }
 
 if (command === 'inputs') {
@@ -80,29 +113,16 @@ if (command === 'inputs') {
     f.geometry = { type: 'MultiPolygon', coordinates: polygons.filter((p, i) => !i || p.size > TINY).map(p => p.rings) };
     f.border = f.border.filter(line => reach(line) > SHORT);
   }
-  const out = resolve(ROOT, 'public/data/atlas');
-  mkdirSync(out, { recursive: true });
-  const write = (name, value) => { const text = JSON.stringify(value); writeFileSync(resolve(out, name), text); console.log(name, (text.length / 1e6).toFixed(1), 'MB'); };
+  mkdirSync(OUT, { recursive: true });
   const topo = pack(features, Number(process.env.ATLAS_MIN_WEIGHT || 2e-4), 1e5);
   write('world_topology.json', topo);
   write('atlas_metadata.json', meta);
 
-  // A few years for the landing page, coarser, so that it never loads the atlas.
-  const slices = [], years = {}, entities = {}, renumbered = new Map(), shapes = new Set();
-  for (const year of PREVIEW_YEARS) {
-    years[year] = { ...meta.years[year], events: [], slices: meta.years[year].slices.map(id => {
-      if (!renumbered.has(id)) {
-        const slice = meta.slices[id];
-        renumbered.set(id, slices.push({ ...slice, id: slices.length }) - 1);
-        entities[slice.eid] = meta.entities[slice.eid];
-        shapes.add(slice.shape);
-      }
-      return renumbered.get(id);
-    }) };
-  }
-  write('preview.json', { topology: pack(features.filter(f => shapes.has(f.shape)), 3e-3, 2e4), meta: { ...meta, slices, years, entities } });
+  writePreview(topo, meta);
   console.log(topo.arcs.length, 'arcs,', topo.arcs.reduce((n, a) => n + a.length, 0), 'points,', (JSON.stringify(topo.outlines).length / 1e6).toFixed(1), 'MB of outlines');
+} else if (command === 'preview') {
+  writePreview(read(resolve(OUT, 'world_topology.json')), read(resolve(OUT, 'atlas_metadata.json')));
 } else {
-  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <atlas.json>');
+  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <atlas.json> | preview');
   process.exit(1);
 }

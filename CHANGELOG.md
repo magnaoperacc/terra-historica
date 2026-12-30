@@ -18,6 +18,10 @@ The first version. It is built on [Terra Cognita](https://github.com/magnaoperac
 - Equal Earth and Mollweide projections.
 - A name and logo: the Magna Opera globe with an open history book.
 
+### Changed
+
+- The homepage plays a short demo of changing borders: 1900 to 2000, a decade at a time, on a globe visitors can turn. It can be paused, replayed, stopped at any decade, or switched to the 2D map. It replaces the map of eight separate years.
+
 ### Data
 
 - Land a state held by treaty or charter, such as the American West, British Canada and Australia, is shown as its owner's even where the source leaves it blank. `data/atlas/territories.json` gives the basis for each.

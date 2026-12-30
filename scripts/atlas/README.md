@@ -13,6 +13,8 @@ node --max-old-space-size=8000 scripts/atlas/pack_atlas.mjs pack work/atlas.json
 
 The build takes several minutes. Add `--stage work/stage.pkl` to keep the resolved years, so that a change to the shoreline step alone does not work them out again; delete that file after changing anything in `data/atlas/`. `work/` is not needed afterwards.
 
+To change only the years the landing page plays, edit `PREVIEW_YEARS` in `pack_atlas.mjs` and run `node scripts/atlas/pack_atlas.mjs preview`. It needs no Python and no download.
+
 | File | Holds |
 | --- | --- |
 | `data/atlas/sources.json` | Where the data comes from, its license and checksums |

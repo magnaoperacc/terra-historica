@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import HeroGlobe from './HeroGlobe.jsx';
 import { SitePage, SiteLink } from './SiteChrome.jsx';
 import ExamplePreview from './ExamplePreview.jsx';
+import { AtlasCredit } from '../ui/atlas/AtlasPanels.jsx';
 
 const STEPS = [
   {
@@ -51,8 +52,8 @@ const FEATURES = [
 ];
 
 /**
- * The live example loads itself once it is scrolled into view. Not on arrival:
- * the full country geometry is several megabytes and takes about a second to
+ * The demo loads itself once it is scrolled into view. Not on arrival:
+ * the globe and the country geometry are several megabytes and take about a second to
  * decode and draw, which would stall the top of the page for visitors who never
  * get this far. A browser asking to save data keeps the button instead.
  */
@@ -74,21 +75,22 @@ function ExampleStage() {
   return (
     <section className="site-shell home-example">
       <div className="home-section-head">
-        <h2>One place, many worlds</h2>
+        <h2>Watch a century of borders change</h2>
         <p className="dim">
-          Eight years from the atlas, coloured by form of state. Choose a year, and hover a
-          territory to see what it was. The app has all 2,027.
+          The world from 1900 to 2000, a decade at a time, coloured by form of state. Drag the
+          globe to turn it, or choose a year to stop there. The app has every year from 0 to 2026.
         </p>
       </div>
       <div ref={stage} className="example-stage">
         {shown ? <ExamplePreview /> : (
           <div className="example-placeholder">
-            <p>A live 2D map of the world in eight different years.</p>
-            <button className="btn primary" onClick={() => setShown(true)}>Load the live example</button>
+            <p>A globe that plays the borders of 1900 to 2000.</p>
+            <button className="btn primary" onClick={() => setShown(true)}>Load the demo</button>
             <p className="dim small">Loads a few megabytes of map data.</p>
           </div>
         )}
       </div>
+      <AtlasCredit />
     </section>
   );
 }

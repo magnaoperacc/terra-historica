@@ -40,6 +40,7 @@ import { ATLAS_END, clampAtlasYear, formatAtlasYear, mergesTerritories, normaliz
 import { ATLAS_SOURCES } from './atlas/sources.js';
 import { AtlasCredit, AtlasInspector, AtlasLegend, AtlasPanel, AtlasSearch, AtlasTimeline } from './ui/atlas/AtlasPanels.jsx';
 import { useFeatureFlags, refreshFeatureFlags } from './features.js';
+import { detectWebGL } from './webgl.js';
 
 const AdminPortal = lazy(() => import('./ui/panels/AdminPortal.jsx'));
 const GlobeView = lazy(() => import('./GlobeView.jsx'));
@@ -47,17 +48,6 @@ const GlobeView = lazy(() => import('./GlobeView.jsx'));
 // Sheets that open over the right of the stage, on either destination.
 const NO_REGIONS = [];
 const UTILITY_PANELS = ['view', 'export'];
-
-function detectWebGL() {
-  try {
-    let c = document.createElement('canvas');
-    const context = c.getContext('webgl2') || c.getContext('webgl');
-    const supported = !!context;
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    c = null;
-    return supported;
-  } catch { return false; }
-}
 
 export default function App() {
   const featureFlags = useFeatureFlags();
