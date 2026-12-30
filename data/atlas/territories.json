@@ -104,7 +104,7 @@
     }
   },
   "splits": {
-    "about": "Possessions the source draws inside the home country. `carve` moves parts centred in a box to a named polity; anything else outside `home` goes to `into`. Boxes are [west, south, east, north].",
+    "about": "Possessions the source draws inside the home country. `carve` moves parts centred in a box to a named polity; anything else outside `home` goes to `into`. The Nazi Germany rule is a source error, not a possession: it takes Dutch land off Germany, and the matching entry in corrections.json then draws the Netherlands. Boxes are [west, south, east, north].",
     "rules": [
       { "rows": "^Kingdom of Great Britain$", "home": [[-11, 49, 3, 62]], "into": "British Colonial Empire" },
       { "rows": "^(French (First|Second|Third|Fourth|Fifth) Republic|Bourbon Kingdom of France|Second French Empire|Vichy France)$", "to": 1870, "home": [[-12, 38, 45, 72], [28, 24, 38, 34]], "into": "French overseas territories" },
@@ -120,7 +120,8 @@
       { "rows": "^Empire of Japan$", "from": 1895, "home": [[129.2, 30, 146, 45.7], [122, 24, 132, 30.5], [145, 43, 157, 51.5]], "into": "Japanese colonial empire" },
       { "rows": "^Commonwealth of Australia$", "carve": [[[140, -12, 161, 0], "Papua New Guinea"]] },
       { "rows": "^United States of America$", "from": 1940, "to": 1945, "carve": [[[-75, 58, -10, 85], "Greenland"]] },
-      { "rows": "^United States of America$", "from": 1945, "to": 1952, "carve": [[[122, 23, 150, 46], "Japan"]] }
+      { "rows": "^United States of America$", "from": 1945, "to": 1952, "carve": [[[122, 23, 150, 46], "Japan"]] },
+      { "rows": "^Nazi Germany$", "from": 1936, "to": 1939, "carve": [[[3.5, 51.5, 5.6, 53.2], "Netherlands"]] }
     ]
   }
 }
