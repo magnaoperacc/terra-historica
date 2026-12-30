@@ -12,6 +12,7 @@ import { topology } from 'topojson-server';
 import { filter, filterWeight, planarRingArea, presimplify, simplify } from 'topojson-simplify';
 import { createAtlas } from '../src/atlas/frames.js';
 import { atlasStyle } from '../src/atlas/model.js';
+import { straighten } from './atlas/straighten.mjs';
 import { DEMO_VIEW } from '../src/site/demo.js';
 
 const OUT = new URL('../src/site/hero-borders.json', import.meta.url);
@@ -34,7 +35,7 @@ for (const year of Object.keys(meta.years).map(Number)) {
 
 let topo = topology({ shapes: { type: 'FeatureCollection', features: [...shapes.values()] } });
 topo = simplify(presimplify(topo), TOLERANCE);
-topo = quantize(filter(topo, filterWeight(topo, MIN_AREA, planarRingArea)), 3600);
+topo = quantize(straighten(filter(topo, filterWeight(topo, MIN_AREA, planarRingArea))), 3600);
 
 const geometries = topo.objects.shapes.geometries.filter((g) => g.type && g.arcs?.length);
 const index = new Map(geometries.map((g, i) => [g.id, i]));

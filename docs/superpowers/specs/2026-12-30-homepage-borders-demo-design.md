@@ -30,4 +30,4 @@
 ## Added at the owner's request
 
 - The globe beside the headline plays the same decades, without controls, looping while it is on screen. Reduced motion shows 1900, still.
-- Every polity has its own color (`DEMO_VIEW`), possessions included, not a color for its form of state.
+- Every state has its own color (`DEMO_VIEW`), not a color for its form of state. Possessions are a lighter shade of their owner's, so that Alaska reads as American.

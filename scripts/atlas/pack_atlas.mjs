@@ -12,6 +12,7 @@
 import { createReadStream, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { packOutlines, readOutlines } from '../../src/atlas/outlines.js';
+import { straighten } from './straighten.mjs';
 import { inlandLines } from '../../src/atlas/frames.js';
 import { resolve } from 'node:path';
 import { geoArea } from 'd3-geo';
@@ -32,7 +33,7 @@ function pack(features, weight, grid) {
     shapes: { type: 'FeatureCollection', features: features.map(f => ({ type: 'Feature', id: f.shape, properties: {}, geometry: f.geometry })) },
     borders: { type: 'GeometryCollection', geometries: features.map(f => ({ type: 'MultiLineString', id: f.shape, coordinates: f.border })) }
   }, 1e6);
-  topo = simplify(presimplify(topo), weight);
+  topo = straighten(simplify(presimplify(topo), weight));
   // Every inland border is part of some shape's outline, so one mark per arc
   // says which parts of an outline to draw. Storing the lines again would add
   // 13 MB; hosting allows 25 MB for a file.

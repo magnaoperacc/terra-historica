@@ -179,7 +179,7 @@ It is inline SVG rather than an image, so `--cu-*` tokens resolve against the li
 
 Resting the cursor on the globe is an easter egg: it keeps spinning faster, up to half a turn a second, until the pointer leaves. Reduced motion turns it off along with the rotation.
 
-It plays the decades of the demo below it, without controls: 1900 to 2000, two seconds each, over and over, with each polity in its own color. The outlines load after the page, and only where the globe is shown and the visitor is not saving data.
+It plays the decades of the demo below it, without controls: 1900 to 2000, two seconds each, over and over, with each state in its own color and its possessions in a lighter shade. The outlines load after the page, and only where the globe is shown and the visitor is not saving data.
 
 The geometry and the rotation clock are in `src/site/hero.js` so `tests/hero.test.mjs` can measure them. Two things it holds in place: the rim is the projection's own `Sphere`, not a `geoCircle` around the origin — with the globe tilted, that circle is a bright ring cutting across the sphere's face rather than its edge — and the clock claims its start timestamp on the first frame, or every frame measures zero elapsed, falls under the frame-rate floor, and the globe never turns.
 
