@@ -17,7 +17,8 @@ Changes made here:
 - Only the years 0 to 2024 are used. The 2024 map is held through 2026.
 - Empires that the source records as groups of members are shown as their members, with the empire kept as a label.
 - Where two territories overlap, the smaller one is drawn and the larger gives way.
-- Land held by treaty, charter or statute that the source leaves blank, such as the American West and Rupert's Land, is given to its owner. `data/atlas/territories.json` lists each case with its legal basis. The outlines are present-day Natural Earth ones, cut by a few generalized lines drawn for this project. No other historical boundary data was used.
+- Land held by treaty, charter or statute that the source leaves blank, such as the American West, Rupert's Land and Russia east of 180°, is given to its owner. `data/atlas/territories.json` lists each case with its legal basis. The outlines are present-day Natural Earth ones, cut by a few generalized lines drawn for this project. No other historical boundary data was used.
+- Large lakes that the source cuts out of the land by its own outline are given to the states around them, each taking what lies nearest to it.
 - Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.
 - Present-day shorelines, of the sea and of lakes, are Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
 - Crimea and Sevastopol are shown as Ukraine's in 2024 through 2026, as in the source's 2023 record. The source's 2024 record gives them to Russia. From 1991 their outline is Natural Earth's, because the source's leaves the Kerch cape to Russia.

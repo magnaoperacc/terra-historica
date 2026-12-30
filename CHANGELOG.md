@@ -19,6 +19,9 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 ### Fixed
 
 - Crimea is shown as part of Ukraine in 2024 through 2026. The source for historical borders gives it to Russia in its last year. The Kerch cape and the eastern Syvash shore, which the source also misses, are Ukraine's from 1991.
+- Russia no longer stops at 180°. The Chukotka peninsula beyond it is Russian from 1778, and Wrangel Island is Soviet, then Russian, from 1926.
+- Cape Dezhnev, the tip of Chukotka, is no longer drawn as part of Alaska.
+- Land on the shores of large lakes, such as Great Bear, Ladoga, Onega and Baikal, and land the Aral and Caspian Seas have left dry, is no longer blank, and stray border lines no longer cross their water.
 - The map and globe zoom, drag and pinch when the pointer is over a state's name. Clicking a name selects its state.
 - Pinching on a Mac trackpad zooms the map in Safari, not the page. On the globe, trackpad zoom is as quick as on the 2D map and goes to the pointer.
 - In animations, the outline of a state in focus follows its borders from year to year. It stayed at the borders of the year on screen before.
