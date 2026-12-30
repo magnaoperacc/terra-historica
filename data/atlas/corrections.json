@@ -116,6 +116,17 @@
         "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/",
         "https://www.ibwc.gov/about-us/historical-timeline/"
       ]
+    },
+    {
+      "from": 1936,
+      "to": 1939,
+      "source_year": 1935,
+      "names": ["Netherlands"],
+      "reason": "Keep the Netherlands whole until the German invasion of May 1940. The source's 1936-1939 Netherlands record loses the north of North Holland and parts of the southwest delta, and its Nazi Germany records for the same years hold most of that land. Its 1930-1935 and 1945-1949 Netherlands records share one complete outline, used here. The Nazi Germany rule under splits in territories.json takes the same parts off Germany, whose drawing of them runs past the Dutch outline.",
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1940v01/ch6",
+        "https://encyclopedia.ushmm.org/content/en/article/the-netherlands"
+      ]
     }
   ],
   "names": {

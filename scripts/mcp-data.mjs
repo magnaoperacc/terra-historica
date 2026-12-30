@@ -1,46 +1,25 @@
-// The slices of map data the MCP server needs, written into the hosted build as
-// dist/mcp-data/. The full files cost far too much CPU to read on every request.
+// The atlas as the Worker needs it (worker/history.js), written into the hosted
+// build as dist/mcp-data/atlas.json: who was on the map each year, without the
+// outlines. The full files cost far too much CPU to read on every request.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeDataset, toRegions } from '../src/geo.js';
 import { DATA_FILES } from '../src/datasets.js';
-import { focusBounds } from '../src/focus.js';
-import { buildMatcher } from '../src/parsers.js';
-import { indicatorSeries, validateWBSnapshot } from '../src/worldBank.js';
+import { readOutlines } from '../src/atlas/outlines.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const load = async (name) => JSON.parse(await readFile(resolve(root, 'public', DATA_FILES[name]), 'utf8'));
-const tenth = (n) => Math.round(n * 10) / 10;
 
-/** Names and codes for matching, plus each subdivision's extent for framing. */
-async function regionIndex(detail) {
-  const regions = toRegions(decodeDataset(await load(detail)), detail);
-  const match = buildMatcher(regions);
-  return regions.map(({ feature, admin, aliases, alias_codes, ...rest }) => {
-    // The friendliest code that means exactly this region; some ISO codes are shared.
-    const region = {
-      ...rest,
-      // Empty fields would be a quarter of the file.
-      ...(admin && admin !== rest.key && admin !== rest.iso ? { admin } : {}),
-      ...(aliases.length ? { aliases } : {}), ...(alias_codes.length ? { alias_codes } : {}),
-      uniqueCode: [rest.iso, rest.key].find((code) => code && match(code) === rest.key) || rest.key
-    };
-    if (detail === 'countries') return region;
-    const box = focusBounds(feature);
-    return { ...region, countryName: feature.properties.admin || '', bounds: box && [box.west, box.south, box.east, box.north].map(tenth) };
-  });
-}
-
-/** file name → contents */
+/** file name → contents. `expandAtlas` in worker/history.js turns it back into the atlas's own metadata. */
 export async function mcpData() {
-  const files = {};
-  for (const detail of ['countries', 'provinces']) files[`${detail}.json`] = await regionIndex(detail);
-  const snapshot = validateWBSnapshot(await load('world-bank-wdi'));
-  files['measures.json'] = Object.values(snapshot.indicators).map(({ code, title, unit, definition, years, latestYear, source, retrievedAt }) =>
-    ({ code, title, unit, definition, firstYear: years[0], latestYear, source, retrievedAt }));
-  for (const indicator of Object.values(snapshot.indicators)) files[`${indicator.code}.json`] = indicatorSeries(indicator);
-  return files;
+  const meta = await load('atlas-metadata'), shapeOf = readOutlines((await load('atlas-topology')).outlines);
+  return { 'atlas.json': {
+    owners: meta.owners,
+    entities: Object.fromEntries(Object.entries(meta.entities).map(([id, { base_name, wiki, eras }]) => [id, { base_name, wiki, eras }])),
+    // [polity, first year, last year, area in km²], for every outline the app draws.
+    slices: meta.slices.filter(({ shape }) => shapeOf(shape)?.type).map(({ eid, syr, eyr, area }) => [eid, syr, eyr, area]),
+    years: Object.fromEntries(Object.entries(meta.years).map(([year, { era, events }]) => [year, { era, ...(events?.length ? { events } : {}) }]))
+  } };
 }
 
 export function mcpDataPlugin() {

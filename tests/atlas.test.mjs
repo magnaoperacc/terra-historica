@@ -26,7 +26,7 @@ for (const source of ATLAS_SOURCES) {
   assert.ok(licenses.includes(source.license.split(' v')[0]) || licenses.toLowerCase().includes(source.license.toLowerCase()), `${source.name} license`);
 }
 assert.equal(meta.source_sha256, sources.cliopatria.geojson_sha256, 'the atlas was built from the pinned Cliopatria release');
-assert.deepEqual(Object.keys(sources).sort(), ['cliopatria', 'natural_earth']);
+assert.deepEqual(Object.keys(sources).sort(), ['cliopatria', 'natural_earth', 'terrain_tiles']);
 const OTHER = /geacron|polity ?(5|iv|v)\b|cshapes|historical.basemaps|openhistoricalmap|euratlas/i;
 for (const name of [...packed, 'data/atlas/sources.json', 'data/atlas/corrections.json', 'data/atlas/polity-rules.json', 'data/atlas/chronology.json', 'src/atlas/sources.js']) {
   assert.doesNotMatch(text(name), OTHER, `${name} names no other border source`);
@@ -53,6 +53,12 @@ for (const [year, lng, lat, name] of [
   [1914, 37.6, 55.7, /Russian Empire/], [1950, 37.6, 55.7, /Soviet/], [1943, -19, 65, /^Iceland$/], [1900, -19, 65, /^Iceland$/], [1950, -19, 65, /^Iceland$/],
   [2024, 43.4, -11.7, /^Comoros$/], [2024, 12.45, 43.94, /^San Marino$/], [2020, 30, 5, /South Sudan/], [1995, 14.4, 50.1, /Czech/]
 ]) assert.match(holder(year, lng, lat) || 'nobody', name, `${year} at ${lng}, ${lat}`);
+// The source gives Germany parts of North Holland, Friesland and the southwest
+// delta from 1936. The occupation began in May 1940.
+for (const [lng, lat] of [[5, 52.85], [5.05, 52.75], [4.8, 52.8], [5.32, 53.024], [3.99, 51.71], [4.54, 51.75]]) {
+  for (const year of [1930, 1935, 1936, 1937, 1938, 1939, 1946]) assert.equal(holder(year, lng, lat), 'Netherlands', `${year} at ${lng}, ${lat}`);
+  assert.equal(holder(1941, lng, lat), 'Nazi Germany', `1941 at ${lng}, ${lat}`);
+}
 
 // --- land a polity owned is its owner's, whether or not it was settled --------
 const owned = (year, lng, lat) => {

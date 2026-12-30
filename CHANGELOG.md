@@ -4,11 +4,27 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ## December 30, 2026
 
+### Added
+
+- **Water that changes with the year.** The Salton Sea appears in 1905, the Aral Sea shrinks from 1970, and the Caspian stands higher from 1300 to 1929. The Zuiderzee forms, is closed off, and gives way to polders. Reservoirs appear with their dams. The lower Yellow River moves between its old courses. Lakes since drained, such as the Haarlemmermeer, Tulare and Texcoco, are back. `data/atlas/waters.json` lists each change with its evidence.
+- **Ask an assistant for any year.** Terra Historica is part of the new Terra Suite MCP. Claude and other AI assistants can make maps of any year from 0 AD to 2026, look up states and empires, change a map you shared, and export images, animations and files. Connect them to `https://terracognita.magnaopera.cc/mcp`. Setup is in the [MCP documentation](https://terracognita.magnaopera.cc/docs/mcp).
+- A history map opens beside the chat where the assistant supports it.
+
+### Changed
+
+- `https://terrahistorica.magnaopera.cc/mcp` now reaches the Terra Suite MCP. It was a separate server that could not use the atlas. Maps it already made still open. Remove the connector and add it again to get the new tools.
+- History playback speed is a number of years per second, from 0.5 to 50, instead of four presets. Older share links and projects keep the pace they were saved with.
+- The year on the History timeline can be typed, stepped with the arrows beside it, or moved with the Up and Down keys.
+
 ### Fixed
 
 - Russia no longer stops at 180°. The Chukotka peninsula beyond it is Russian from 1778, and Wrangel Island is Soviet, then Russian, from 1926.
 - Cape Dezhnev, the tip of Chukotka, is no longer drawn as part of Alaska.
 - Land on the shores of large lakes, such as Great Bear, Ladoga, Onega and Baikal, and land the Aral and Caspian Seas have left dry, is no longer blank, and stray border lines no longer cross their water.
+- The map and globe zoom, drag and pinch when the pointer is over a state's name. Clicking a name selects its state.
+- Pinching on a Mac trackpad zooms the map in Safari, not the page. On the globe, trackpad zoom is as quick as on the 2D map and goes to the pointer.
+- In animations, the outline of a state in focus follows its borders from year to year. It stayed at the borders of the year on screen before.
+- The Support page no longer runs off the side of the screen on phones.
 
 ## December 29, 2026
 

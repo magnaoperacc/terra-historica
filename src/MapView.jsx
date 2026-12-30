@@ -10,6 +10,7 @@ import { interpolateZoom } from 'd3-interpolate';
 import { getMapPalette } from './palette.js';
 import { atlasOutline } from './atlas/coast.js';
 import { useStore } from './store.js';
+import { onWheelZoom } from './wheelZoom.js';
 import { boxBounds, boxOutline, dimBorderColor, fitTransform, focusBounds, projectedBounds, screenBox, shouldAnimate } from './focus.js';
 
 const SPHERE = { type: 'Sphere' };
@@ -43,7 +44,7 @@ const RiverLines = memo(function RiverLines({ d, water }) {
   return <path d={d} fill="none" stroke={water} data-hairline="0.8" strokeWidth="0.8" pointerEvents="none" />;
 });
 
-function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, onHover, colorForRegion, focusKey, focusBox, drawing, onDrawn, apiRef, active = true, atlasView: fixedView = null }) {
+function MapView({ regions, frame = null, land = null, rivers, lakes, waterIn = null, onSelect, onHover, colorForRegion, focusKey, focusBox, drawing, onDrawn, apiRef, active = true, atlasView: fixedView = null }) {
   const onRegionKey = useRegionKeyboard(regions, onHover, onSelect);
   const wrapRef = useRef(null);
   const svgRef = useRef(null);
@@ -148,14 +149,14 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
     () => (layers.graticule ? path(geoGraticule10()) || '' : ''),
     [path, layers.graticule]
   );
-  const riversPath = useMemo(() => {
-    if (!layers.rivers || !rivers) return '';
-    return rivers.features.map((f) => path(f) || '').join('');
-  }, [path, layers.rivers, rivers]);
-  const lakePaths = useMemo(() => {
-    if (!layers.lakes || !lakes) return [];
-    return lakes.features.map((f) => ({ feature: f, d: path(f) || '' })).filter((x) => x.d);
-  }, [path, layers.lakes, lakes]);
+  // Kept like the outlines above: from year to year nearly every lake stays.
+  const waterPaths = useCallback((collection) => collection.features.map((f) => {
+    if (!projected.has(f)) projected.set(f, { feature: f, d: path(f) || '', shore: f.shore ? path(f.shore) || '' : '' });
+    return projected.get(f);
+  }).filter((x) => x.d), [path, projected]);
+  const riversPath = useMemo(() => (layers.rivers && rivers ? waterPaths(rivers).map(({ d }) => d).join('') : ''), [waterPaths, layers.rivers, rivers]);
+  const lakePaths = useMemo(() => (layers.lakes && lakes ? waterPaths(lakes) : []), [waterPaths, layers.lakes, lakes]);
+  const shoresPath = useMemo(() => lakePaths.map(({ shore }) => shore).join(''), [lakePaths]);
 
   // --- drawing an area ---------------------------------------------------------
   // A rubber-band rectangle in screen space, converted to lng/lat on release
@@ -300,6 +301,7 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
     let lastScale = transformRef.current.k;
     const z = zoom()
       .scaleExtent([0.8, 160])
+      .filter((event) => event.type !== 'wheel' && !event.ctrlKey && !event.button) // onWheelZoom has the wheel
       .on('zoom', (e) => {
         if (e.sourceEvent) { cancelAnimationFrame(flightRef.current); flightTargetRef.current = null; }
         transformRef.current = e.transform;
@@ -314,14 +316,20 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
     svg.call(z).on('dblclick.zoom', null);
     zoomRef.current = z;
     applyPan(transformRef.current);
-    return () => svg.on('.zoom', null);
+    const offWheel = onWheelZoom(wrapRef.current, (factor, clientX, clientY) => {
+      cancelAnimationFrame(flightRef.current);
+      flightTargetRef.current = null;
+      const rect = svgRef.current.getBoundingClientRect();
+      svg.call(z.scaleBy, factor, [clientX - rect.left, clientY - rect.top]);
+    });
+    return () => { offWheel(); svg.on('.zoom', null); };
   }, [applyStrokeScale, applyPan]);
 
   // Newly rendered geography — a different projection, detail level, or layer —
   // arrives at its declared width and has to be brought to the current scale.
   useEffect(() => {
     applyStrokeScale(transformRef.current.k);
-  }, [applyStrokeScale, regionPaths, spherePath, graticulePath, riversPath, lakePaths, focusOutline, selectionPath, landPath, changedPaths]);
+  }, [applyStrokeScale, regionPaths, spherePath, graticulePath, riversPath, lakePaths, shoresPath, focusOutline, selectionPath, landPath, changedPaths]);
 
 
   // --- flying between framings -----------------------------------------------
@@ -535,31 +543,47 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
         baseCtx.fill(new Path2D(spherePath));
         if (landPath) { baseCtx.fillStyle = pal.land; baseCtx.fill(new Path2D(landPath)); }
 
+        // The sea, lakes and rivers go over the year's territories. Few years
+        // change them, so the last layer drawn is usually the one wanted.
+        const wet = surface();
+        const wetCtx = wet.getContext('2d');
+        let drawn = null;
+        const drawWater = (inYear) => {
+          if (drawn && drawn.lakes === inYear.lakes && drawn.rivers === inYear.rivers) return;
+          drawn = inYear;
+          wetCtx.setTransform(1, 0, 0, 1, 0, 0);
+          wetCtx.clearRect(0, 0, width, height);
+          place(wetCtx);
+          if (landPath) {
+            wetCtx.fillStyle = pal.water;
+            wetCtx.fill(new Path2D(spherePath + landPath), 'evenodd');
+            wetCtx.strokeStyle = borderColor;
+            wetCtx.lineWidth = hairline(0.5);
+            wetCtx.stroke(new Path2D(landPath));
+          }
+          if (layers.lakes && inYear.lakes) {
+            wetCtx.fillStyle = pal.water;
+            wetCtx.lineWidth = hairline(0.5);
+            const list = waterPaths(inYear.lakes);
+            wetCtx.strokeStyle = pal.water;
+            for (const lake of list) {
+              const outline = new Path2D(lake.d);
+              wetCtx.fill(outline);
+              wetCtx.stroke(outline);
+            }
+            wetCtx.strokeStyle = borderColor;
+            wetCtx.stroke(new Path2D(list.map(({ shore }) => shore).join('')));
+          }
+          if (layers.rivers && inYear.rivers) {
+            wetCtx.strokeStyle = pal.water;
+            wetCtx.lineWidth = hairline(0.8);
+            wetCtx.stroke(new Path2D(waterPaths(inYear.rivers).map(({ d }) => d).join('')));
+          }
+        };
+
         const over = surface();
         const overCtx = over.getContext('2d');
         place(overCtx);
-        if (landPath) {
-          overCtx.fillStyle = pal.water;
-          overCtx.fill(new Path2D(spherePath + landPath), 'evenodd');
-          overCtx.strokeStyle = borderColor;
-          overCtx.lineWidth = hairline(0.5);
-          overCtx.stroke(new Path2D(landPath));
-        }
-        if (layers.lakes) {
-          overCtx.fillStyle = pal.water;
-          overCtx.strokeStyle = pal.water;
-          overCtx.lineWidth = hairline(0.5);
-          for (const lake of lakePaths) {
-            const path = new Path2D(lake.d);
-            overCtx.fill(path);
-            overCtx.stroke(path);
-          }
-        }
-        if (riversPath) {
-          overCtx.strokeStyle = pal.water;
-          overCtx.lineWidth = hairline(0.8);
-          overCtx.stroke(new Path2D(riversPath));
-        }
         if (graticulePath) {
           overCtx.strokeStyle = pal.graticule;
           overCtx.lineWidth = hairline(0.7);
@@ -576,21 +600,30 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
         // the boundary from whatever is under it, then the accent on top.
         // Baked into the cached overlay, so an export that asked for no
         // highlight has to be told before the layer is built, not after.
-        if (focus && focusOutline) {
-          const outline = new Path2D(focusOutline);
-          overCtx.lineJoin = 'round';
-          overCtx.strokeStyle = pal.focusHalo;
-          overCtx.lineWidth = hairline(5);
-          overCtx.stroke(outline);
-          overCtx.strokeStyle = pal.focusStroke;
-          overCtx.lineWidth = hairline(2.25);
-          overCtx.stroke(outline);
-        }
-        if (selectionPath) {
-          overCtx.strokeStyle = pal.selectedStroke;
-          overCtx.lineWidth = hairline(2);
-          overCtx.stroke(new Path2D(selectionPath));
-        }
+        const highlight = (target, focused, selected) => {
+          if (focus && focused) {
+            const outline = new Path2D(focused);
+            target.lineJoin = 'round';
+            target.strokeStyle = pal.focusHalo;
+            target.lineWidth = hairline(5);
+            target.stroke(outline);
+            target.strokeStyle = pal.focusStroke;
+            target.lineWidth = hairline(2.25);
+            target.stroke(outline);
+          }
+          if (selected) {
+            target.strokeStyle = pal.selectedStroke;
+            target.lineWidth = hairline(2);
+            target.stroke(new Path2D(selected));
+          }
+        };
+        // A state's outline changes from year to year, so `draw` adds it.
+        if (frame) highlight(overCtx, focusBoxPath, '');
+        else highlight(overCtx, focusOutline, selectionPath);
+        const outlineIn = (year, key) => {
+          const region = key && year.regions.find((r) => r.key === key);
+          return region ? path(atlasOutline(region, land)) || '' : '';
+        };
 
         const compiled = regionPaths.map(({ r, d }) => ({ key: r.key, path: new Path2D(d) }));
         const canvas = surface();
@@ -614,13 +647,16 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
               ctx.fillStyle = colorForKey(region.key);
               ctx.fill(region.path);
             }
+            drawWater(waterIn && year ? waterIn(year.year) : { lakes, rivers });
             ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.drawImage(wet, 0, 0);
             ctx.drawImage(over, 0, 0);
             place(ctx);
             if (shapes) {
               ctx.strokeStyle = borderColor;
               ctx.lineWidth = hairline(0.7);
               ctx.stroke(new Path2D(shapes.map(({ border }) => border).join('')));
+              highlight(ctx, outlineIn(year, focusKey), outlineIn(year, selection));
             }
             for (const point of points) {
               const p = proj([point.lng, point.lat]);
@@ -633,6 +669,7 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
           dispose() {
             base.width = base.height = 0;
             over.width = over.height = 0;
+            wet.width = wet.height = 0;
           }
         };
       },
@@ -667,7 +704,7 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
         return () => watchersRef.current.delete(callback);
       }
     };
-  }, [apiRef, size, pal, proj, projection, regions, path, borderColor, focusOutline, selectionPath, spherePath, bordersPath, graticulePath, riversPath, lakePaths, regionPaths, layers.lakes, points, applyTransform, frame, land, landPath, pathsFor]);
+  }, [apiRef, size, pal, proj, projection, regions, path, borderColor, focusOutline, selectionPath, spherePath, bordersPath, graticulePath, layers.rivers, rivers, lakes, waterPaths, waterIn, regionPaths, layers.lakes, points, applyTransform, frame, land, landPath, pathsFor, focusBoxPath, focusKey, selection]);
 
   /**
    * Anything drawn over the map in HTML is positioned through the projection,
@@ -712,6 +749,7 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
             <path d={landPath} fill="none" stroke={borderColor} data-hairline="0.5" strokeWidth="0.5" pointerEvents="none" />
           </>}
           {layers.lakes && <LakeFills lakePaths={active ? lakePaths : []} water={pal.water} />}
+          {active && shoresPath && <path d={shoresPath} fill="none" stroke={borderColor} data-hairline="0.5" strokeWidth="0.5" pointerEvents="none" />}
           <RiverLines d={riversPath} water={pal.water} />
           {graticulePath && (
             <path d={graticulePath} fill="none" stroke={pal.graticule} data-hairline="0.7" strokeWidth="0.7"

@@ -4,6 +4,7 @@
 export const DATA_FILES = {
   'atlas-topology': 'data/atlas/world_topology.json',
   'atlas-metadata': 'data/atlas/atlas_metadata.json',
+  'atlas-waters': 'data/atlas/waters.json',
   'atlas-preview': 'data/atlas/preview.json',
   'country-profiles': 'data/countries/profiles.json',
   'world-bank-wdi': 'data/world-bank/wdi-snapshot.json',

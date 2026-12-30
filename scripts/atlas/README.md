@@ -15,12 +15,21 @@ The build takes several minutes. Add `--stage work/stage.pkl` to keep the resolv
 
 To change only the years the landing page plays, edit `PREVIEW_YEARS` in `pack_atlas.mjs` and run `node scripts/atlas/pack_atlas.mjs preview`. It needs no Python and no download.
 
+To change water, edit `data/atlas/waters.json` and run these. They need `pillow` and `contourpy` too, and no Cliopatria download. Elevation tiles are fetched once into `work/tiles`.
+
+```bash
+node scripts/atlas/pack_atlas.mjs inputs work
+python3 scripts/atlas/build_waters.py --land work/land.json --tiles work/tiles --out work/waters.json
+node scripts/atlas/pack_atlas.mjs waters work/waters.json
+```
+
 | File | Holds |
 | --- | --- |
 | `data/atlas/sources.json` | Where the data comes from, its license and checksums |
 | `data/atlas/corrections.json` | Dated fixes to the source, with evidence |
 | `data/atlas/polity-rules.json` | Display names, forms of state, dependencies, who owns them, and states added from Natural Earth |
 | `data/atlas/territories.json` | Legally held land the source leaves blank, lakes it cuts out at a former extent, statehood years, and possessions to separate from their home country |
+| `data/atlas/waters.json` | When lakes, seas and rivers were where, with evidence |
 | `data/atlas/chronology.json` | Eras and landmark events |
 
 Historical shapes are cut to one line just offshore of Natural Earth's coast, and the app draws the sea and its coast over them. `src/atlas/coast.js` traces that same coast for selection and focus outlines. Never draw a shape's own outer edge as a shoreline.

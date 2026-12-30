@@ -236,9 +236,6 @@ textarea { padding-block: var(--cu-space-2); }
 /* Numbers drawn over the map. Positioned imperatively by ValueLabels; the halo
  * keeps them legible over both a pale Sahara and a dark ocean. */
 .value-labels { position: absolute; inset: 0; z-index: 11; pointer-events: none; }
-/* Each number is a hit target of its own so hovering it shows its region's
- * data; the layer between them stays transparent to the map underneath. */
-.value-labels span { pointer-events: auto; cursor: pointer; }
 .value-labels span {
   position: absolute;
   top: 0;

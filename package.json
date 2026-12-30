@@ -9,20 +9,19 @@
     "build:offline": "vite build --mode offline && node scripts/build-offline.mjs",
     "prepare:geography": "node scripts/prepare-geography.mjs",
     "verify:offline": "node scripts/verify-offline.mjs",
-    "test": "npm run test:atlas && npm run test:admin && node tests/pixel-map.test.mjs && node tests/choropleth.test.mjs && node tests/timeline.test.mjs && node tests/labels.test.mjs && node tests/focus.test.mjs && node tests/hero.test.mjs && node tests/demo.test.mjs && node tests/geography.test.mjs && node tests/globe-geometry.test.mjs && node tests/parsers.test.mjs && node tests/region-names.test.mjs && node tests/mcp.test.mjs && node tests/store.test.mjs && node tests/share.test.mjs && node tests/saved-maps.test.mjs && node tests/limits.test.mjs && node tests/view-only.test.mjs && node tests/subnational.test.mjs && node tests/html-export.test.mjs && node tests/seam.test.mjs && node tests/pick.test.mjs",
+    "test": "npm run test:atlas && npm run test:admin && node tests/pixel-map.test.mjs && node tests/choropleth.test.mjs && node tests/timeline.test.mjs && node tests/labels.test.mjs && node tests/focus.test.mjs && node tests/hero.test.mjs && node tests/demo.test.mjs && node tests/geography.test.mjs && node tests/globe-geometry.test.mjs && node tests/parsers.test.mjs && node tests/region-names.test.mjs && node tests/mcp.test.mjs && node tests/store.test.mjs && node tests/share.test.mjs && node tests/saved-maps.test.mjs && node tests/limits.test.mjs && node tests/view-only.test.mjs && node tests/subnational.test.mjs && node tests/html-export.test.mjs && node tests/seam.test.mjs && node tests/pick.test.mjs && node tests/wheel-zoom.test.mjs",
     "preview": "vite preview",
     "prepare:hero": "node scripts/prepare-hero-land.mjs && node scripts/prepare-hero-borders.mjs",
     "lint": "eslint .",
     "start": "node server/start.mjs",
     "test:admin": "node --test tests/admin.test.mjs && node tests/feature-flags.test.mjs",
-    "test:atlas": "node tests/atlas.test.mjs && node tests/search-select.test.mjs && node tests/world-bank.test.mjs && node tests/workspace.test.mjs && node tests/country-insights.test.mjs",
+    "test:atlas": "node tests/atlas.test.mjs && node tests/atlas-controls.test.mjs && node tests/waters.test.mjs && node tests/search-select.test.mjs && node tests/world-bank.test.mjs && node tests/workspace.test.mjs && node tests/country-insights.test.mjs",
     "prepare:world-bank": "node scripts/prepare-world-bank.mjs",
     "verify:world-bank": "node scripts/verify-world-bank.mjs"
   },
   "dependencies": {
     "@fontsource/geist": "^5.2.6",
     "@fontsource/ibm-plex-mono": "^5.2.6",
-    "@modelcontextprotocol/server": "^2.6.0",
     "d3-geo": "^3.1.1",
     "d3-geo-projection": "^4.0.0",
     "d3-interpolate": "^3.0.1",
@@ -37,11 +36,9 @@
     "react-dom": "^18.3.1",
     "three": "^0.185.1",
     "three-geojson-geometry": "^2.1.1",
-    "topojson-client": "^3.1.0",
-    "zod": "^4.6.7"
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.6.0",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
