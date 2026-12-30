@@ -1,0 +1,174 @@
+{
+  "checkedAt": "2026-09-25T20:22:13.061Z",
+  "snapshot": "2026-09-25T20:06:33.415Z",
+  "samples": [
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "country": "BRA",
+      "year": "2024",
+      "value": 2185821610689.31,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "country": "BRA",
+      "year": "2023",
+      "value": 2191131765684.63,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "country": "JPN",
+      "year": "2024",
+      "value": 4190008188358.57,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "country": "JPN",
+      "year": "2023",
+      "value": 4384854269961.93,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "country": "USA",
+      "year": "2024",
+      "value": 29298013000000,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.MKTP.CD",
+      "country": "USA",
+      "year": "2023",
+      "value": 27811517000000,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "country": "BRA",
+      "year": "2024",
+      "value": 211998573,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "country": "BRA",
+      "year": "2023",
+      "value": 211140729,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "country": "JPN",
+      "year": "2024",
+      "value": 123975371,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "country": "JPN",
+      "year": "2023",
+      "value": 124516650,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "country": "USA",
+      "year": "2024",
+      "value": 340003797,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "country": "USA",
+      "year": "2023",
+      "value": 336755052,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "country": "BRA",
+      "year": "2024",
+      "value": 10310.5486973693,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "country": "BRA",
+      "year": "2023",
+      "value": 10377.5892792557,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "country": "JPN",
+      "year": "2024",
+      "value": 33797.1014287876,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "country": "JPN",
+      "year": "2023",
+      "value": 35215.003535366,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "country": "USA",
+      "year": "2024",
+      "value": 86169.6641581917,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "NY.GDP.PCAP.CD",
+      "country": "USA",
+      "year": "2023",
+      "value": 82586.7847707894,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "country": "BRA",
+      "year": "2024",
+      "value": 76.023,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "country": "BRA",
+      "year": "2023",
+      "value": 75.848,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "country": "JPN",
+      "year": "2024",
+      "value": 84.0363414634146,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "country": "JPN",
+      "year": "2023",
+      "value": 84.0412195121951,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "country": "USA",
+      "year": "2024",
+      "value": 78.890243902439,
+      "apiRevision": "2026-07-13"
+    },
+    {
+      "code": "SP.DYN.LE00.IN",
+      "country": "USA",
+      "year": "2023",
+      "value": 78.3853658536585,
+      "apiRevision": "2026-07-13"
+    }
+  ]
+}

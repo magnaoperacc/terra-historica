@@ -1,0 +1,24 @@
+# Terra Historica change log
+
+What changed in Terra Historica, newest first. Dates are Las Vegas time.
+
+## December 29, 2026
+
+The first version. It is built on [Terra Cognita](https://github.com/magnaoperacc/terra-cognita) and has everything Terra Cognita had on this date. Its [change log](https://github.com/magnaoperacc/terra-cognita/blob/main/CHANGELOG.md) covers the work before this.
+
+### Added
+
+- **History.** The world's states, empires and dependencies in any year from 0 to 2026, on the globe and on 2D maps.
+- A timeline with playback, periods, moments to jump to, and bars showing how many borders changed in each year.
+- Colors by form of state, by empire and its colonies, by territory size, or a distinct color for each state. A click in the legend shows one group alone.
+- Territories tied to their owners: drawn in a lighter shade of the owner's color, merged into the owner, or on their own. Selecting a state lists what it owned that year.
+- Search across every state in every year, and a panel with each one's status, size, dates and names over time.
+- Notes on landmark events, and on large states that appear or disappear.
+- History in share links, images, GIF and WebM animations, CSV files and interactive map files.
+- Equal Earth and Mollweide projections.
+- A name and logo: the Magna Opera globe with an open history book.
+
+### Data
+
+- Land a state held by treaty or charter, such as the American West, British Canada and Australia, is shown as its owner's even where the source leaves it blank. `data/atlas/territories.json` gives the basis for each.
+- All historical borders come from [Cliopatria](https://doi.org/10.5281/zenodo.14714684), under CC BY 4.0. [DATA-LICENSES.md](DATA-LICENSES.md) lists every source and what was changed.

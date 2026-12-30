@@ -1,0 +1,250 @@
+/*
+ * Magna Opera — canonical brand tokens
+ *
+ * This is the single source of truth for color, typography, spacing,
+ * shape, layout, and motion across the main site and individual utilities.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Typography
+   * Geist and IBM Plex Mono are the preferred brand faces. The remaining
+   * entries are local fallbacks, so the interface stays usable before web
+   * fonts load or in projects that do not bundle the preferred fonts.
+   */
+  --mo-font-sans: "Geist", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mo-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+  --mo-font-display: var(--mo-font-sans);
+  --mo-font-body: var(--mo-font-sans);
+  --mo-font-data: var(--mo-font-mono);
+
+  --mo-font-weight-regular: 400;
+  --mo-font-weight-medium: 500;
+  --mo-font-weight-semibold: 600;
+  --mo-font-weight-bold: 700;
+
+  /* Fluid type scale, capped to avoid unexpected extremes. */
+  --mo-text-xs: 0.75rem;
+  --mo-text-sm: 0.875rem;
+  --mo-text-md: 1rem;
+  --mo-text-lg: 1.125rem;
+  --mo-text-xl: 1.375rem;
+  --mo-text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --mo-text-3xl: clamp(2rem, 1.55rem + 2vw, 3.25rem);
+  --mo-text-4xl: clamp(2.5rem, 1.8rem + 3vw, 4.75rem);
+
+  --mo-leading-tight: 1.05;
+  --mo-leading-heading: 1.15;
+  --mo-leading-body: 1.6;
+  --mo-leading-data: 1.4;
+  --mo-tracking-tight: -0.035em;
+  --mo-tracking-normal: 0;
+  --mo-tracking-label: 0.08em;
+
+  /* Spacing: use these instead of one-off pixel values. */
+  --mo-space-1: 0.25rem;
+  --mo-space-2: 0.5rem;
+  --mo-space-3: 0.75rem;
+  --mo-space-4: 1rem;
+  --mo-space-5: 1.5rem;
+  --mo-space-6: 2rem;
+  --mo-space-7: 3rem;
+  --mo-space-8: 4rem;
+  --mo-space-9: 6rem;
+
+  /* Shape, layout, and motion */
+  --mo-radius-sm: 0.375rem;
+  --mo-radius-md: 0.625rem;
+  --mo-radius-lg: 1rem;
+  --mo-radius-pill: 999px;
+  --mo-border-width: 1px;
+  --mo-content-width: 75rem;
+  --mo-reading-width: 44rem;
+  --mo-control-height: 2.75rem;
+  --mo-motion-fast: 120ms;
+  --mo-motion-standard: 200ms;
+  --mo-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Brand primitives */
+  --mo-blue-500: #2f6fed;
+  --mo-blue-300: #6ea8ff;
+  --mo-blue-100: #dce8ff;
+  --mo-ink: #171a18;
+  --mo-paper: #f4f2ea;
+  --mo-white: #fcfbf7;
+
+  /* Default: light theme */
+  --mo-background: var(--mo-paper);
+  --mo-surface: var(--mo-white);
+  --mo-surface-subtle: #e9e8e1;
+  --mo-text: var(--mo-ink);
+  --mo-text-muted: #656a64;
+  --mo-text-subtle: #898e87;
+  --mo-border: #d4d2c9;
+  --mo-border-strong: #a9aca4;
+  --mo-accent: var(--mo-blue-500);
+  --mo-accent-hover: #245ccc;
+  --mo-accent-soft: var(--mo-blue-100);
+  --mo-on-accent: #ffffff;
+  --mo-focus-ring: rgba(47, 111, 237, 0.4);
+  --mo-shadow-sm: 0 1px 2px rgba(23, 26, 24, 0.06);
+  --mo-shadow-md: 0 8px 24px rgba(23, 26, 24, 0.09);
+  --mo-logo-monogram: var(--mo-ink);
+  --mo-logo-ring: var(--mo-blue-500);
+
+  /* Feedback and data */
+  --mo-success: #397b52;
+  --mo-warning: #b66a18;
+  --mo-error: #b5473f;
+  --mo-chart-1: var(--mo-blue-500);
+  --mo-chart-2: #7567c7;
+  --mo-chart-3: #d45f52;
+  --mo-chart-4: #2f846e;
+  --mo-chart-5: #b17b20;
+}
+
+/* Explicit theme controls: set data-theme on <html>. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mo-background: #111417;
+  --mo-surface: #191e24;
+  --mo-surface-subtle: #222a32;
+  --mo-text: #f0f3f7;
+  --mo-text-muted: #aab2bc;
+  --mo-text-subtle: #77818c;
+  --mo-border: #343d47;
+  --mo-border-strong: #566270;
+  --mo-accent: var(--mo-blue-300);
+  --mo-accent-hover: #8abaff;
+  --mo-accent-soft: #1c355b;
+  --mo-on-accent: #0c1728;
+  --mo-focus-ring: rgba(110, 168, 255, 0.45);
+  --mo-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --mo-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.3);
+  --mo-logo-monogram: #ffffff;
+  --mo-logo-ring: var(--mo-blue-300);
+  --mo-success: #63c184;
+  --mo-warning: #e9a34c;
+  --mo-error: #f07b72;
+  --mo-chart-1: var(--mo-blue-300);
+  --mo-chart-2: #a99bef;
+  --mo-chart-3: #f18473;
+  --mo-chart-4: #70c9ae;
+  --mo-chart-5: #e5b454;
+}
+
+/* Follow the OS unless the site has an explicit data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --mo-background: #111417;
+    --mo-surface: #191e24;
+    --mo-surface-subtle: #222a32;
+    --mo-text: #f0f3f7;
+    --mo-text-muted: #aab2bc;
+    --mo-text-subtle: #77818c;
+    --mo-border: #343d47;
+    --mo-border-strong: #566270;
+    --mo-accent: var(--mo-blue-300);
+    --mo-accent-hover: #8abaff;
+    --mo-accent-soft: #1c355b;
+    --mo-on-accent: #0c1728;
+    --mo-focus-ring: rgba(110, 168, 255, 0.45);
+    --mo-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --mo-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.3);
+    --mo-logo-monogram: #ffffff;
+    --mo-logo-ring: var(--mo-blue-300);
+    --mo-success: #63c184;
+    --mo-warning: #e9a34c;
+    --mo-error: #f07b72;
+    --mo-chart-1: var(--mo-blue-300);
+    --mo-chart-2: #a99bef;
+    --mo-chart-3: #f18473;
+    --mo-chart-4: #70c9ae;
+    --mo-chart-5: #e5b454;
+  }
+}
+
+/* Optional shared foundations. Projects may import only the tokens above if
+ * they need to preserve an existing reset or component system.
+ */
+html {
+  font-family: var(--mo-font-body);
+  font-size: 100%;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  color: var(--mo-text);
+  background: var(--mo-background);
+  font-size: var(--mo-text-md);
+  font-weight: var(--mo-font-weight-regular);
+  line-height: var(--mo-leading-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-block: 0;
+  color: var(--mo-text);
+  font-family: var(--mo-font-display);
+  font-weight: var(--mo-font-weight-bold);
+  line-height: var(--mo-leading-heading);
+  letter-spacing: var(--mo-tracking-tight);
+}
+
+code,
+kbd,
+pre,
+samp,
+[data-numeric],
+.mo-data {
+  font-family: var(--mo-font-data);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.mo-label {
+  font-family: var(--mo-font-data);
+  font-size: var(--mo-text-xs);
+  font-weight: var(--mo-font-weight-medium);
+  line-height: var(--mo-leading-data);
+  letter-spacing: var(--mo-tracking-label);
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mo-focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mo-motion-fast: 0ms;
+    --mo-motion-standard: 0ms;
+  }
+}
+
+/* Magna Opera identity uses the same semantic palette as its apps. */
+:root { --mo-logo-rays: var(--mo-logo-ring); --mo-focus-outline: var(--mo-accent); --mo-link-text: #245ccc; }
+:root[data-theme="dark"] { --mo-link-text: #6ea8ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --mo-link-text: #6ea8ff; } }
+:focus-visible { outline: 3px solid var(--mo-focus-outline); outline-offset: 3px; }
+
+/* Original Magna Opera identity: artwork only; shared app UI roles stay blue. */
+:root {
+  --mo-original-violet: #713ccb;
+  --mo-original-orchid: #a847b0;
+  --mo-original-coral: #e56b79;
+  --mo-original-orange: #ff9b45;
+  --mo-original-gradient: linear-gradient(180deg, var(--mo-original-violet) 0%, var(--mo-original-orchid) 34%, var(--mo-original-coral) 67%, var(--mo-original-orange) 100%);
+}

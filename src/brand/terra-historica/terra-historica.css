@@ -1,0 +1,47 @@
+/* Terra Historica — Magna Opera sub-brand aliases and product tokens */
+@import url("../magna-opera/colors.css");
+@import url("../magna-opera/compatibility/cu-aliases.css");
+
+:root {
+  /* Keep the parent system authoritative. */
+  --cd-font-display: var(--cu-font-display);
+  --cd-font-body: var(--cu-font-body);
+  --cd-font-data: var(--cu-font-data);
+  --cd-background: var(--cu-background);
+  --cd-surface: var(--cu-surface);
+  --cd-surface-subtle: var(--cu-surface-subtle);
+  --cd-text: var(--cu-text);
+  --cd-text-muted: var(--cu-text-muted);
+  --cd-border: var(--cu-border);
+  --cd-accent: var(--cu-accent);
+  --cd-accent-soft: var(--cu-accent-soft);
+  --cd-focus-ring: var(--cu-focus-ring);
+
+  /* Mapping-specific semantic roles. */
+  --cd-land: var(--cu-surface);
+  --cd-water: var(--cu-accent-soft);
+  --cd-grid: var(--cu-border-strong);
+  --cd-boundary: var(--cu-text-muted);
+  --cd-selection: var(--cu-accent);
+  --cd-no-data: var(--cu-surface-subtle);
+  --cd-tooltip: var(--cu-surface);
+  --cd-tooltip-text: var(--cu-text);
+  --cd-map-shadow: var(--cu-shadow-md);
+}
+
+/* Useful shared treatments for cartographic UI. */
+.cd-coordinate,
+.cd-legend-value,
+.cd-data-value {
+  font-family: var(--cd-font-data);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.cd-map-label {
+  font-family: var(--cd-font-data);
+  font-size: var(--cu-text-xs);
+  font-weight: var(--cu-font-weight-medium);
+  line-height: var(--cu-leading-data);
+  letter-spacing: var(--cu-tracking-label);
+  text-transform: uppercase;
+}

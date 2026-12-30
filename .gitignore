@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-offline/
+.wrangler/
+/_*.mjs
+__pycache__/
+
+# Local working files
+review-data/
+dist-review/
+.venv-raster/
+public/data/history/
+
+# Admin secrets and private runtime storage
+.env
+.env.*
+!.env.example
+admin-data/
+
+# macOS Finder metadata
+.DS_Store

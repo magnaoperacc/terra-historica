@@ -1,0 +1,39 @@
+{
+  "name": "terra-historica",
+  "compatibility_date": "2026-12-27",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Everything else is served as plain files without running (or billing) the Worker.
+    "run_worker_first": ["/mcp", "/api/maps", "/api/maps/*"]
+  },
+  // Maps behind share links, from the app and the MCP server. The first deployment creates the namespace.
+  "kv_namespaces": [{ "binding": "MAPS" }],
+  // Counts what saving costs, so that nobody can run up a bill: worker/budget.js.
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "SaveBudget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SaveBudget"] }],
+  // The most CPU time one request may be billed for. Real ones need a fraction of it.
+  "limits": { "cpu_ms": 3000 },
+  // Per address per minute, counted separately in each Cloudflare location.
+  // SHARE_LIMIT is maps saved from the app, or through /mcp by anyone but Claude.
+  // SAVE_LIMIT is maps saved through Claude, whose users share a few addresses.
+  // READ_LIMIT is maps opened. MCP_LIMIT is all requests to /mcp, where a request
+  // from outside Claude counts five times. Namespace ids are shared by the whole
+  // account: Terra Cognita uses 1001, 1002, 1004 and 1005, and Terra Altera 1003 and 1006.
+  "ratelimits": [
+    { "name": "SAVE_LIMIT", "namespace_id": "1007", "simple": { "limit": 300, "period": 60 } },
+    { "name": "SHARE_LIMIT", "namespace_id": "1008", "simple": { "limit": 20, "period": 60 } },
+    { "name": "READ_LIMIT", "namespace_id": "1009", "simple": { "limit": 300, "period": 60 } },
+    { "name": "MCP_LIMIT", "namespace_id": "1010", "simple": { "limit": 600, "period": 60 } }
+  ],
+  // Only the custom domain: its firewall rules do not cover a workers.dev address.
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "terrahistorica.magnaopera.cc", "custom_domain": true }
+  ],
+  // Cloudflare builds a preview for each pull request and needs this block, even empty.
+  // Previews get no MAPS binding, so neither the app nor the MCP server there can save maps.
+  "previews": {}
+}

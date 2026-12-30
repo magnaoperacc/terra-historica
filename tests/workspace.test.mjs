@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+const storage = new Map();
+globalThis.localStorage = { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) };
+const { getState, set, commit, switchDestination, undo, redo, saveProject, createProject, openProject, getProjectId } = await import('../src/store.js');
+switchDestination('create');
+commit({ data: { USA: { fields: [{ k: 'user value', v: '42' }] } } });
+set({ view: 'map', projection: 'mercator', frameIndex: 4, focus: { key: 'USA', detail: 'countries' }, selection: 'USA' });
+switchDestination('explore');
+assert.deepEqual(getState().data, {});
+assert.equal(getState().view, 'map'); assert.equal(getState().selection, 'USA');
+commit({ timeline: { label: 'GDP', years: ['2020', '2021'], values: { USA: { 2020: 1, 2021: 2 } }, series: {} }, atlas: { a: 'NY.GDP.MKTP.CD' } });
+set({ frameIndex: 1 });
+assert.equal(getState().atlasYear, 1400);
+switchDestination('nowhere'); assert.equal(getState().destination, 'explore', 'an unknown destination is ignored');
+switchDestination('history'); assert.equal(getState().destination, 'history');
+assert.equal(getState().selection, null, 'a country is not a polity'); assert.equal(getState().timeline.years.length, 0);
+set({ atlasYear: 1453, selection: 'ottoman' });
+switchDestination('explore'); assert.equal(getState().selection, 'USA'); assert.equal(getState().atlasYear, 1453, 'the year waits for the next visit');
+assert.equal(getState().frameIndex, 1); assert.equal(getState().atlas.a, 'NY.GDP.MKTP.CD');
+switchDestination('create'); assert.equal(getState().data.USA.fields[0].v, '42');
+undo(); assert.deepEqual(getState().data, {}); redo(); assert.equal(getState().data.USA.fields[0].v, '42');
+assert.equal(getState().projection, 'mercator');
+saveProject('Workspace preservation test'); const id = getProjectId();
+assert(createProject('Other')); assert(openProject(id));
+switchDestination('explore'); assert.equal(getState().frameIndex, 1); assert.equal(getState().timeline.label, 'GDP');
+set({ viewOnly: true }); switchDestination('create'); assert.equal(getState().destination, 'explore');
+set({ viewOnly: false });
+
+// A project saved in History reopens on its year, and a bad year is brought into range.
+const { writeProject } = await import('../src/projects.js');
+const created = { data: { FRA: { fields: [{ k: 'mine', v: '7' }] } }, detail: 'provinces' };
+writeProject('past', 'Past', { destination: 'history', atlasYear: 1914, atlasView: { lens: 'area' }, data: {}, workspaceScenes: { create: created } });
+assert(openProject('past')); assert.equal(getState().destination, 'history'); assert.equal(getState().atlasYear, 1914); assert.equal(getState().atlasView.lens, 'area');
+switchDestination('create'); assert.equal(getState().data.FRA.fields[0].v, '7'); assert.equal(getState().detail, 'provinces');
+writeProject('odd', 'Odd', { destination: 'history', atlasYear: 'soon', detail: 'no-such-level', data: {} }); assert(openProject('odd'));
+assert.equal(getState().atlasYear, 1400); assert.equal(getState().detail, 'countries');
+console.log('PASS destination context, compatible focus/selection, shared view, per-context undo/redo, project persistence and view-only guard');

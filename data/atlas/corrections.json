@@ -1,0 +1,291 @@
+{
+  "geometry": [
+    {
+      "from": 1911,
+      "to": 1911,
+      "source_year": 1912,
+      "names": ["Great Mongol State"],
+      "priority": 100,
+      "reason": "Show Outer Mongolia's declaration of independence in 1911. Its first available native outline is dated 1912; give this inserted territory precedence over the overlapping Qing record. The generalized outline does not settle contemporary recognition or claims.",
+      "evidence": [
+        "https://president.mn/en/2017/12/28/president-of-mongolia-addresses-state-great-khurals-plenary-session-on-occasion-of-106th-anniversary-of-restoration-of-independence/",
+        "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1215"
+      ]
+    },
+    {
+      "from": 1951,
+      "to": 1952,
+      "source_year": 1953,
+      "names": ["People's Republic of China", "Tibet", "Republic of India", "Republic of China"],
+      "reason": "Show the PRC's incorporation of Tibet and establishment of Indian administration at Tawang in 1951. Use the first post-transition 1953 native outlines for China, India and Taiwan together to avoid mixing incompatible shared frontiers. This is a generalized representation, not a survey or endorsement of disputed claims or the circumstances of the Sino-Tibetan agreement.",
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1951v07p2/d97",
+        "https://history.state.gov/historicaldocuments/frus1951v07p2/d185",
+        "https://tawang.nic.in/about-district/"
+      ]
+    },
+    {
+      "from": 1971,
+      "to": 1972,
+      "source_year": 1973,
+      "names": ["Islamic Republic of Pakistan", "People's Republic of Bangladesh"],
+      "reason": "Show Bangladesh from independence in 1971 rather than the source's first 1973 record. Use the matching 1973 Pakistan and Bangladesh outlines; detailed enclaves and the 1972 Kashmir control-line adjustment require separate geometry review.",
+      "evidence": [
+        "https://history.state.gov/milestones/1969-1976/south-asia"
+      ]
+    },
+    {
+      "from": 1990,
+      "to": 1990,
+      "source_year": 1991,
+      "names": [
+        "Federal Republic of Germany",
+        "German Democratic Republic",
+        "Federated Republic of Germany"
+      ],
+      "reason": "Show German reunification in 1990.",
+      "evidence": [
+        "https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/deutschland-wiedervereint-815084"
+      ]
+    },
+    {
+      "from": 1991,
+      "to": 1991,
+      "source_year": 1992,
+      "names": [
+        "Union of Soviet Socialist Republics",
+        "Russian Federation",
+        "Ukraine",
+        "Republic of Belarus",
+        "Republic of Moldova",
+        "Republic of Estonia",
+        "Republic of Latvia",
+        "Republic of Lithuania",
+        "Republic of Armenia",
+        "Republic of Azerbaijan",
+        "Georgia",
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Republic of Tajikistan",
+        "Turkmenistan",
+        "Republic of Uzbekistan"
+      ],
+      "reason": "Include the Soviet dissolution in its actual year; successor geometry comes from the source’s 1992 records.",
+      "evidence": [
+        "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      ]
+    },
+    {
+      "from": 1992,
+      "to": 1992,
+      "source_year": 1991,
+      "names": [
+        "Czechoslovakia",
+        "Czech Republic",
+        "Slovakia"
+      ],
+      "reason": "Retain Czechoslovakia until the 1993 split; upstream places successors in 1992.",
+      "evidence": [
+        "https://mzv.gov.cz/jnp/cz/o_ministerstvu/historie_a_osobnosti_ceske_diplomacie/leden_1993_rozpad_ceskoslovenska_a_vznik.mobi"
+      ]
+    },
+    {
+      "from": 2011,
+      "to": 2013,
+      "source_year": 2014,
+      "names": [
+        "Republic of Sudan",
+        "South Sudan"
+      ],
+      "reason": "Include South Sudan from independence in 2011; source geometry is generalized from its first available 2014 record, not a survey of the 2011 contested frontier.",
+      "evidence": [
+        "https://www.un.org/en/about-us/member-states/south-sudan"
+      ]
+    },
+    {
+      "from": 1911,
+      "to": 1919,
+      "source_year": 1910,
+      "names": [
+        "Mexico",
+        "(Mexico)"
+      ],
+      "reason": "Keep Mexico’s international outline during the Mexican Revolution; upstream fragments or omits Mexico in these years. Uses its 1910 country outline at world-map scale, without asserting a particular revolutionary government or a surveyed river channel.",
+      "evidence": [
+        "https://www.loc.gov/resource/g4411sm.gct00282/?sp=5",
+        "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/",
+        "https://www.ibwc.gov/about-us/historical-timeline/"
+      ]
+    }
+  ],
+  "names": {
+    "Kingdom of Monaco": "Principality of Monaco",
+    "Great Mongol State": "Mongolia",
+    "Denmark-Norway": "Denmark",
+    "Kingdom of Great Britain": "United Kingdom",
+    "First Hellenic Republic": "Greece",
+    "Third Hellenic Republic": "Greece",
+    "Kingdom of Lithuania": "Lithuania",
+    "Empire of Haiti": "Haiti",
+    "Second French Empire": "French territories",
+    "United Principalities of Moldavia and Wallachia": "Romania",
+    "Argentine Confederation": "Argentina",
+    "Mali Federation": "Mali",
+    "Communist Cuba": "Cuba",
+    "Communist Laos": "Laos",
+    "Iragi Republic": "Iraq"
+  },
+  "renames": [
+    {
+      "from": 1900,
+      "to": 1915,
+      "names": ["Serbs"],
+      "name": "Kingdom of Serbia",
+      "reason": "The source uses the ethnicity Serbs as the country label. The contemporary 1901 extradition treaty identifies the Kingdom of Servia. Correct only active native Serbs records in 1900–1915, without introducing new wartime territory or changing geometry.",
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1902/d871",
+        "https://history.state.gov/historicaldocuments/frus1902/d75"
+      ]
+    },
+    {
+      "from": 1908,
+      "to": 1944,
+      "names": ["Principality of Bulgaria"],
+      "name": "Kingdom of Bulgaria",
+      "reason": "Bulgaria proclaimed independence and became a kingdom in 1908. The source incorrectly retains Principality through its last active record with that name in 1944. Correct the label on those existing records without changing territory or extending their active dates.",
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1909/d61"
+      ]
+    },
+    {
+      "from": 1910,
+      "to": 1910,
+      "names": ["Natalia Republic"],
+      "name": "British Africa",
+      "reason": "Natal joins the Cape, Transvaal and Orange River Colony in the Union of South Africa on 31 May 1910. The other three constituents are already grouped within the native British Africa record. Merge only Natal into that same cartographic aggregate so its provincial limit is no longer displayed as a separate international border. This source aggregate also contains other British African territories and does not delineate the Union separately; no later geometry is imported.",
+      "evidence": [
+        "https://www.legislation.gov.uk/ukpga/Edw7/9/9/pdfs/ukpga_19090009_en.pdf",
+        "https://history.state.gov/historicaldocuments/frus1958-60v14/d22"
+      ]
+    },
+    {
+      "from": 1900,
+      "to": 1909,
+      "names": ["Natalia Republic"],
+      "name": "Colony of Natal",
+      "reason": "Natalia Republic ended in 1843. These native 1898–1910 records cover Natal, which was a British colony before it joined the Union of South Africa in 1910. Correct the name without certifying the coarse source frontier.",
+      "evidence": [
+        "https://api.parliament.uk/historic-hansard/commons/1900/jan/30/first-days-debate",
+        "https://www.legislation.gov.uk/ukpga/Edw7/9/9/pdfs/ukpga_19090009_en.pdf"
+      ]
+    },
+    {
+      "from": 1900,
+      "to": 1907,
+      "names": ["Belgian Congo"],
+      "name": "Congo Free State",
+      "qid": "Q76048",
+      "reason": "The source uses Belgian Congo before the 1908 annexation. Correct the identity for 1900-1907 without claiming a revised frontier survey.",
+      "evidence": [
+        "https://history.state.gov/countries/congo-free-state",
+        "https://history.state.gov/historicaldocuments/frus1908/d523",
+        "https://api.parliament.uk/historic-hansard/commons/1908/dec/09/the-congo-free-state",
+        "https://library.law.fsu.edu/Digital-Collections/LimitsinSeas/pdf/ibs127.pdf"
+      ]
+    }
+  ],
+  "events": {
+    "1908": [
+      {
+        "text": "Belgium annexes the Congo Free State as the Belgian Congo.",
+        "url": "https://history.state.gov/historicaldocuments/frus1908/d523"
+      }
+    ],
+    "1910": [
+      {
+        "text": "Natal, the Cape, Transvaal and Orange River Colony unite as the Union of South Africa. The source groups the Union within British Africa.",
+        "url": "https://www.legislation.gov.uk/ukpga/Edw7/9/9/pdfs/ukpga_19090009_en.pdf"
+      },
+      {
+        "text": "The Lado Enclave passes from Belgian administration to Anglo-Egyptian Sudan.",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1910/jul/14/lado-enclave-belgian-garrisons"
+      }
+    ],
+    "1911": [
+      {
+        "text": "Outer Mongolia declares independence from the Qing Empire.",
+        "url": "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1215"
+      }
+    ],
+    "1918": [
+      {
+        "text": "The First World War ends; new states emerge in central and eastern Europe.",
+        "url": "https://www.loc.gov/resource/g6800m.gct00398/?sp=4"
+      }
+    ],
+    "1919": [
+      {
+        "text": "The Paris peace settlement redraws borders across Europe.",
+        "url": "https://www.loc.gov/resource/g5701s.ct004275/"
+      }
+    ],
+    "1950": [
+      {
+        "text": "PRC forces capture Hainan; Nationalist forces evacuate to Taiwan.",
+        "url": "https://history.state.gov/historicaldocuments/frus1950v06/d174"
+      }
+    ],
+    "1951": [
+      {
+        "text": "The Sino-Tibetan agreement brings Tibet under PRC authority; its circumstances and legitimacy remain disputed.",
+        "url": "https://history.state.gov/historicaldocuments/frus1951v07p2/d97"
+      },
+      {
+        "text": "India establishes regular administration at Tawang.",
+        "url": "https://tawang.nic.in/about-district/"
+      }
+    ],
+    "1960": [
+      {
+        "text": "A major wave of African independence breaks up colonial territories.",
+        "url": "https://www.un.org/dppa/decolonization/history/former-trust-and-nsgts"
+      }
+    ],
+    "1971": [
+      {
+        "text": "Bangladesh becomes independent from Pakistan.",
+        "url": "https://history.state.gov/milestones/1969-1976/south-asia"
+      }
+    ],
+    "1975": [
+      {
+        "text": "Sikkim becomes a state of India; the separate protected kingdom ends.",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d261"
+      }
+    ],
+    "1990": [
+      {
+        "text": "Germany reunifies.",
+        "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/deutschland-wiedervereint-815084"
+      }
+    ],
+    "1991": [
+      {
+        "text": "The Soviet Union dissolves into independent states.",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    ],
+    "1993": [
+      {
+        "text": "Czechoslovakia separates into the Czech Republic and Slovakia.",
+        "url": "https://mzv.gov.cz/jnp/cz/o_ministerstvu/historie_a_osobnosti_ceske_diplomacie/leden_1993_rozpad_ceskoslovenska_a_vznik.mobi"
+      }
+    ],
+    "2011": [
+      {
+        "text": "South Sudan becomes independent.",
+        "url": "https://www.un.org/en/about-us/member-states/south-sudan"
+      }
+    ]
+  }
+}

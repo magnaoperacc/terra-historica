@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><title>Pixel map renderer checks</title></head><body>
+<pre id="result">Running…</pre><button id="default">Test default 20 km²/px</button><button id="finest">Test finest 1 km²/px</button><pre id="large"></pre>
+<script type="module">
+import { renderPixelMap, preparePixelScene, PIXEL_DEFAULTS } from '/src/pixelMap.js';
+import { exportPixelPNG } from '/src/pixelPng.js';
+import { geoPath } from 'd3-geo';
+import { exportProjection, geographicBorders, PROJECTIONS, SPHERE } from '/src/mapProjections.js';
+import { loadRegions, loadRaw } from '/src/geo.js';
+const result=document.querySelector('#result'), large=document.querySelector('#large');
+const assert=(ok,msg)=>{if(!ok) throw Error(msg);};
+const pixel=(canvas,x,y)=>[...canvas.getContext('2d').getImageData(x,y,1,1).data].join(',');
+const scene={size:{w:2200,h:270},transform:{k:1,x:0,y:0},landPaths:['M5,5L2190,5L2190,265L5,265Z'],bordersPath:'M2048,5L2048,265',riversPath:'M5,128L2190,128',lakePaths:['M2040,120L2060,120L2060,140L2040,140Z']};
+const rgba=canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+const decode=async blob=>{const img=await createImageBitmap(blob);const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;canvas.getContext('2d').drawImage(img,0,0);img.close();return canvas;};
+try {
+  for(const scale of [1,2,3]) for(const borderWidth of [1,2,5]) {
+    const canvas=renderPixelMap(scene,{scale,borderWidth,output:'borders'});
+    const row=canvas.getContext('2d').getImageData(0,20*scale,canvas.width,1).data;
+    let count=0;for(let i=3;i<row.length;i+=4) if(row[i])count++;
+    assert(count===borderWidth,'Exact thickness at each resolution');
+  }
+  for(const thickness of [1,2,5]) {
+    const shape={...scene,bordersPath:'M2000,20L2100,220',riversPath:'',lakePaths:[]};
+    const single=renderPixelMap(shape,{borderWidth:thickness,output:'borders'});
+    const repeated=renderPixelMap({...shape,bordersPath:shape.bordersPath+'M2100,220L2000,20'+shape.bordersPath},
+      {borderWidth:thickness,output:'borders',outlines:{borders:true}});
+    const repeatedPixels=rgba(repeated);
+    assert(rgba(single).every((v,i)=>v===repeatedPixels[i]),'Repeated and reversed borders must not flare, including black outlines');
+    const diagonal=await decode(await exportPixelPNG(preparePixelScene(shape),{...PIXEL_DEFAULTS,borderWidth:thickness,output:'borders'}));
+    const expected=rgba(single),actual=rgba(diagonal);
+    assert(expected.every((v,i)=>v===actual[i]),'Diagonal border phase across tile seams');
+  }
+  const fractionalLake='M2000.3,90.4L2070.6,95.2L2065.1,160.7L2000.3,90.4Z';
+  const lakeScene={...scene,lakePaths:[fractionalLake]};
+  const once=rgba(renderPixelMap(lakeScene,{output:'lakes',outlines:{lakes:true},borderWidth:3}));
+  const overlap=rgba(renderPixelMap({...lakeScene,lakePaths:[fractionalLake,fractionalLake,fractionalLake]},
+    {output:'lakes',outlines:{lakes:true},borderWidth:3}));
+  assert(once.every((v,i)=>v===overlap[i]),'Overlapping lake objects must not build alpha or flare outlines');
+  const options={...PIXEL_DEFAULTS,borderWidth:3,outlines:{rivers:true,lakes:true,land:true,water:true,borders:true}};
+  const direct=renderPixelMap(scene,options);
+  const tiled=await decode(await exportPixelPNG(preparePixelScene(scene),options));
+  const a=rgba(direct),b=rgba(tiled);
+  assert(a.every((v,i)=>v===b[i]),'Tiled outlines must match full canvas across tile and stripe seams');
+  assert(pixel(direct,100,125)==='0,0,0,255','River outline');
+  assert(pixel(direct,100,128)==='139,180,247,255','River stays blue inside outline');
+  const reordered=renderPixelMap(scene,{order:['land','water','borders','lakes','rivers']});
+  assert(pixel(reordered,2048,128)==='139,180,247,255','Layer reorder');
+  const dry=renderPixelMap(scene,{rivers:false,lakes:false});
+  assert(pixel(dry,100,128)==='255,255,255,255','Hydrology disabled');
+  let cancelled=false;
+  try {await exportPixelPNG(preparePixelScene(scene),options,{cancelled:()=>true});} catch(e){cancelled=/cancelled/.test(e.message);}
+  assert(cancelled,'Cancellation must stop the encoder');
+  const regions=await loadRegions('countries');
+  const [rivers,lakes]=await Promise.all([loadRaw('rivers'),loadRaw('lakes')]);
+  const makeScene=(quality,id='naturalEarth')=>{
+    const frame=exportProjection(id,quality,11),path=geoPath(frame.projection);
+    return preparePixelScene({size:{w:frame.width,h:frame.height},transform:{k:1,x:0,y:0},spherePath:path(SPHERE),landPaths:regions.map(r=>path(r.feature)),bordersPath:path(geographicBorders(regions.map(r=>r.feature))),riversPath:path(rivers),lakePaths:lakes.features.map(f=>path(f))});
+  };
+  for(const id of Object.keys(PROJECTIONS)) {
+    const frame=exportProjection(id,1000,11),path=geoPath(frame.projection),bounds=path.bounds(SPHERE);
+    assert(Math.abs(bounds[0][0])<0.01&&Math.abs(bounds[0][1])<0.01,'Frame starts at projection bounds');
+    assert(frame.height-bounds[1][1]<1.1 && frame.width-bounds[1][0]<1.1,'No extra bottom or side padding');
+    const east=frame.projection([179,66]),west=frame.projection([-179,66]);
+    assert(Math.abs(east[0]-west[0])<frame.width*.05,'Russia crosses old dateline contiguously');
+  }
+  const world=makeScene(1000),blob=await exportPixelPNG(world,PIXEL_DEFAULTS),canvas=await decode(blob);
+  const pixels=rgba(canvas),colors=new Set();
+  for(let i=0;i<pixels.length;i+=4) if(pixels[i+3]) {assert(pixels[i+3]===255,'Whole alpha');colors.add(`${pixels[i]},${pixels[i+1]},${pixels[i+2]}`);}
+  assert(colors.size===3,'Three solid colors');
+  assert(pixel(canvas,0,canvas.height-1)==='0,0,0,0','Outside projection is transparent');
+  const mid=pixel(canvas,Math.floor(canvas.width/2),canvas.height-2);
+  assert(mid==='255,255,255,255'||mid==='0,0,0,255','No blue band below Antarctica');
+  canvas.style.maxWidth='100%'; document.body.append(canvas);
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='pixel-world-test.png';link.textContent='Download verified PNG';document.body.append(link);
+  result.textContent='PASS: centered full world; Antarctica reaches bottom; six projections; Russia seam; exact 1/2/5px widths; outlines; ordering; hydrology; cancellation; tiled PNG decodes and matches full renderer pixel-for-pixel.';
+  async function runLarge(quality) {
+    const start=performance.now();large.textContent='Preparing…';
+    try {
+      const world=makeScene(quality);
+      const blob=await exportPixelPNG(world,PIXEL_DEFAULTS,{onProgress:({done,total})=>large.textContent=`Rendering ${quality} km²/px: ${Math.round(done/total*100)}%`});
+      // Inflate incrementally, checking row filters and palette indices without
+      // allocating a canvas larger than the browser supports.
+      const bytes=new Uint8Array(await blob.arrayBuffer()),view=new DataView(bytes.buffer),parts=[];
+      let offset=8;
+      while(offset<bytes.length){const n=view.getUint32(offset);const type=String.fromCharCode(...bytes.slice(offset+4,offset+8));if(type==='IDAT')parts.push(bytes.slice(offset+8,offset+8+n));offset+=n+12;}
+      const reader=new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+      let count=0;
+      while(true){const {value,done}=await reader.read();if(done)break;for(const v of value){if(count%(world.size.w+1)===0)assert(v===0,'Row filter');else assert(v<=4,'Palette index');count++;}}
+      assert(count===(world.size.w+1)*world.size.h,'Complete PNG row data');
+      large.textContent=`PASS ${quality} km²/px: ${world.size.w}×${world.size.h}; ${(blob.size/1e6).toFixed(2)} MB PNG; ${((performance.now()-start)/1000).toFixed(1)}s; every row and palette index verified.`;
+    }catch(e){large.textContent='FAIL: '+e.message;}
+  }
+  document.querySelector('#default').onclick=()=>runLarge(20);
+  document.querySelector('#finest').onclick=()=>runLarge(1);
+}catch(error){result.textContent='FAIL: '+error.message;}
+</script></body></html>

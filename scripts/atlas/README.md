@@ -1,0 +1,26 @@
+# Building the historical atlas
+
+The files in `public/data/atlas/` are built from one source, Cliopatria v0.1.3 (CC BY 4.0). See [DATA-LICENSES.md](../../DATA-LICENSES.md).
+
+You need Python 3.11 or newer with `shapely` 2.1 and `numpy`, and the Cliopatria release. The address and checksums are in `data/atlas/sources.json`. The builder refuses any other file.
+
+```bash
+mkdir -p work
+node scripts/atlas/pack_atlas.mjs inputs work
+python3 scripts/atlas/build_atlas.py --cliopatria cliopatria_polities_only.geojson --land work/land.json --microstates work/microstates.json --areas work/areas.json --lakes work/lakes.json --out work/atlas.json
+node --max-old-space-size=8000 scripts/atlas/pack_atlas.mjs pack work/atlas.json
+```
+
+The build takes several minutes. Add `--stage work/stage.pkl` to keep the resolved years, so that a change to the shoreline step alone does not work them out again; delete that file after changing anything in `data/atlas/`. `work/` is not needed afterwards.
+
+| File | Holds |
+| --- | --- |
+| `data/atlas/sources.json` | Where the data comes from, its license and checksums |
+| `data/atlas/corrections.json` | Dated fixes to the source, with evidence |
+| `data/atlas/polity-rules.json` | Display names, forms of state, dependencies, who owns them, and states added from Natural Earth |
+| `data/atlas/territories.json` | Legally held land the source leaves blank, statehood years, and possessions to separate from their home country |
+| `data/atlas/chronology.json` | Eras and landmark events |
+
+Historical shapes are cut to one line just offshore of Natural Earth's coast, and the app draws the sea and its coast over them. `src/atlas/coast.js` traces that same coast for selection and focus outlines. Never draw a shape's own outer edge as a shoreline.
+
+`world_topology.json` has to stay under 25 MB, the most Cloudflare serves as one file. Outlines are most of it. Inland borders are not stored twice: `inland` marks, for each shared arc, whether it is a border or a shore.

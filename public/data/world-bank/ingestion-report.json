@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "adapterVersion": "wb-v2-wdi/1",
+  "retrievedAt": "2026-09-25T20:06:33.415Z",
+  "sha256": "60439e2fddf05232e10db99cefbdacfac0a9d1fb710431be93ba7d764aab618e",
+  "crosswalk": {
+    "mapped": 215,
+    "unmatched": [
+      {
+        "worldBankId": "CHI",
+        "name": "Channel Islands",
+        "reason": "No exact Natural Earth ISO_A3 identifier; no inferred mapping"
+      },
+      {
+        "worldBankId": "XKX",
+        "name": "Kosovo",
+        "reason": "No exact Natural Earth ISO_A3 identifier; no inferred mapping"
+      }
+    ],
+    "geographyHash": "7b4edd0a7762e62801e36951228e2d6eebc83d63773dcf27aa32104da6dfd93a"
+  },
+  "indicators": {
+    "NY.GDP.MKTP.CD": {
+      "total": 17490,
+      "mapped": 14190,
+      "aggregateRows": 3168,
+      "nulls": 2745,
+      "unmatched": {
+        "CHI": 66,
+        "XKX": 66
+      },
+      "revisions": [],
+      "revisionBaseline": null,
+      "latestYear": "2025",
+      "apiRevision": "2026-07-13",
+      "sourceOrganization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0",
+      "licenseEvidence": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "pages": [
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=1",
+          "page": 1,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=2",
+          "page": 2,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=3",
+          "page": 3,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=4",
+          "page": 4,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        }
+      ]
+    },
+    "SP.POP.TOTL": {
+      "total": 17490,
+      "mapped": 14190,
+      "aggregateRows": 3168,
+      "nulls": 96,
+      "unmatched": {
+        "CHI": 66,
+        "XKX": 66
+      },
+      "revisions": [],
+      "revisionBaseline": null,
+      "latestYear": "2025",
+      "apiRevision": "2026-07-13",
+      "sourceOrganization": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+      "license": "CC BY 4.0",
+      "licenseEvidence": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "pages": [
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=1",
+          "page": 1,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=2",
+          "page": 2,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=3",
+          "page": 3,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=4",
+          "page": 4,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        }
+      ]
+    },
+    "NY.GDP.PCAP.CD": {
+      "total": 17490,
+      "mapped": 14190,
+      "aggregateRows": 3168,
+      "nulls": 2745,
+      "unmatched": {
+        "CHI": 66,
+        "XKX": 66
+      },
+      "revisions": [],
+      "revisionBaseline": null,
+      "latestYear": "2025",
+      "apiRevision": "2026-07-13",
+      "sourceOrganization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "license": "CC BY 4.0",
+      "licenseEvidence": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+      "pages": [
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=1",
+          "page": 1,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=2",
+          "page": 2,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=3",
+          "page": 3,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=4",
+          "page": 4,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        }
+      ]
+    },
+    "SP.DYN.LE00.IN": {
+      "total": 17490,
+      "mapped": 14190,
+      "aggregateRows": 3168,
+      "nulls": 364,
+      "unmatched": {
+        "CHI": 66,
+        "XKX": 66
+      },
+      "revisions": [],
+      "revisionBaseline": null,
+      "latestYear": "2024",
+      "apiRevision": "2026-07-13",
+      "sourceOrganization": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+      "license": "CC BY 4.0",
+      "licenseEvidence": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "pages": [
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=1",
+          "page": 1,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=2",
+          "page": 2,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=3",
+          "page": 3,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        },
+        {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?source=2&date=1960%3A2026&footnote=y&format=json&per_page=5000&page=4",
+          "page": 4,
+          "pages": 4,
+          "per_page": 5000,
+          "total": 17490,
+          "sourceid": "2",
+          "lastupdated": "2026-07-13"
+        }
+      ]
+    }
+  }
+}

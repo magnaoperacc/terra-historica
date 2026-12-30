@@ -1,0 +1,2169 @@
+{
+  "version": 1,
+  "createdAt": "2026-09-25T20:06:33.415Z",
+  "geographyHash": "7b4edd0a7762e62801e36951228e2d6eebc83d63773dcf27aa32104da6dfd93a",
+  "entries": [
+    {
+      "worldBankId": "ABW",
+      "worldBankIso2": "AW",
+      "regionKey": "ABW",
+      "worldBankName": "Aruba",
+      "naturalEarthName": "Aruba",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ABW equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "AFG",
+      "worldBankIso2": "AF",
+      "regionKey": "AFG",
+      "worldBankName": "Afghanistan",
+      "naturalEarthName": "Afghanistan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id AFG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "AGO",
+      "worldBankIso2": "AO",
+      "regionKey": "AGO",
+      "worldBankName": "Angola",
+      "naturalEarthName": "Angola",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id AGO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ALB",
+      "worldBankIso2": "AL",
+      "regionKey": "ALB",
+      "worldBankName": "Albania",
+      "naturalEarthName": "Albania",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ALB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "AND",
+      "worldBankIso2": "AD",
+      "regionKey": "AND",
+      "worldBankName": "Andorra",
+      "naturalEarthName": "Andorra",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id AND equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ARE",
+      "worldBankIso2": "AE",
+      "regionKey": "ARE",
+      "worldBankName": "United Arab Emirates",
+      "naturalEarthName": "United Arab Emirates",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ARE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ARG",
+      "worldBankIso2": "AR",
+      "regionKey": "ARG",
+      "worldBankName": "Argentina",
+      "naturalEarthName": "Argentina",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ARG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ARM",
+      "worldBankIso2": "AM",
+      "regionKey": "ARM",
+      "worldBankName": "Armenia",
+      "naturalEarthName": "Armenia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ARM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ASM",
+      "worldBankIso2": "AS",
+      "regionKey": "ASM",
+      "worldBankName": "American Samoa",
+      "naturalEarthName": "American Samoa",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ASM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ATG",
+      "worldBankIso2": "AG",
+      "regionKey": "ATG",
+      "worldBankName": "Antigua and Barbuda",
+      "naturalEarthName": "Antigua and Barbuda",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ATG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "AUS",
+      "worldBankIso2": "AU",
+      "regionKey": "AUS",
+      "worldBankName": "Australia",
+      "naturalEarthName": "Australia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id AUS equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "AUT",
+      "worldBankIso2": "AT",
+      "regionKey": "AUT",
+      "worldBankName": "Austria",
+      "naturalEarthName": "Austria",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id AUT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "AZE",
+      "worldBankIso2": "AZ",
+      "regionKey": "AZE",
+      "worldBankName": "Azerbaijan",
+      "naturalEarthName": "Azerbaijan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id AZE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BDI",
+      "worldBankIso2": "BI",
+      "regionKey": "BDI",
+      "worldBankName": "Burundi",
+      "naturalEarthName": "Burundi",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BDI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BEL",
+      "worldBankIso2": "BE",
+      "regionKey": "BEL",
+      "worldBankName": "Belgium",
+      "naturalEarthName": "Belgium",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BEL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BEN",
+      "worldBankIso2": "BJ",
+      "regionKey": "BEN",
+      "worldBankName": "Benin",
+      "naturalEarthName": "Benin",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BEN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BFA",
+      "worldBankIso2": "BF",
+      "regionKey": "BFA",
+      "worldBankName": "Burkina Faso",
+      "naturalEarthName": "Burkina Faso",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BFA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BGD",
+      "worldBankIso2": "BD",
+      "regionKey": "BGD",
+      "worldBankName": "Bangladesh",
+      "naturalEarthName": "Bangladesh",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BGD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BGR",
+      "worldBankIso2": "BG",
+      "regionKey": "BGR",
+      "worldBankName": "Bulgaria",
+      "naturalEarthName": "Bulgaria",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BGR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BHR",
+      "worldBankIso2": "BH",
+      "regionKey": "BHR",
+      "worldBankName": "Bahrain",
+      "naturalEarthName": "Bahrain",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BHR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BHS",
+      "worldBankIso2": "BS",
+      "regionKey": "BHS",
+      "worldBankName": "Bahamas, The",
+      "naturalEarthName": "Bahamas",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BHS equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BIH",
+      "worldBankIso2": "BA",
+      "regionKey": "BIH",
+      "worldBankName": "Bosnia and Herzegovina",
+      "naturalEarthName": "Bosnia and Herz.",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BIH equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BLR",
+      "worldBankIso2": "BY",
+      "regionKey": "BLR",
+      "worldBankName": "Belarus",
+      "naturalEarthName": "Belarus",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BLR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BLZ",
+      "worldBankIso2": "BZ",
+      "regionKey": "BLZ",
+      "worldBankName": "Belize",
+      "naturalEarthName": "Belize",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BLZ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BMU",
+      "worldBankIso2": "BM",
+      "regionKey": "BMU",
+      "worldBankName": "Bermuda",
+      "naturalEarthName": "Bermuda",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BMU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BOL",
+      "worldBankIso2": "BO",
+      "regionKey": "BOL",
+      "worldBankName": "Bolivia",
+      "naturalEarthName": "Bolivia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BOL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BRA",
+      "worldBankIso2": "BR",
+      "regionKey": "BRA",
+      "worldBankName": "Brazil",
+      "naturalEarthName": "Brazil",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BRA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BRB",
+      "worldBankIso2": "BB",
+      "regionKey": "BRB",
+      "worldBankName": "Barbados",
+      "naturalEarthName": "Barbados",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BRB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BRN",
+      "worldBankIso2": "BN",
+      "regionKey": "BRN",
+      "worldBankName": "Brunei Darussalam",
+      "naturalEarthName": "Brunei",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BRN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BTN",
+      "worldBankIso2": "BT",
+      "regionKey": "BTN",
+      "worldBankName": "Bhutan",
+      "naturalEarthName": "Bhutan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BTN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "BWA",
+      "worldBankIso2": "BW",
+      "regionKey": "BWA",
+      "worldBankName": "Botswana",
+      "naturalEarthName": "Botswana",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id BWA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CAF",
+      "worldBankIso2": "CF",
+      "regionKey": "CAF",
+      "worldBankName": "Central African Republic",
+      "naturalEarthName": "Central African Rep.",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CAF equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CAN",
+      "worldBankIso2": "CA",
+      "regionKey": "CAN",
+      "worldBankName": "Canada",
+      "naturalEarthName": "Canada",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CAN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CHE",
+      "worldBankIso2": "CH",
+      "regionKey": "CHE",
+      "worldBankName": "Switzerland",
+      "naturalEarthName": "Switzerland",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CHE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CHL",
+      "worldBankIso2": "CL",
+      "regionKey": "CHL",
+      "worldBankName": "Chile",
+      "naturalEarthName": "Chile",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CHL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CHN",
+      "worldBankIso2": "CN",
+      "regionKey": "CHN",
+      "worldBankName": "China",
+      "naturalEarthName": "China",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CHN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CIV",
+      "worldBankIso2": "CI",
+      "regionKey": "CIV",
+      "worldBankName": "Cote d'Ivoire",
+      "naturalEarthName": "Côte d'Ivoire",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CIV equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CMR",
+      "worldBankIso2": "CM",
+      "regionKey": "CMR",
+      "worldBankName": "Cameroon",
+      "naturalEarthName": "Cameroon",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CMR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "COD",
+      "worldBankIso2": "CD",
+      "regionKey": "COD",
+      "worldBankName": "Congo, Dem. Rep.",
+      "naturalEarthName": "Dem. Rep. Congo",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id COD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "COG",
+      "worldBankIso2": "CG",
+      "regionKey": "COG",
+      "worldBankName": "Congo, Rep.",
+      "naturalEarthName": "Congo",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id COG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "COL",
+      "worldBankIso2": "CO",
+      "regionKey": "COL",
+      "worldBankName": "Colombia",
+      "naturalEarthName": "Colombia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id COL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "COM",
+      "worldBankIso2": "KM",
+      "regionKey": "COM",
+      "worldBankName": "Comoros",
+      "naturalEarthName": "Comoros",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id COM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CPV",
+      "worldBankIso2": "CV",
+      "regionKey": "CPV",
+      "worldBankName": "Cabo Verde",
+      "naturalEarthName": "Cape Verde",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CPV equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CRI",
+      "worldBankIso2": "CR",
+      "regionKey": "CRI",
+      "worldBankName": "Costa Rica",
+      "naturalEarthName": "Costa Rica",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CRI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CUB",
+      "worldBankIso2": "CU",
+      "regionKey": "CUB",
+      "worldBankName": "Cuba",
+      "naturalEarthName": "Cuba",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CUB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CUW",
+      "worldBankIso2": "CW",
+      "regionKey": "CUW",
+      "worldBankName": "Curacao",
+      "naturalEarthName": "Curaçao",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CUW equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CYM",
+      "worldBankIso2": "KY",
+      "regionKey": "CYM",
+      "worldBankName": "Cayman Islands",
+      "naturalEarthName": "Cayman Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CYM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CYP",
+      "worldBankIso2": "CY",
+      "regionKey": "CYP",
+      "worldBankName": "Cyprus",
+      "naturalEarthName": "Cyprus",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CYP equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "CZE",
+      "worldBankIso2": "CZ",
+      "regionKey": "CZE",
+      "worldBankName": "Czechia",
+      "naturalEarthName": "Czechia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id CZE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "DEU",
+      "worldBankIso2": "DE",
+      "regionKey": "DEU",
+      "worldBankName": "Germany",
+      "naturalEarthName": "Germany",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id DEU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "DJI",
+      "worldBankIso2": "DJ",
+      "regionKey": "DJI",
+      "worldBankName": "Djibouti",
+      "naturalEarthName": "Djibouti",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id DJI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "DMA",
+      "worldBankIso2": "DM",
+      "regionKey": "DMA",
+      "worldBankName": "Dominica",
+      "naturalEarthName": "Dominica",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id DMA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "DNK",
+      "worldBankIso2": "DK",
+      "regionKey": "DNK",
+      "worldBankName": "Denmark",
+      "naturalEarthName": "Denmark",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id DNK equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "DOM",
+      "worldBankIso2": "DO",
+      "regionKey": "DOM",
+      "worldBankName": "Dominican Republic",
+      "naturalEarthName": "Dominican Rep.",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id DOM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "DZA",
+      "worldBankIso2": "DZ",
+      "regionKey": "DZA",
+      "worldBankName": "Algeria",
+      "naturalEarthName": "Algeria",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id DZA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ECU",
+      "worldBankIso2": "EC",
+      "regionKey": "ECU",
+      "worldBankName": "Ecuador",
+      "naturalEarthName": "Ecuador",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ECU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "EGY",
+      "worldBankIso2": "EG",
+      "regionKey": "EGY",
+      "worldBankName": "Egypt, Arab Rep.",
+      "naturalEarthName": "Egypt",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id EGY equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ERI",
+      "worldBankIso2": "ER",
+      "regionKey": "ERI",
+      "worldBankName": "Eritrea",
+      "naturalEarthName": "Eritrea",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ERI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ESP",
+      "worldBankIso2": "ES",
+      "regionKey": "ESP",
+      "worldBankName": "Spain",
+      "naturalEarthName": "Spain",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ESP equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "EST",
+      "worldBankIso2": "EE",
+      "regionKey": "EST",
+      "worldBankName": "Estonia",
+      "naturalEarthName": "Estonia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id EST equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ETH",
+      "worldBankIso2": "ET",
+      "regionKey": "ETH",
+      "worldBankName": "Ethiopia",
+      "naturalEarthName": "Ethiopia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ETH equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "FIN",
+      "worldBankIso2": "FI",
+      "regionKey": "FIN",
+      "worldBankName": "Finland",
+      "naturalEarthName": "Finland",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id FIN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "FJI",
+      "worldBankIso2": "FJ",
+      "regionKey": "FJI",
+      "worldBankName": "Fiji",
+      "naturalEarthName": "Fiji",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id FJI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "FRA",
+      "worldBankIso2": "FR",
+      "regionKey": "FRA",
+      "worldBankName": "France",
+      "naturalEarthName": "France",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id FRA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "FRO",
+      "worldBankIso2": "FO",
+      "regionKey": "FRO",
+      "worldBankName": "Faroe Islands",
+      "naturalEarthName": "Faroe Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id FRO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "FSM",
+      "worldBankIso2": "FM",
+      "regionKey": "FSM",
+      "worldBankName": "Micronesia, Fed. Sts.",
+      "naturalEarthName": "Federated States of Micronesia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id FSM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GAB",
+      "worldBankIso2": "GA",
+      "regionKey": "GAB",
+      "worldBankName": "Gabon",
+      "naturalEarthName": "Gabon",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GAB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GBR",
+      "worldBankIso2": "GB",
+      "regionKey": "GBR",
+      "worldBankName": "United Kingdom",
+      "naturalEarthName": "United Kingdom",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GBR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GEO",
+      "worldBankIso2": "GE",
+      "regionKey": "GEO",
+      "worldBankName": "Georgia",
+      "naturalEarthName": "Georgia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GEO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GHA",
+      "worldBankIso2": "GH",
+      "regionKey": "GHA",
+      "worldBankName": "Ghana",
+      "naturalEarthName": "Ghana",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GHA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GIB",
+      "worldBankIso2": "GI",
+      "regionKey": "GIB",
+      "worldBankName": "Gibraltar",
+      "naturalEarthName": "Gibraltar",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GIB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GIN",
+      "worldBankIso2": "GN",
+      "regionKey": "GIN",
+      "worldBankName": "Guinea",
+      "naturalEarthName": "Guinea",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GIN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GMB",
+      "worldBankIso2": "GM",
+      "regionKey": "GMB",
+      "worldBankName": "Gambia, The",
+      "naturalEarthName": "Gambia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GMB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GNB",
+      "worldBankIso2": "GW",
+      "regionKey": "GNB",
+      "worldBankName": "Guinea-Bissau",
+      "naturalEarthName": "Guinea-Bissau",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GNB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GNQ",
+      "worldBankIso2": "GQ",
+      "regionKey": "GNQ",
+      "worldBankName": "Equatorial Guinea",
+      "naturalEarthName": "Eq. Guinea",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GNQ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GRC",
+      "worldBankIso2": "GR",
+      "regionKey": "GRC",
+      "worldBankName": "Greece",
+      "naturalEarthName": "Greece",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GRC equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GRD",
+      "worldBankIso2": "GD",
+      "regionKey": "GRD",
+      "worldBankName": "Grenada",
+      "naturalEarthName": "Grenada",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GRD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GRL",
+      "worldBankIso2": "GL",
+      "regionKey": "GRL",
+      "worldBankName": "Greenland",
+      "naturalEarthName": "Greenland",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GRL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GTM",
+      "worldBankIso2": "GT",
+      "regionKey": "GTM",
+      "worldBankName": "Guatemala",
+      "naturalEarthName": "Guatemala",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GTM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GUM",
+      "worldBankIso2": "GU",
+      "regionKey": "GUM",
+      "worldBankName": "Guam",
+      "naturalEarthName": "Guam",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GUM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "GUY",
+      "worldBankIso2": "GY",
+      "regionKey": "GUY",
+      "worldBankName": "Guyana",
+      "naturalEarthName": "Guyana",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id GUY equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "HKG",
+      "worldBankIso2": "HK",
+      "regionKey": "HKG",
+      "worldBankName": "Hong Kong SAR, China",
+      "naturalEarthName": "Hong Kong S.A.R.",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id HKG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "HND",
+      "worldBankIso2": "HN",
+      "regionKey": "HND",
+      "worldBankName": "Honduras",
+      "naturalEarthName": "Honduras",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id HND equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "HRV",
+      "worldBankIso2": "HR",
+      "regionKey": "HRV",
+      "worldBankName": "Croatia",
+      "naturalEarthName": "Croatia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id HRV equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "HTI",
+      "worldBankIso2": "HT",
+      "regionKey": "HTI",
+      "worldBankName": "Haiti",
+      "naturalEarthName": "Haiti",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id HTI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "HUN",
+      "worldBankIso2": "HU",
+      "regionKey": "HUN",
+      "worldBankName": "Hungary",
+      "naturalEarthName": "Hungary",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id HUN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "IDN",
+      "worldBankIso2": "ID",
+      "regionKey": "IDN",
+      "worldBankName": "Indonesia",
+      "naturalEarthName": "Indonesia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id IDN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "IMN",
+      "worldBankIso2": "IM",
+      "regionKey": "IMN",
+      "worldBankName": "Isle of Man",
+      "naturalEarthName": "Isle of Man",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id IMN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "IND",
+      "worldBankIso2": "IN",
+      "regionKey": "IND",
+      "worldBankName": "India",
+      "naturalEarthName": "India",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id IND equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "IRL",
+      "worldBankIso2": "IE",
+      "regionKey": "IRL",
+      "worldBankName": "Ireland",
+      "naturalEarthName": "Ireland",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id IRL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "IRN",
+      "worldBankIso2": "IR",
+      "regionKey": "IRN",
+      "worldBankName": "Iran, Islamic Rep.",
+      "naturalEarthName": "Iran",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id IRN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "IRQ",
+      "worldBankIso2": "IQ",
+      "regionKey": "IRQ",
+      "worldBankName": "Iraq",
+      "naturalEarthName": "Iraq",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id IRQ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ISL",
+      "worldBankIso2": "IS",
+      "regionKey": "ISL",
+      "worldBankName": "Iceland",
+      "naturalEarthName": "Iceland",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ISL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ISR",
+      "worldBankIso2": "IL",
+      "regionKey": "ISR",
+      "worldBankName": "Israel",
+      "naturalEarthName": "Israel",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ISR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ITA",
+      "worldBankIso2": "IT",
+      "regionKey": "ITA",
+      "worldBankName": "Italy",
+      "naturalEarthName": "Italy",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ITA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "JAM",
+      "worldBankIso2": "JM",
+      "regionKey": "JAM",
+      "worldBankName": "Jamaica",
+      "naturalEarthName": "Jamaica",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id JAM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "JOR",
+      "worldBankIso2": "JO",
+      "regionKey": "JOR",
+      "worldBankName": "Jordan",
+      "naturalEarthName": "Jordan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id JOR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "JPN",
+      "worldBankIso2": "JP",
+      "regionKey": "JPN",
+      "worldBankName": "Japan",
+      "naturalEarthName": "Japan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id JPN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KAZ",
+      "worldBankIso2": "KZ",
+      "regionKey": "KAZ",
+      "worldBankName": "Kazakhstan",
+      "naturalEarthName": "Kazakhstan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KAZ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KEN",
+      "worldBankIso2": "KE",
+      "regionKey": "KEN",
+      "worldBankName": "Kenya",
+      "naturalEarthName": "Kenya",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KEN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KGZ",
+      "worldBankIso2": "KG",
+      "regionKey": "KGZ",
+      "worldBankName": "Kyrgyz Republic",
+      "naturalEarthName": "Kyrgyzstan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KGZ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KHM",
+      "worldBankIso2": "KH",
+      "regionKey": "KHM",
+      "worldBankName": "Cambodia",
+      "naturalEarthName": "Cambodia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KHM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KIR",
+      "worldBankIso2": "KI",
+      "regionKey": "KIR",
+      "worldBankName": "Kiribati",
+      "naturalEarthName": "Kiribati",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KIR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KNA",
+      "worldBankIso2": "KN",
+      "regionKey": "KNA",
+      "worldBankName": "St. Kitts and Nevis",
+      "naturalEarthName": "Saint Kitts and Nevis",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KNA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KOR",
+      "worldBankIso2": "KR",
+      "regionKey": "KOR",
+      "worldBankName": "Korea, Rep.",
+      "naturalEarthName": "South Korea",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KOR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "KWT",
+      "worldBankIso2": "KW",
+      "regionKey": "KWT",
+      "worldBankName": "Kuwait",
+      "naturalEarthName": "Kuwait",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id KWT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LAO",
+      "worldBankIso2": "LA",
+      "regionKey": "LAO",
+      "worldBankName": "Lao PDR",
+      "naturalEarthName": "Laos",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LAO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LBN",
+      "worldBankIso2": "LB",
+      "regionKey": "LBN",
+      "worldBankName": "Lebanon",
+      "naturalEarthName": "Lebanon",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LBN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LBR",
+      "worldBankIso2": "LR",
+      "regionKey": "LBR",
+      "worldBankName": "Liberia",
+      "naturalEarthName": "Liberia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LBR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LBY",
+      "worldBankIso2": "LY",
+      "regionKey": "LBY",
+      "worldBankName": "Libya",
+      "naturalEarthName": "Libya",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LBY equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LCA",
+      "worldBankIso2": "LC",
+      "regionKey": "LCA",
+      "worldBankName": "St. Lucia",
+      "naturalEarthName": "Saint Lucia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LCA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LIE",
+      "worldBankIso2": "LI",
+      "regionKey": "LIE",
+      "worldBankName": "Liechtenstein",
+      "naturalEarthName": "Liechtenstein",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LIE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LKA",
+      "worldBankIso2": "LK",
+      "regionKey": "LKA",
+      "worldBankName": "Sri Lanka",
+      "naturalEarthName": "Sri Lanka",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LKA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LSO",
+      "worldBankIso2": "LS",
+      "regionKey": "LSO",
+      "worldBankName": "Lesotho",
+      "naturalEarthName": "Lesotho",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LSO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LTU",
+      "worldBankIso2": "LT",
+      "regionKey": "LTU",
+      "worldBankName": "Lithuania",
+      "naturalEarthName": "Lithuania",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LTU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LUX",
+      "worldBankIso2": "LU",
+      "regionKey": "LUX",
+      "worldBankName": "Luxembourg",
+      "naturalEarthName": "Luxembourg",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LUX equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "LVA",
+      "worldBankIso2": "LV",
+      "regionKey": "LVA",
+      "worldBankName": "Latvia",
+      "naturalEarthName": "Latvia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id LVA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MAC",
+      "worldBankIso2": "MO",
+      "regionKey": "MAC",
+      "worldBankName": "Macao SAR, China",
+      "naturalEarthName": "Macau S.A.R",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MAC equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MAF",
+      "worldBankIso2": "MF",
+      "regionKey": "MAF",
+      "worldBankName": "St. Martin (French part)",
+      "naturalEarthName": "Saint Martin",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MAF equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MAR",
+      "worldBankIso2": "MA",
+      "regionKey": "MAR",
+      "worldBankName": "Morocco",
+      "naturalEarthName": "Morocco",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MAR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MCO",
+      "worldBankIso2": "MC",
+      "regionKey": "MCO",
+      "worldBankName": "Monaco",
+      "naturalEarthName": "Monaco",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MCO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MDA",
+      "worldBankIso2": "MD",
+      "regionKey": "MDA",
+      "worldBankName": "Moldova",
+      "naturalEarthName": "Moldova",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MDA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MDG",
+      "worldBankIso2": "MG",
+      "regionKey": "MDG",
+      "worldBankName": "Madagascar",
+      "naturalEarthName": "Madagascar",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MDG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MDV",
+      "worldBankIso2": "MV",
+      "regionKey": "MDV",
+      "worldBankName": "Maldives",
+      "naturalEarthName": "Maldives",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MDV equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MEX",
+      "worldBankIso2": "MX",
+      "regionKey": "MEX",
+      "worldBankName": "Mexico",
+      "naturalEarthName": "Mexico",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MEX equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MHL",
+      "worldBankIso2": "MH",
+      "regionKey": "MHL",
+      "worldBankName": "Marshall Islands",
+      "naturalEarthName": "Marshall Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MHL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MKD",
+      "worldBankIso2": "MK",
+      "regionKey": "MKD",
+      "worldBankName": "North Macedonia",
+      "naturalEarthName": "North Macedonia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MKD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MLI",
+      "worldBankIso2": "ML",
+      "regionKey": "MLI",
+      "worldBankName": "Mali",
+      "naturalEarthName": "Mali",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MLI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MLT",
+      "worldBankIso2": "MT",
+      "regionKey": "MLT",
+      "worldBankName": "Malta",
+      "naturalEarthName": "Malta",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MLT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MMR",
+      "worldBankIso2": "MM",
+      "regionKey": "MMR",
+      "worldBankName": "Myanmar",
+      "naturalEarthName": "Myanmar",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MMR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MNE",
+      "worldBankIso2": "ME",
+      "regionKey": "MNE",
+      "worldBankName": "Montenegro",
+      "naturalEarthName": "Montenegro",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MNE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MNG",
+      "worldBankIso2": "MN",
+      "regionKey": "MNG",
+      "worldBankName": "Mongolia",
+      "naturalEarthName": "Mongolia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MNG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MNP",
+      "worldBankIso2": "MP",
+      "regionKey": "MNP",
+      "worldBankName": "Northern Mariana Islands",
+      "naturalEarthName": "Northern Mariana Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MNP equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MOZ",
+      "worldBankIso2": "MZ",
+      "regionKey": "MOZ",
+      "worldBankName": "Mozambique",
+      "naturalEarthName": "Mozambique",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MOZ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MRT",
+      "worldBankIso2": "MR",
+      "regionKey": "MRT",
+      "worldBankName": "Mauritania",
+      "naturalEarthName": "Mauritania",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MRT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MUS",
+      "worldBankIso2": "MU",
+      "regionKey": "MUS",
+      "worldBankName": "Mauritius",
+      "naturalEarthName": "Mauritius",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MUS equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MWI",
+      "worldBankIso2": "MW",
+      "regionKey": "MWI",
+      "worldBankName": "Malawi",
+      "naturalEarthName": "Malawi",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MWI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "MYS",
+      "worldBankIso2": "MY",
+      "regionKey": "MYS",
+      "worldBankName": "Malaysia",
+      "naturalEarthName": "Malaysia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id MYS equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NAM",
+      "worldBankIso2": "NA",
+      "regionKey": "NAM",
+      "worldBankName": "Namibia",
+      "naturalEarthName": "Namibia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NAM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NCL",
+      "worldBankIso2": "NC",
+      "regionKey": "NCL",
+      "worldBankName": "New Caledonia",
+      "naturalEarthName": "New Caledonia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NCL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NER",
+      "worldBankIso2": "NE",
+      "regionKey": "NER",
+      "worldBankName": "Niger",
+      "naturalEarthName": "Niger",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NER equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NGA",
+      "worldBankIso2": "NG",
+      "regionKey": "NGA",
+      "worldBankName": "Nigeria",
+      "naturalEarthName": "Nigeria",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NGA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NIC",
+      "worldBankIso2": "NI",
+      "regionKey": "NIC",
+      "worldBankName": "Nicaragua",
+      "naturalEarthName": "Nicaragua",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NIC equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NLD",
+      "worldBankIso2": "NL",
+      "regionKey": "NLD",
+      "worldBankName": "Netherlands",
+      "naturalEarthName": "Netherlands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NLD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NOR",
+      "worldBankIso2": "NO",
+      "regionKey": "NOR",
+      "worldBankName": "Norway",
+      "naturalEarthName": "Norway",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NOR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NPL",
+      "worldBankIso2": "NP",
+      "regionKey": "NPL",
+      "worldBankName": "Nepal",
+      "naturalEarthName": "Nepal",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NPL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NRU",
+      "worldBankIso2": "NR",
+      "regionKey": "NRU",
+      "worldBankName": "Naoero",
+      "naturalEarthName": "Nauru",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NRU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "NZL",
+      "worldBankIso2": "NZ",
+      "regionKey": "NZL",
+      "worldBankName": "New Zealand",
+      "naturalEarthName": "New Zealand",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id NZL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "OMN",
+      "worldBankIso2": "OM",
+      "regionKey": "OMN",
+      "worldBankName": "Oman",
+      "naturalEarthName": "Oman",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id OMN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PAK",
+      "worldBankIso2": "PK",
+      "regionKey": "PAK",
+      "worldBankName": "Pakistan",
+      "naturalEarthName": "Pakistan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PAK equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PAN",
+      "worldBankIso2": "PA",
+      "regionKey": "PAN",
+      "worldBankName": "Panama",
+      "naturalEarthName": "Panama",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PAN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PER",
+      "worldBankIso2": "PE",
+      "regionKey": "PER",
+      "worldBankName": "Peru",
+      "naturalEarthName": "Peru",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PER equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PHL",
+      "worldBankIso2": "PH",
+      "regionKey": "PHL",
+      "worldBankName": "Philippines",
+      "naturalEarthName": "Philippines",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PHL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PLW",
+      "worldBankIso2": "PW",
+      "regionKey": "PLW",
+      "worldBankName": "Palau",
+      "naturalEarthName": "Palau",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PLW equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PNG",
+      "worldBankIso2": "PG",
+      "regionKey": "PNG",
+      "worldBankName": "Papua New Guinea",
+      "naturalEarthName": "Papua New Guinea",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PNG equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "POL",
+      "worldBankIso2": "PL",
+      "regionKey": "POL",
+      "worldBankName": "Poland",
+      "naturalEarthName": "Poland",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id POL equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PRI",
+      "worldBankIso2": "PR",
+      "regionKey": "PRI",
+      "worldBankName": "Puerto Rico (US)",
+      "naturalEarthName": "Puerto Rico",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PRI equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PRK",
+      "worldBankIso2": "KP",
+      "regionKey": "PRK",
+      "worldBankName": "Korea, Dem. People's Rep.",
+      "naturalEarthName": "North Korea",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PRK equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PRT",
+      "worldBankIso2": "PT",
+      "regionKey": "PRT",
+      "worldBankName": "Portugal",
+      "naturalEarthName": "Portugal",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PRT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PRY",
+      "worldBankIso2": "PY",
+      "regionKey": "PRY",
+      "worldBankName": "Paraguay",
+      "naturalEarthName": "Paraguay",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PRY equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PSE",
+      "worldBankIso2": "PS",
+      "regionKey": "PSE",
+      "worldBankName": "West Bank and Gaza",
+      "naturalEarthName": "Palestine",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PSE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "PYF",
+      "worldBankIso2": "PF",
+      "regionKey": "PYF",
+      "worldBankName": "French Polynesia",
+      "naturalEarthName": "French Polynesia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id PYF equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "QAT",
+      "worldBankIso2": "QA",
+      "regionKey": "QAT",
+      "worldBankName": "Qatar",
+      "naturalEarthName": "Qatar",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id QAT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ROU",
+      "worldBankIso2": "RO",
+      "regionKey": "ROU",
+      "worldBankName": "Romania",
+      "naturalEarthName": "Romania",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ROU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "RUS",
+      "worldBankIso2": "RU",
+      "regionKey": "RUS",
+      "worldBankName": "Russian Federation",
+      "naturalEarthName": "Russia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id RUS equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "RWA",
+      "worldBankIso2": "RW",
+      "regionKey": "RWA",
+      "worldBankName": "Rwanda",
+      "naturalEarthName": "Rwanda",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id RWA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SAU",
+      "worldBankIso2": "SA",
+      "regionKey": "SAU",
+      "worldBankName": "Saudi Arabia",
+      "naturalEarthName": "Saudi Arabia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SAU equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SDN",
+      "worldBankIso2": "SD",
+      "regionKey": "SDN",
+      "worldBankName": "Sudan",
+      "naturalEarthName": "Sudan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SDN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SEN",
+      "worldBankIso2": "SN",
+      "regionKey": "SEN",
+      "worldBankName": "Senegal",
+      "naturalEarthName": "Senegal",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SEN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SGP",
+      "worldBankIso2": "SG",
+      "regionKey": "SGP",
+      "worldBankName": "Singapore",
+      "naturalEarthName": "Singapore",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SGP equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SLB",
+      "worldBankIso2": "SB",
+      "regionKey": "SLB",
+      "worldBankName": "Solomon Islands",
+      "naturalEarthName": "Solomon Is.",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SLB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SLE",
+      "worldBankIso2": "SL",
+      "regionKey": "SLE",
+      "worldBankName": "Sierra Leone",
+      "naturalEarthName": "Sierra Leone",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SLE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SLV",
+      "worldBankIso2": "SV",
+      "regionKey": "SLV",
+      "worldBankName": "El Salvador",
+      "naturalEarthName": "El Salvador",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SLV equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SMR",
+      "worldBankIso2": "SM",
+      "regionKey": "SMR",
+      "worldBankName": "San Marino",
+      "naturalEarthName": "San Marino",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SMR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SOM",
+      "worldBankIso2": "SO",
+      "regionKey": "SOM",
+      "worldBankName": "Somalia, Fed. Rep.",
+      "naturalEarthName": "Somalia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SOM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SRB",
+      "worldBankIso2": "RS",
+      "regionKey": "SRB",
+      "worldBankName": "Serbia",
+      "naturalEarthName": "Serbia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SRB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SSD",
+      "worldBankIso2": "SS",
+      "regionKey": "SSD",
+      "worldBankName": "South Sudan",
+      "naturalEarthName": "S. Sudan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SSD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "STP",
+      "worldBankIso2": "ST",
+      "regionKey": "STP",
+      "worldBankName": "Sao Tome and Principe",
+      "naturalEarthName": "Sao Tome and Principe",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id STP equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SUR",
+      "worldBankIso2": "SR",
+      "regionKey": "SUR",
+      "worldBankName": "Suriname",
+      "naturalEarthName": "Suriname",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SUR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SVK",
+      "worldBankIso2": "SK",
+      "regionKey": "SVK",
+      "worldBankName": "Slovak Republic",
+      "naturalEarthName": "Slovakia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SVK equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SVN",
+      "worldBankIso2": "SI",
+      "regionKey": "SVN",
+      "worldBankName": "Slovenia",
+      "naturalEarthName": "Slovenia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SVN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SWE",
+      "worldBankIso2": "SE",
+      "regionKey": "SWE",
+      "worldBankName": "Sweden",
+      "naturalEarthName": "Sweden",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SWE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SWZ",
+      "worldBankIso2": "SZ",
+      "regionKey": "SWZ",
+      "worldBankName": "Eswatini",
+      "naturalEarthName": "eSwatini",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SWZ equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SXM",
+      "worldBankIso2": "SX",
+      "regionKey": "SXM",
+      "worldBankName": "Sint Maarten (Dutch part)",
+      "naturalEarthName": "Sint Maarten",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SXM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SYC",
+      "worldBankIso2": "SC",
+      "regionKey": "SYC",
+      "worldBankName": "Seychelles",
+      "naturalEarthName": "Seychelles",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SYC equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "SYR",
+      "worldBankIso2": "SY",
+      "regionKey": "SYR",
+      "worldBankName": "Syrian Arab Republic",
+      "naturalEarthName": "Syria",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id SYR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TCA",
+      "worldBankIso2": "TC",
+      "regionKey": "TCA",
+      "worldBankName": "Turks and Caicos Islands",
+      "naturalEarthName": "Turks and Caicos Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TCA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TCD",
+      "worldBankIso2": "TD",
+      "regionKey": "TCD",
+      "worldBankName": "Chad",
+      "naturalEarthName": "Chad",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TCD equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TGO",
+      "worldBankIso2": "TG",
+      "regionKey": "TGO",
+      "worldBankName": "Togo",
+      "naturalEarthName": "Togo",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TGO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "THA",
+      "worldBankIso2": "TH",
+      "regionKey": "THA",
+      "worldBankName": "Thailand",
+      "naturalEarthName": "Thailand",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id THA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TJK",
+      "worldBankIso2": "TJ",
+      "regionKey": "TJK",
+      "worldBankName": "Tajikistan",
+      "naturalEarthName": "Tajikistan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TJK equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TKM",
+      "worldBankIso2": "TM",
+      "regionKey": "TKM",
+      "worldBankName": "Turkmenistan",
+      "naturalEarthName": "Turkmenistan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TKM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TLS",
+      "worldBankIso2": "TL",
+      "regionKey": "TLS",
+      "worldBankName": "Timor-Leste",
+      "naturalEarthName": "Timor-Leste",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TLS equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TON",
+      "worldBankIso2": "TO",
+      "regionKey": "TON",
+      "worldBankName": "Tonga",
+      "naturalEarthName": "Tonga",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TON equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TTO",
+      "worldBankIso2": "TT",
+      "regionKey": "TTO",
+      "worldBankName": "Trinidad and Tobago",
+      "naturalEarthName": "Trinidad and Tobago",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TTO equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TUN",
+      "worldBankIso2": "TN",
+      "regionKey": "TUN",
+      "worldBankName": "Tunisia",
+      "naturalEarthName": "Tunisia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TUN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TUR",
+      "worldBankIso2": "TR",
+      "regionKey": "TUR",
+      "worldBankName": "Turkiye",
+      "naturalEarthName": "Turkey",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TUR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TUV",
+      "worldBankIso2": "TV",
+      "regionKey": "TUV",
+      "worldBankName": "Tuvalu",
+      "naturalEarthName": "Tuvalu",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TUV equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "TZA",
+      "worldBankIso2": "TZ",
+      "regionKey": "TZA",
+      "worldBankName": "Tanzania",
+      "naturalEarthName": "Tanzania",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id TZA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "UGA",
+      "worldBankIso2": "UG",
+      "regionKey": "UGA",
+      "worldBankName": "Uganda",
+      "naturalEarthName": "Uganda",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id UGA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "UKR",
+      "worldBankIso2": "UA",
+      "regionKey": "UKR",
+      "worldBankName": "Ukraine",
+      "naturalEarthName": "Ukraine",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id UKR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "URY",
+      "worldBankIso2": "UY",
+      "regionKey": "URY",
+      "worldBankName": "Uruguay",
+      "naturalEarthName": "Uruguay",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id URY equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "USA",
+      "worldBankIso2": "US",
+      "regionKey": "USA",
+      "worldBankName": "United States",
+      "naturalEarthName": "United States of America",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id USA equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "UZB",
+      "worldBankIso2": "UZ",
+      "regionKey": "UZB",
+      "worldBankName": "Uzbekistan",
+      "naturalEarthName": "Uzbekistan",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id UZB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "VCT",
+      "worldBankIso2": "VC",
+      "regionKey": "VCT",
+      "worldBankName": "St. Vincent and the Grenadines",
+      "naturalEarthName": "Saint Vincent and the Grenadines",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id VCT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "VEN",
+      "worldBankIso2": "VE",
+      "regionKey": "VEN",
+      "worldBankName": "Venezuela, RB",
+      "naturalEarthName": "Venezuela",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id VEN equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "VGB",
+      "worldBankIso2": "VG",
+      "regionKey": "VGB",
+      "worldBankName": "British Virgin Islands",
+      "naturalEarthName": "British Virgin Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id VGB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "VIR",
+      "worldBankIso2": "VI",
+      "regionKey": "VIR",
+      "worldBankName": "Virgin Islands (U.S.)",
+      "naturalEarthName": "United States Virgin Islands",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id VIR equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "VNM",
+      "worldBankIso2": "VN",
+      "regionKey": "VNM",
+      "worldBankName": "Viet Nam",
+      "naturalEarthName": "Vietnam",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id VNM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "VUT",
+      "worldBankIso2": "VU",
+      "regionKey": "VUT",
+      "worldBankName": "Vanuatu",
+      "naturalEarthName": "Vanuatu",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id VUT equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "WSM",
+      "worldBankIso2": "WS",
+      "regionKey": "WSM",
+      "worldBankName": "Samoa",
+      "naturalEarthName": "Samoa",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id WSM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "YEM",
+      "worldBankIso2": "YE",
+      "regionKey": "YEM",
+      "worldBankName": "Yemen, Rep.",
+      "naturalEarthName": "Yemen",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id YEM equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ZAF",
+      "worldBankIso2": "ZA",
+      "regionKey": "ZAF",
+      "worldBankName": "South Africa",
+      "naturalEarthName": "South Africa",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ZAF equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ZMB",
+      "worldBankIso2": "ZM",
+      "regionKey": "ZMB",
+      "worldBankName": "Zambia",
+      "naturalEarthName": "Zambia",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ZMB equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    },
+    {
+      "worldBankId": "ZWE",
+      "worldBankIso2": "ZW",
+      "regionKey": "ZWE",
+      "worldBankName": "Zimbabwe",
+      "naturalEarthName": "Zimbabwe",
+      "method": "exact-identifier",
+      "evidence": "World Bank V2 country id ZWE equals the bundled Natural Earth ISO_A3 property; no name matching.",
+      "scope": "modern statistical geography only; not a historical identity mapping"
+    }
+  ],
+  "unmatched": [
+    {
+      "worldBankId": "CHI",
+      "name": "Channel Islands",
+      "reason": "No exact Natural Earth ISO_A3 identifier; no inferred mapping"
+    },
+    {
+      "worldBankId": "XKX",
+      "name": "Kosovo",
+      "reason": "No exact Natural Earth ISO_A3 identifier; no inferred mapping"
+    }
+  ]
+}

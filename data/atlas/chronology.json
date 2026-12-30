@@ -1,0 +1,619 @@
+{
+ "about": "Era labels and landmark notes written for this project. Notes on polities entering or leaving the map are generated from the border data by build_atlas.py.",
+ "eras": [
+  [
+   0,
+   249,
+   "Pax Romana, Han Dynasty & Silk Road Empires"
+  ],
+  [
+   250,
+   475,
+   "Late Antiquity, Sassanid Persia & Gupta Golden Age"
+  ],
+  [
+   476,
+   631,
+   "Post-Roman Kingdoms, Byzantium & Sui–Tang China"
+  ],
+  [
+   632,
+   799,
+   "Rise of the Islamic Caliphates & Tang Zenith"
+  ],
+  [
+   800,
+   999,
+   "Carolingian Europe, Abbasid Golden Age & Viking Age"
+  ],
+  [
+   1000,
+   1199,
+   "High Middle Ages, Song China & Seljuk–Crusader Era"
+  ],
+  [
+   1200,
+   1349,
+   "Mongol World Empire, Yuan China & Delhi Sultanate"
+  ],
+  [
+   1350,
+   1399,
+   "Late Medieval Crisis, Early Ming & Timurid Rise"
+  ],
+  [
+   1400,
+   1452,
+   "Late Medieval World, Timurid & Early Ming Era"
+  ],
+  [
+   1453,
+   1491,
+   "Fall of Constantinople & Renaissance Dawn"
+  ],
+  [
+   1492,
+   1529,
+   "Age of Discovery & Columbian Exchange"
+  ],
+  [
+   1530,
+   1599,
+   "Habsburg, Ottoman, Ming & Gunpowder Empires"
+  ],
+  [
+   1600,
+   1648,
+   "General Crisis, Thirty Years' War & Chartered Companies"
+  ],
+  [
+   1649,
+   1714,
+   "Westphalian State System & Rise of Qing China"
+  ],
+  [
+   1715,
+   1782,
+   "Enlightenment Geopolitics & Seven Years' War"
+  ],
+  [
+   1783,
+   1814,
+   "Atlantic Revolutions, Louisiana Purchase & Napoleonic Wars"
+  ],
+  [
+   1815,
+   1877,
+   "Concert of Europe, Americas Independence & National Unifications"
+  ],
+  [
+   1878,
+   1913,
+   "High Imperialism & Scramble for Africa"
+  ],
+  [
+   1914,
+   1918,
+   "First World War & Collapse of Continental Empires"
+  ],
+  [
+   1919,
+   1938,
+   "Interwar Versailles Order & League Mandates"
+  ],
+  [
+   1939,
+   1945,
+   "Second World War & Global Realignment"
+  ],
+  [
+   1946,
+   1991,
+   "Bipolar Cold War & Global Decolonization"
+  ],
+  [
+   1992,
+   2026,
+   "Post-Cold War & 21st-Century Multipolarity"
+  ]
+ ],
+ "events": {
+  "0": [
+   {
+    "title": "Eurasia: Pax Romana & Han Dynasty",
+    "tag": "Landmark",
+    "desc": "Augustus consolidates the Roman Empire across the Mediterranean while the Han Dynasty rules China and Parthia commands Persia."
+   }
+  ],
+  "100": [
+   {
+    "title": "Mediterranean & Asia: Imperial Zenith of Rome, Han & Kushan",
+    "tag": "Landmark",
+    "desc": "The Roman Empire nears its territorial peak while Silk Road trade links Rome, Parthia, Kushan India, and Eastern Han China."
+   }
+  ],
+  "117": [
+   {
+    "title": "Mediterranean: Maximum Extent of the Roman Empire",
+    "tag": "Landmark",
+    "desc": "Under Emperor Trajan, Rome reaches its greatest territorial expanse from Britain to Mesopotamia."
+   }
+  ],
+  "220": [
+   {
+    "title": "East Asia: End of the Han Dynasty",
+    "tag": "Landmark",
+    "desc": "China fragments into the Three Kingdoms (Wei, Shu, Wu), ending four centuries of Han imperial rule."
+   }
+  ],
+  "313": [
+   {
+    "title": "Mediterranean: Edict of Milan",
+    "tag": "Landmark",
+    "desc": "Constantine legalizes Christianity across the Roman Empire; Constantinople is founded shortly after in 330 CE."
+   }
+  ],
+  "395": [
+   {
+    "title": "Mediterranean: Permanent Division of Rome",
+    "tag": "Landmark",
+    "desc": "Following Theodosius I, the Roman Empire splits permanently into Western and Eastern halves."
+   }
+  ],
+  "400": [
+   {
+    "title": "Eurasia: Split Rome & Gupta Golden Age",
+    "tag": "Landmark",
+    "desc": "Western and Eastern Roman Empires face Migration Period pressures while the Gupta Empire flourishes in India."
+   }
+  ],
+  "476": [
+   {
+    "title": "Europe: Fall of the Western Roman Empire",
+    "tag": "Landmark",
+    "desc": "Odoacer deposes Romulus Augustulus in Ravenna, ending imperial Roman rule in Western Europe."
+   }
+  ],
+  "533": [
+   {
+    "title": "Mediterranean: Justinian's Reconquest",
+    "tag": "Landmark",
+    "desc": "Eastern Roman armies under Belisarius reclaim North Africa and Italy for Constantinople."
+   }
+  ],
+  "622": [
+   {
+    "title": "Arabia: The Hijra & Rise of Islam",
+    "tag": "Landmark",
+    "desc": "Foundation of the early Islamic community in Medina, initiating rapid transformation across West Asia and North Africa."
+   }
+  ],
+  "700": [
+   {
+    "title": "Afro-Eurasia: Umayyad Caliphate & Tang China",
+    "tag": "Landmark",
+    "desc": "The Umayyad Caliphate stretches from the Atlantic to Central Asia while Tang China anchors East Asia."
+   }
+  ],
+  "750": [
+   {
+    "title": "Middle East: Abbasid Revolution",
+    "tag": "Landmark",
+    "desc": "The Abbasid Caliphate succeeds the Umayyads and founds Baghdad as a center of global learning."
+   }
+  ],
+  "800": [
+   {
+    "title": "Europe & Middle East: Coronation of Charlemagne",
+    "tag": "Landmark",
+    "desc": "Charlemagne is crowned Emperor in Rome, uniting Western Europe alongside Abbasid Baghdad and Tang China."
+   }
+  ],
+  "962": [
+   {
+    "title": "Central Europe: Founding of the Holy Roman Empire",
+    "tag": "Landmark",
+    "desc": "Otto I is crowned Emperor, establishing the medieval Holy Roman Empire across Germany and northern Italy."
+   }
+  ],
+  "1000": [
+   {
+    "title": "Global: Song Golden Age, HRE & Chola Empire",
+    "tag": "Landmark",
+    "desc": "Song China leads global innovation while the Holy Roman Empire, Fatimid Caliphate, Kievan Rus', and Chola Empire flourish."
+   }
+  ],
+  "1066": [
+   {
+    "title": "British Isles: Norman Conquest of England",
+    "tag": "Landmark",
+    "desc": "William of Normandy defeats Harold Godwinson at Hastings, reshaping Anglo-French politics."
+   }
+  ],
+  "1099": [
+   {
+    "title": "Levant: First Crusade",
+    "tag": "Landmark",
+    "desc": "Crusader forces capture Jerusalem, establishing Latin states in the Eastern Mediterranean."
+   }
+  ],
+  "1206": [
+   {
+    "title": "Eurasia: Founding of the Mongol Empire",
+    "tag": "Landmark",
+    "desc": "Temüjin is proclaimed Genghis Khan on the Mongolian steppe, beginning Eurasian unification."
+   }
+  ],
+  "1258": [
+   {
+    "title": "Middle East: Fall of Baghdad",
+    "tag": "Landmark",
+    "desc": "Hulagu Khan sacks Abbasid Baghdad, establishing the Mongol Ilkhanate in Persia and Iraq."
+   }
+  ],
+  "1279": [
+   {
+    "title": "Eurasia: Peak of the Mongol World Order",
+    "tag": "Landmark",
+    "desc": "Kublai Khan completes the conquest of Southern Song China, marking the zenith of Mongol Eurasian reach."
+   }
+  ],
+  "1300": [
+   {
+    "title": "Global: Yuan China, Delhi Sultanate & Mali",
+    "tag": "Landmark",
+    "desc": "Mongol successor khanates span Eurasia alongside the Delhi Sultanate, Mamluk Egypt, and the Mali Empire."
+   }
+  ],
+  "1347": [
+   {
+    "title": "Afro-Eurasia: The Black Death",
+    "tag": "Landmark",
+    "desc": "Bubonic plague spreads along Afro-Eurasian trade routes, transforming late medieval demographics and states."
+   }
+  ],
+  "1368": [
+   {
+    "title": "East Asia: Founding of the Ming Dynasty",
+    "tag": "Landmark",
+    "desc": "Zhu Yuanzhang expels Yuan rule from Beijing, establishing the Ming Dynasty in China."
+   }
+  ],
+  "1400": [
+   {
+    "title": "Eurasia: Timurid & Ming Zenith",
+    "tag": "Landmark",
+    "desc": "Timur campaigns across West Asia while Ming China, Joseon Korea, and Vijayanagara anchor Asian trade."
+   }
+  ],
+  "1453": [
+   {
+    "title": "Eastern Mediterranean: Fall of Constantinople",
+    "tag": "Landmark",
+    "desc": "Ottoman Sultan Mehmed II captures Constantinople, ending the Byzantine Empire."
+   }
+  ],
+  "1492": [
+   {
+    "title": "Atlantic & Iberia: Granada & Columbus",
+    "tag": "Landmark",
+    "desc": "Castile completes the Reconquista and reaches the Americas."
+   }
+  ],
+  "1517": [
+   {
+    "title": "Middle East: Ottoman–Mamluk War",
+    "tag": "Landmark",
+    "desc": "Ottoman Empire annexes Syria, Egypt, and the Hejaz from the Mamluk Sultanate."
+   }
+  ],
+  "1521": [
+   {
+    "title": "Mesoamerica: Fall of Tenochtitlan",
+    "tag": "Landmark",
+    "desc": "Spanish and Tlaxcalan forces conquer the Aztec Empire, establishing New Spain."
+   }
+  ],
+  "1526": [
+   {
+    "title": "South Asia: Founding of the Mughal Empire",
+    "tag": "Landmark",
+    "desc": "Babur defeats the Delhi Sultanate at the First Battle of Panipat."
+   }
+  ],
+  "1533": [
+   {
+    "title": "Andes: Conquest of the Inca Empire",
+    "tag": "Landmark",
+    "desc": "Spanish forces capture Cusco, founding the Viceroyalty of Peru."
+   }
+  ],
+  "1603": [
+   {
+    "title": "East Asia: Tokugawa Shogunate Founded",
+    "tag": "Landmark",
+    "desc": "Tokugawa Ieyasu establishes the Edo Bakufu, unifying Japan."
+   }
+  ],
+  "1644": [
+   {
+    "title": "East Asia: Ming–Qing Transition",
+    "tag": "Landmark",
+    "desc": "Manchu forces capture Beijing, founding the Great Qing Empire."
+   }
+  ],
+  "1648": [
+   {
+    "title": "Europe: Peace of Westphalia",
+    "tag": "Landmark",
+    "desc": "Ends the Thirty Years' War and recognizes Dutch and Swiss independence."
+   }
+  ],
+  "1683": [
+   {
+    "title": "East Asia & Europe: Qing Annexation of Taiwan & Siege of Vienna",
+    "tag": "Landmark",
+    "desc": "Kangxi Emperor completes High Qing unification; Ottoman advance halted at Vienna."
+   }
+  ],
+  "1707": [
+   {
+    "title": "British Isles: Acts of Union",
+    "tag": "Landmark",
+    "desc": "England and Scotland unite into the Kingdom of Great Britain."
+   }
+  ],
+  "1763": [
+   {
+    "title": "North America & India: Treaty of Paris",
+    "tag": "Landmark",
+    "desc": "Britain acquires New France (Canada) and Florida; Spain acquires Louisiana west of the Mississippi."
+   }
+  ],
+  "1776": [
+   {
+    "title": "North America: U.S. Declaration of Independence",
+    "tag": "Landmark",
+    "desc": "Thirteen American colonies declare independence from Great Britain."
+   }
+  ],
+  "1783": [
+   {
+    "title": "North America: Treaty of Paris (U.S. Independence)",
+    "tag": "Landmark",
+    "desc": "Great Britain recognizes the United States east of the Mississippi River; Florida returns to Spain."
+   }
+  ],
+  "1795": [
+   {
+    "title": "Eastern Europe: Third Partition of Poland",
+    "tag": "Landmark",
+    "desc": "Russia, Prussia, and Austria extinguish the Polish-Lithuanian Commonwealth."
+   }
+  ],
+  "1803": [
+   {
+    "title": "North America: Louisiana Purchase",
+    "tag": "Landmark",
+    "desc": "United States purchases 2.14 million km² of Louisiana Territory from Napoleonic France, doubling in size."
+   }
+  ],
+  "1806": [
+   {
+    "title": "Central Europe: End of the Holy Roman Empire",
+    "tag": "Landmark",
+    "desc": "Emperor Francis II dissolves the 1,000-year Holy Roman Empire."
+   }
+  ],
+  "1815": [
+   {
+    "title": "Europe: Congress of Vienna",
+    "tag": "Landmark",
+    "desc": "Post-Napoleonic settlement redraws Europe and creates the United Kingdom of the Netherlands."
+   }
+  ],
+  "1819": [
+   {
+    "title": "Americas: Adams–Onís Treaty & Gran Colombia",
+    "tag": "Landmark",
+    "desc": "Spain cedes Florida to the U.S.; Simón Bolívar establishes Gran Colombia."
+   }
+  ],
+  "1821": [
+   {
+    "title": "Americas: Mexican & Peruvian Independence",
+    "tag": "Landmark",
+    "desc": "Mexico (including California, New Mexico, and Texas) and Peru win independence from Spain."
+   }
+  ],
+  "1822": [
+   {
+    "title": "South America: Empire of Brazil",
+    "tag": "Landmark",
+    "desc": "Dom Pedro I proclaims Brazilian independence from Portugal."
+   }
+  ],
+  "1830": [
+   {
+    "title": "Europe & Americas: Belgium, Greece & Gran Colombia Split",
+    "tag": "Landmark",
+    "desc": "Belgium and Greece win independence; Gran Colombia splits into Colombia, Venezuela, and Ecuador."
+   }
+  ],
+  "1836": [
+   {
+    "title": "North America: Texas Independence",
+    "tag": "Landmark",
+    "desc": "Republic of Texas separates from Mexico."
+   }
+  ],
+  "1845": [
+   {
+    "title": "North America: Annexation of Texas",
+    "tag": "Landmark",
+    "desc": "Republic of Texas enters the United States."
+   }
+  ],
+  "1846": [
+   {
+    "title": "North America: Oregon Treaty",
+    "tag": "Landmark",
+    "desc": "U.S. and Britain partition Oregon Country along the 49th parallel."
+   }
+  ],
+  "1848": [
+   {
+    "title": "North America & Europe: Treaty of Guadalupe Hidalgo & Revolutions of 1848",
+    "tag": "Landmark",
+    "desc": "Mexico cedes California and the Southwest to the U.S.; liberal revolutions sweep Europe."
+   }
+  ],
+  "1853": [
+   {
+    "title": "North America: Gadsden Purchase",
+    "tag": "Landmark",
+    "desc": "Completes the southern border of the contiguous United States."
+   }
+  ],
+  "1861": [
+   {
+    "title": "Europe & North America: Kingdom of Italy & U.S. Civil War",
+    "tag": "Landmark",
+    "desc": "Italy unifies under Victor Emmanuel II; eleven southern U.S. states secede as the Confederacy."
+   }
+  ],
+  "1865": [
+   {
+    "title": "North America: End of the American Civil War",
+    "tag": "Landmark",
+    "desc": "Union victory reunifies the United States and abolishes slavery."
+   }
+  ],
+  "1867": [
+   {
+    "title": "North America & Europe: Alaska Purchase, Canada & Austria-Hungary",
+    "tag": "Landmark",
+    "desc": "U.S. buys Alaska from Russia; Dominion of Canada confederates; Habsburg Ausgleich forms Austria-Hungary."
+   }
+  ],
+  "1871": [
+   {
+    "title": "Europe: Unification of Germany",
+    "tag": "Landmark",
+    "desc": "German Empire proclaimed at Versailles, annexing Alsace-Lorraine."
+   }
+  ],
+  "1878": [
+   {
+    "title": "Balkans: Congress of Berlin",
+    "tag": "Landmark",
+    "desc": "Romania, Serbia, and Montenegro recognized; Bulgaria autonomous; Austria-Hungary occupies Bosnia."
+   }
+  ],
+  "1884": [
+   {
+    "title": "South America & Africa: War of the Pacific & Berlin Conference",
+    "tag": "Landmark",
+    "desc": "Bolivia loses its Pacific Litoral coast to Chile; Scramble for Africa formalized."
+   }
+  ],
+  "1898": [
+   {
+    "title": "Caribbean & Pacific: Spanish-American War & Hawaii",
+    "tag": "Landmark",
+    "desc": "U.S. acquires Puerto Rico, Philippines, and Hawaii; Cuba becomes independent."
+   }
+  ],
+  "1914": [
+   {
+    "title": "Global: Outbreak of World War I",
+    "tag": "Landmark",
+    "desc": "Global war erupts across Europe, Africa, the Middle East, and Asia."
+   }
+  ],
+  "1918": [
+   {
+    "title": "Europe & Middle East: Collapse of Continental Empires",
+    "tag": "Landmark",
+    "desc": "Austro-Hungarian, German, Russian, and Ottoman empires dissolve."
+   }
+  ],
+  "1922": [
+   {
+    "title": "Eurasia: Founding of the USSR",
+    "tag": "Landmark",
+    "desc": "Soviet Union formed; Ottoman Sultanate abolished."
+   }
+  ],
+  "1938": [
+   {
+    "title": "Central Europe: Anschluss & Sudeten Crisis",
+    "tag": "Landmark",
+    "desc": "Nazi Germany annexes Austria and the Sudetenland."
+   }
+  ],
+  "1945": [
+   {
+    "title": "Global: End of World War II",
+    "tag": "Landmark",
+    "desc": "Allied victory reshapes Europe and Asia and establishes the United Nations."
+   }
+  ],
+  "1947": [
+   {
+    "title": "South Asia: Partition of British India",
+    "tag": "Landmark",
+    "desc": "Independent India and Pakistan emerge from the British Raj."
+   }
+  ],
+  "1949": [
+   {
+    "title": "East Asia & Europe: PRC Founded & Two Germanys",
+    "tag": "Landmark",
+    "desc": "People's Republic of China proclaimed; West and East Germany established."
+   }
+  ],
+  "1960": [
+   {
+    "title": "Africa: Year of Africa",
+    "tag": "Landmark",
+    "desc": "Seventeen African nations achieve independence in a single year."
+   }
+  ],
+  "1975": [
+   {
+    "title": "Asia & Africa: Reunification of Vietnam & Lusophone Decolonization",
+    "tag": "Landmark",
+    "desc": "Vietnam reunifies; Angola and Mozambique gain independence."
+   }
+  ],
+  "1991": [
+   {
+    "title": "Eurasia: Dissolution of the Soviet Union",
+    "tag": "Landmark",
+    "desc": "USSR dissolves into 15 independent republics; Yugoslavia fractures."
+   }
+  ],
+  "2011": [
+   {
+    "title": "East Africa: South Sudan Independence",
+    "tag": "Landmark",
+    "desc": "South Sudan becomes an independent republic."
+   }
+  ],
+  "2022": [
+   {
+    "title": "Eastern Europe: Russo-Ukrainian War",
+    "tag": "Landmark",
+    "desc": "Full-scale Russian invasion of Ukraine."
+   }
+  ],
+  "2026": [
+   {
+    "title": "Global: Contemporary Multipolar World",
+    "tag": "Landmark",
+    "desc": "Nearly 200 sovereign polities on the map, more than twenty centuries after this atlas begins."
+   }
+  ]
+ }
+}

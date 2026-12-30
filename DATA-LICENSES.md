@@ -1,0 +1,44 @@
+# Data licenses
+
+The code is under the [MIT license](LICENSE). The data it ships is not ours and keeps the terms below.
+
+## Historical borders: Cliopatria, CC BY 4.0
+
+`public/data/atlas/world_topology.json`, `public/data/atlas/atlas_metadata.json` and `public/data/atlas/preview.json` are adapted from **Cliopatria v0.1.3**, by the Seshat Global History Databank.
+
+- Data: https://doi.org/10.5281/zenodo.14714684 and https://github.com/Seshat-Global-History-Databank/cliopatria
+- Paper: Bennett, J. S. et al. (2025), "Cliopatria - A geospatial database of world-wide political entities from 3400BCE to 2024CE", *Scientific Data*, https://www.nature.com/articles/s41597-025-04516-9
+- License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+
+The license allows copying, changing and publishing the data, commercially too, as long as the authors are credited, the license is linked, and changes are stated. The app does this in its credits line, the History panel, the About page and every export. Keep that credit when you publish a map. The authors do not endorse this project.
+
+Changes made here:
+
+- Only the years 0 to 2024 are used. The 2024 map is held through 2026.
+- Empires that the source records as groups of members are shown as their members, with the empire kept as a label.
+- Where two territories overlap, the smaller one is drawn and the larger gives way.
+- Land held by treaty, charter or statute that the source leaves blank, such as the American West and Rupert's Land, is given to its owner. `data/atlas/territories.json` lists each case with its legal basis. The outlines are present-day Natural Earth ones, cut by a few generalized lines drawn for this project. No other historical boundary data was used.
+- Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.
+- Every shoreline, of the sea and of lakes, is Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
+- Some dates and names are corrected. `data/atlas/corrections.json` lists each date change with its evidence, and `data/atlas/polity-rules.json` holds the names.
+- Each polity's form of state and dependency are added by the rules in `data/atlas/polity-rules.json`. They are this project's reading, not the source's.
+- Thirteen states and territories the source leaves out or files under another country are added from Natural Earth: Comoros, Iceland, Kiribati, Liechtenstein, the Maldives, the Marshall Islands, Namibia (as South West Africa), Nauru, Samoa, San Marino, Tonga, Tuvalu and Vatican City.
+
+The adapted files are offered under CC BY 4.0 as well.
+
+## Geography: Natural Earth, public domain
+
+Land, countries, subdivisions, lakes and rivers come from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). No permission is needed to use them.
+
+## Year notes
+
+`data/atlas/chronology.json` was written for this project and is under the MIT license.
+
+## World Bank and country facts
+
+- World Bank World Development Indicators, in `public/data/world-bank/`. The snapshot records the provider, license and retrieval date of each indicator, and the app shows them under **Definition, source & rights**.
+- Country facts in `public/data/countries/` come from the CIA World Factbook, a United States government work, through the CC0 [factbook.json archive](https://github.com/factbook/factbook.json).
+
+## What is not used
+
+No border, label or date in the atlas was read from GeaCron, CShapes, Historical Basemaps, OpenHistoricalMap or any other historical atlas, and no regime scores from Polity5. `tests/atlas.test.mjs` checks that the shipped files name only the sources above.

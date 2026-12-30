@@ -1,0 +1,19 @@
+{
+  "cliopatria": {
+    "name": "Cliopatria v0.1.3",
+    "publisher": "Seshat Global History Databank",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_checked": "2026-12-29, LICENSE.md in the v0.1.3 release",
+    "download": "https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/v0.1.3/cliopatria.geojson.zip",
+    "zip_sha256": "a6417c73f16049ff7a21c75dce52dde641b659255e22ed30294b47a35b664123",
+    "geojson_sha256": "c548494abe9569e6c71cc0dbc7fcd513a6214968fd0b2812187c5710c67be672",
+    "doi": "https://doi.org/10.5281/zenodo.14714684",
+    "paper": "https://www.nature.com/articles/s41597-025-04516-9"
+  },
+  "natural_earth": {
+    "name": "Natural Earth",
+    "license": "Public domain",
+    "license_url": "https://www.naturalearthdata.com/about/terms-of-use/"
+  }
+}

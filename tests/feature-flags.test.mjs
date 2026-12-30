@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { DEFAULT_FEATURE_FLAGS, normalizeFeatureFlags } from '../src/featureFlagDefinitions.js';
+import { applyFeatureFlags, refreshFeatureFlags } from '../src/features.js';
+assert.deepEqual(DEFAULT_FEATURE_FLAGS, { timeline: true, export_to_url: true });
+assert.deepEqual(normalizeFeatureFlags({ timeline: 'false', unknown: true }), DEFAULT_FEATURE_FLAGS);
+assert.deepEqual(normalizeFeatureFlags({ timeline: false, retired_flag: true }), { timeline: false, export_to_url: true }, 'a flag from an older server is ignored');
+const previousLocation = globalThis.location;
+const previousFetch = globalThis.fetch;
+globalThis.location = { protocol: 'http:' };
+globalThis.fetch = async () => ({ ok: true, headers: new Headers({ 'content-type': 'application/json' }), json: async () => ({ timeline: false, export_to_url: false }) });
+assert.deepEqual(await refreshFeatureFlags(), { timeline: false, export_to_url: false });
+globalThis.location = { protocol: 'file:' };
+globalThis.fetch = () => { throw new Error('Offline builds should not request the backend.'); };
+await refreshFeatureFlags();
+globalThis.location = previousLocation; globalThis.fetch = previousFetch;
+applyFeatureFlags(DEFAULT_FEATURE_FLAGS);
+console.log('PASS defaults, flag refresh, retired flags, and offline behavior');
