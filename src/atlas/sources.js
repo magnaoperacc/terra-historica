@@ -28,6 +28,8 @@ export const ATLAS_CHANGES = [
   'Empires that the source records as groups of members are shown as their members, with the empire kept as a label.',
   'Where two territories overlap, the smaller one is drawn and the larger gives way.',
   'Land held by treaty, charter or statute that the source leaves blank is given to its owner, using present-day Natural Earth outlines. Each case is listed in data/atlas/territories.json.',
+  'Thin gaps the source leaves between neighbours, up to about 35 km across, are divided among them.',
+  'Where a border follows today’s to within about 20 km, today’s Natural Earth line replaces it. A real historical difference smaller than that is lost.',
   'Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.',
   'Present-day shorelines, of the sea and of lakes, are Natural Earth’s. The source’s own coastline is not used, and land it leaves along a shore joins the neighbouring territory.',
   'Reservoirs appear in the year of their dam. Lakes and seas that have since moved, shrunk or been drained are drawn from present-day elevation at their recorded level. Each is listed with its evidence in data/atlas/waters.json.',

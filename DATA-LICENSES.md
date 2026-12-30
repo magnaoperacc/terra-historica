@@ -19,6 +19,8 @@ Changes made here:
 - Where two territories overlap, the smaller one is drawn and the larger gives way.
 - Land held by treaty, charter or statute that the source leaves blank, such as the American West, Rupert's Land and Russia east of 180°, is given to its owner. `data/atlas/territories.json` lists each case with its legal basis. The outlines are present-day Natural Earth ones, cut by a few generalized lines drawn for this project. No other historical boundary data was used.
 - Large lakes that the source cuts out of the land by its own outline are given to the states around them, each taking what lies nearest to it.
+- Thin gaps the source leaves between neighbours, up to about 35 km across, are divided among them.
+- Where a border follows today's to within about 20 km, with the same two territories on either side, today's Natural Earth line replaces it. A real historical difference smaller than that is lost.
 - Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.
 - Present-day shorelines, of the sea and of lakes, are Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
 - Some dates and names are corrected. `data/atlas/corrections.json` lists each date change with its evidence, and `data/atlas/polity-rules.json` holds the names.

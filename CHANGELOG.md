@@ -18,6 +18,9 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ### Fixed
 
+- Borders that run close to today’s, within about 20 km, are drawn along today’s line.
+- Thin gaps between neighbouring states, such as along the United States and Mexican line in the 1830s, are filled.
+- The globe no longer shows a pale fringe where two states meet.
 - Russia no longer stops at 180°. The Chukotka peninsula beyond it is Russian from 1778, and Wrangel Island is Soviet, then Russian, from 1926.
 - Cape Dezhnev, the tip of Chukotka, is no longer drawn as part of Alaska.
 - Land on the shores of large lakes, such as Great Bear, Ladoga, Onega and Baikal, and land the Aral and Caspian Seas have left dry, is no longer blank, and stray border lines no longer cross their water.

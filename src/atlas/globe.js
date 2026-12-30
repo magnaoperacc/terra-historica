@@ -57,22 +57,30 @@ export function createLandPaint(material) {
     paint(frame, colorForRegion, width) {
       if (canvas.width !== width) { canvas.width = width; canvas.height = width / 2; texture.dispose(); }
       const scale = width / 360;
-      context.fillStyle = colorForRegion('');
-      context.fillRect(0, 0, width, width / 2);
-      for (const { key, feature: { geometry } } of frame.regions) {
-        context.beginPath();
+      context.clearRect(0, 0, width, width / 2);
+      const drawn = frame.regions.map(({ key, feature: { geometry } }) => {
+        const path = new Path2D();
         for (const rings of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
           for (const ring of rings) {
-            ring.forEach(([lng, lat], i) => context[i ? 'lineTo' : 'moveTo']((lng + 180) * scale, (90 - lat) * scale));
-            context.closePath();
+            ring.forEach(([lng, lat], i) => path[i ? 'lineTo' : 'moveTo']((lng + 180) * scale, (90 - lat) * scale));
+            path.closePath();
           }
         }
-        context.fillStyle = context.strokeStyle = colorForRegion(key);
-        context.fill('evenodd');
-        // Two soft edges on one line leave the bare land showing between them.
-        context.lineWidth = 1.5;
-        context.stroke();
+        context.fillStyle = colorForRegion(key);
+        context.fill(path, 'evenodd');
+        return { path, color: context.fillStyle };
+      });
+      // Two soft edges on one line leave the bare land showing between them.
+      // Stroking behind the fills plugs that without moving any border.
+      context.globalCompositeOperation = 'destination-over';
+      context.lineWidth = 1;
+      for (const { path, color } of drawn) {
+        context.strokeStyle = color;
+        context.stroke(path);
       }
+      context.fillStyle = colorForRegion('');
+      context.fillRect(0, 0, width, width / 2);
+      context.globalCompositeOperation = 'source-over';
       texture.needsUpdate = true;
     },
     dispose() { texture.dispose(); canvas.width = canvas.height = 0; }
