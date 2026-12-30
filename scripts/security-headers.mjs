@@ -26,6 +26,13 @@ export function securityHeaders(html) {
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+
+# Read by the page an AI assistant shows, from an address of its own: worker/mapView.js in Terra Cognita.
+/viewer-shell*
+  Access-Control-Allow-Origin: *
+
+/data/*
+  Access-Control-Allow-Origin: *
 `;
 }
 

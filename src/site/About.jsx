@@ -41,6 +41,7 @@ export default function About({ path }) {
           The app runs in your browser, and there is no account. Your work is saved in your browser.
           A map is also <a href="/support#sharing">saved on our server</a> when you copy a share
           link to it, or when you <a href="/support#ai">ask an AI assistant</a> to make one.
+          The <a href="https://terracognita.magnaopera.cc/docs/mcp">Terra Suite MCP documentation</a> covers setup and every tool.
         </p>
 
         <h2 id="sources">Sources</h2>

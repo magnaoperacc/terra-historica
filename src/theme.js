@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { getState, set, subscribe } from './store.js';
+import { exportedMap } from './exportedMap.js';
 import { applyFavicon } from './favicon.js';
 
 // ---------------------------------------------------------------------------
@@ -14,9 +15,14 @@ import { applyFavicon } from './favicon.js';
 
 const DARK = '(prefers-color-scheme: dark)';
 
+// Beside an AI assistant's chat, "system" means the assistant's theme, which can
+// differ from the device's (worker/mapView.js in Terra Cognita).
+const hostTheme = () => exportedMap?.host?.theme;
+
 /** The theme actually in force, given the preference and the OS setting. */
 function resolveTheme(preference) {
   if (preference === 'light' || preference === 'dark') return preference;
+  if (hostTheme()) return hostTheme();
   return typeof matchMedia !== 'undefined' && matchMedia(DARK).matches ? 'dark' : 'light';
 }
 
@@ -36,8 +42,8 @@ export function useThemeSync() {
 
     const sync = () => {
       const preference = getState().themePreference;
-      if (preference === 'system') root.removeAttribute('data-theme');
-      else root.dataset.theme = preference;
+      if (preference === 'system' && !hostTheme()) root.removeAttribute('data-theme');
+      else root.dataset.theme = resolveTheme(preference);
       const resolved = resolveTheme(preference);
       if (getState().theme !== resolved) set({ theme: resolved });
       if (resolved !== applied) {
@@ -48,11 +54,13 @@ export function useThemeSync() {
 
     sync();
     media.addEventListener('change', sync);
+    window.addEventListener('tc-host-theme', sync);
     // The store is the source of truth for the preference, so listen to it
     // rather than threading a callback through every page that shows a switch.
     const unsubscribe = subscribe(sync);
     return () => {
       media.removeEventListener('change', sync);
+      window.removeEventListener('tc-host-theme', sync);
       unsubscribe();
     };
   }, []);

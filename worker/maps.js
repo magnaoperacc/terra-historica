@@ -1,4 +1,6 @@
-import { fromBase64Url } from '../src/share.js';
+import { atlasCSV } from '../src/atlas/csv.js';
+import { mergesTerritories } from '../src/atlas/model.js';
+import { decodeState, fromBase64Url } from '../src/share.js';
 import { callerKey, within } from './caller.js';
 
 // Saved maps. Each is written once and never changed, so a link keeps showing
@@ -25,11 +27,11 @@ const put = (store, id, text) => store.put(id, text, { expirationTtl: KEEP, meta
 const reserve = (env, text, caller) => env.BUDGET.getByName('maps').reserve({ ...caller, bytes: new TextEncoder().encode(text).length });
 
 /**
- * `state` is the encoded document; `spec` is the request an AI assistant made it from, for later edits.
+ * `state` is the encoded document.
  * `caller` is `{ pool, address }` for the budget. Answers the new id, or null when the budget is used up.
  */
-export async function saveMap(env, { state, spec }, caller) {
-  const id = newId(), text = JSON.stringify({ state, spec });
+export async function saveMap(env, { state }, caller) {
+  const id = newId(), text = JSON.stringify({ state });
   if (!await reserve(env, text, caller)) return null;
   await put(env.MAPS, id, text);
   return id;
@@ -42,12 +44,6 @@ export async function openMap(store, id, waitUntil = (promise) => promise) {
   // Failing to extend a map's life is no reason to refuse to show it.
   if (now() - (metadata?.renewed || 0) > RENEW_AFTER) waitUntil(put(store, id, value).catch(() => {}));
   return JSON.parse(value);
-}
-
-/** The id in a link or a bare id, or null. */
-export function mapIdFrom(text) {
-  const id = String(text ?? '').trim().replace(/^.*#m=/, '');
-  return MAP_ID.test(id) ? id : null;
 }
 
 const json = (value, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -82,14 +78,32 @@ async function isMap(state) {
   } catch { return false; }
 }
 
-/** `POST /api/maps` saves an encoded map and answers `{ id }`; `GET /api/maps/<id>` answers `{ state }`. */
-export async function mapsApi(request, env, waitUntil) {
-  const url = new URL(request.url), id = url.pathname.match(/^\/api\/maps\/([^/]+)$/)?.[1];
+/** The states of a history map's year as a CSV, or any map as a project the app can import. */
+async function dataFile(saved, extension, loadAtlas) {
+  const { viewOnly, staticTimeline, ...map } = await decodeState(saved.state);
+  if (extension === 'csv' && map.destination !== 'history') return json({ error: 'Only maps of the historical atlas have a CSV here. Use .json, or export the CSV in the app.' }, 404);
+  const name = (map.meta?.title || 'terra-historica').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 80) || 'terra-historica';
+  const text = extension === 'json' ? JSON.stringify(map, null, 2) : atlasCSV((await loadAtlas()).frame(map.atlasYear, mergesTerritories(map.atlasView)));
+  return new Response(text, { headers: {
+    'Content-Type': extension === 'json' ? 'application/json' : 'text/csv; charset=utf-8',
+    'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(`${name}.${extension}`)}`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'
+  } });
+}
+
+/** `POST /api/maps` saves an encoded map and answers `{ id }`; `GET /api/maps/<id>` answers `{ state }`, and `.csv` or `.json` after the id a file. */
+export async function mapsApi(request, env, waitUntil, loadAtlas) {
+  const url = new URL(request.url), [, id, extension] = url.pathname.match(/^\/api\/maps\/([^/.]+)(?:\.(csv|json))?$/) || [];
   if (id) {
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
     if (!await within(env.READ_LIMIT, callerKey(request))) return json({ error: 'Too many requests' }, 429);
     const saved = env.MAPS && await openMap(env.MAPS, id, waitUntil);
-    return saved ? json({ state: saved.state }) : json({ error: 'Map not found' }, 404);
+    if (!saved) return json({ error: 'Map not found' }, 404);
+    if (extension) return dataFile(saved, extension, loadAtlas);
+    // An assistant shows maps from an address of its own (worker/mapView.js in Terra
+    // Cognita). The link is all anyone needs to read a map, so any page may.
+    const response = json({ state: saved.state });
+    response.headers.set('Access-Control-Allow-Origin', '*');
+    return response;
   }
   if (url.pathname !== '/api/maps') return json({ error: 'Not found' }, 404);
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);

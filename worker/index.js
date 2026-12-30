@@ -1,56 +1,89 @@
 // The hosted Worker. Cloudflare serves the app's files itself; this code runs
-// only for the paths in wrangler.jsonc's `run_worker_first`.
-import { createMcpHandler } from '@modelcontextprotocol/server';
-import { MapError } from './buildMap.js';
-import { createServer } from './server.js';
-import { callerKey, isClaude, within } from './caller.js';
-import { mapsApi, saveMap } from './maps.js';
+// only for the paths in wrangler.jsonc's `run_worker_first`, and when Terra
+// Cognita's Worker, which hosts the Terra Suite MCP server, calls HistoryMaps.
+import { WorkerEntrypoint } from 'cloudflare:workers';
+import { MapError, buildHistory, changeHistory, expandAtlas, lookUp } from './history.js';
+import { decodeState } from '../src/share.js';
+import { mapsApi, openMap, saveMap } from './maps.js';
 
 export { SaveBudget } from './budget.js';
 
-// The build's data never changes while a Worker instance lives, so each file is
-// read once per instance and the parsed regions keep their match index.
-const cache = new Map();
-function dataFile(env, name) {
-  if (!cache.has(name)) {
-    cache.set(name, env.ASSETS.fetch(new Request(`https://assets.local/mcp-data/${name}`)).then((response) => {
-      if (!response.ok || !/json/.test(response.headers.get('content-type') || '')) throw new Error(`Missing data file ${name}`);
-      return response.json();
-    }).catch((error) => { cache.delete(name); throw error; }));
+const SUITE = 'https://terracognita.magnaopera.cc/mcp';
+
+// The build's data never changes while a Worker instance lives, so it is read once per instance.
+let atlas = null;
+function loadAtlas(env) {
+  atlas ||= env.ASSETS.fetch(new Request('https://assets.local/mcp-data/atlas.json')).then(async (response) => {
+    if (!response.ok || !/json/.test(response.headers.get('content-type') || '')) throw new Error('Missing data file atlas.json');
+    return expandAtlas(await response.json());
+  }).catch((error) => { atlas = null; throw error; });
+  return atlas;
+}
+
+/**
+ * What the Terra Suite MCP server does with Terra Historica. Only Workers of the
+ * same account can call it, through the HISTORICA binding in Terra Cognita's
+ * wrangler.jsonc. The suite counts each caller's requests per minute; the daily
+ * budget is counted here. A mistake comes back as `{ error }`, because an error's
+ * class does not survive the trip.
+ */
+export class HistoryMaps extends WorkerEntrypoint {
+  async #answer(run) {
+    try { return await run(await loadAtlas(this.env)); }
+    catch (error) { if (error instanceof MapError) return { error: error.message }; throw error; }
   }
-  return cache.get(name);
+
+  async #save({ state, summary }, caller) {
+    // Without its budget, saving would have no ceiling, so it is off.
+    if (!this.env.MAPS || !this.env.BUDGET) throw new MapError('This copy of Terra Historica cannot save maps.');
+    const id = await saveMap(this.env, { state }, caller);
+    if (!id) throw new MapError('No more maps can be saved today. Tell the user to try again tomorrow.');
+    return { id, summary };
+  }
+
+  /** `caller` is `{ pool, address }`, as for worker/budget.js. Answers `{ id, summary }`. */
+  create(spec, caller) { return this.#answer(async (known) => this.#save(await buildHistory(spec, known), caller)); }
+
+  change(id, changes, remove, caller) {
+    return this.#answer(async (known) => {
+      const saved = await this.#open(id);
+      return this.#save(await changeHistory(saved.state, changes, remove, known), caller);
+    });
+  }
+
+  lookUp(query) { return this.#answer((known) => ({ text: lookUp(query, known) })); }
+
+  /**
+   * A saved map as `{ state, spec, history }`, the last saying whether it shows the
+   * atlas. `spec` is only on present-day maps made before the Terra Suite MCP.
+   */
+  open(id) {
+    return this.#answer(async () => {
+      const saved = await this.#open(id);
+      return { ...saved, history: (await decodeState(saved.state)).destination === 'history' };
+    });
+  }
+
+  async #open(id) {
+    const saved = this.env.MAPS && await openMap(this.env.MAPS, id, (promise) => this.ctx.waitUntil(promise));
+    if (!saved) throw new MapError('That map was not found. It may have expired, or the link is incomplete. Make a new one with create_history_map.');
+    return saved;
+  }
 }
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const waitUntil = (promise) => ctx.waitUntil(promise);
 
-    if (/^\/api\/maps(\/|$)/.test(url.pathname)) return mapsApi(request, env, waitUntil);
+    if (/^\/api\/maps(\/|$)/.test(url.pathname)) return mapsApi(request, env, (promise) => ctx.waitUntil(promise), () => loadAtlas(env));
 
     if (url.pathname === '/mcp') {
       // A person who opens the connector address in a browser gets the instructions.
       if (request.method === 'GET' && request.headers.get('accept')?.includes('text/html')) return Response.redirect(`${url.origin}/support#ai`, 302);
-      // Everyone using Claude arrives from the same few addresses, so those get
-      // more room. Any other address is one caller, held to what a person can use.
-      const claude = isClaude(request), address = callerKey(request);
-      if (!await within(env.MCP_LIMIT, address, claude ? 1 : 5)) {
-        return Response.json({ jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Too many requests. Wait a minute, then try again.' } }, { status: 429, headers: { 'Retry-After': '60' } });
-      }
-      const { fetch } = createMcpHandler(() => createServer({
-        // Without its budget, saving would have no ceiling, so it is off.
-        store: env.BUDGET && env.MAPS, origin: url.origin, waitUntil,
-        loadRegions: (detail) => dataFile(env, `${detail}.json`),
-        loadMeasures: () => dataFile(env, 'measures.json'),
-        loadMeasure: async (code) => {
-          const known = (await dataFile(env, 'measures.json')).map((measure) => measure.code);
-          if (!known.includes(code)) { throw new MapError(`There is no measure "${code}". Available: ${known.join(', ')}.`); }
-          return dataFile(env, `${code}.json`);
-        },
-        allowSave: () => within(claude ? env.SAVE_LIMIT : env.SHARE_LIMIT, address),
-        saveMap: (map) => saveMap(env, map, claude ? { pool: 'claude' } : { pool: 'web', address })
-      }), { onerror: (error) => console.error(error) });
-      return fetch(request);
+      // Terra Historica once had an MCP server of its own here. Its address now
+      // reaches the Terra Suite MCP server, so connections made to it keep working.
+      if (!env.SUITE) return Response.json({ jsonrpc: '2.0', id: null, error: { code: -32000, message: `The Terra Suite MCP server is at ${SUITE}` } }, { status: 503 });
+      return env.SUITE.fetch(new Request(SUITE, request));
     }
 
     return env.ASSETS.fetch(request);
