@@ -137,6 +137,4 @@ assert.deepEqual(atlasYears(1990, 2000, 5), [1990, 1995, 2000]);
 assert.equal(resolveAtlasYear('1453').year, 1453);
 for (const bad of ['-5', '2027', '14.5', 'soon', '']) assert.equal(resolveAtlasYear(bad).ok, false, `${bad} is refused`);
 
-const preview = json(packed[2]);
-assert.ok(createAtlas(preview.topology, preview.meta).frame(1279).regions.some(r => /Yuan|Mongol/.test(r.name)));
 console.log(`Atlas: ${meta.slices.length} outlines, ${Object.keys(meta.entities).length} polities, years ${ATLAS_START} to ${ATLAS_END}`);

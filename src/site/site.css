@@ -456,6 +456,39 @@
 .brand-endorse:hover, .parent-brand:hover { text-decoration: underline; }
 .site .brand-art a.brand-word { color: var(--mo-text); }
 
-/* The years offered by the landing page's live atlas. */
-.example-years { position: absolute; z-index: 2; inset: var(--cu-space-3) var(--cu-space-3) auto; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--cu-space-1); pointer-events: none; }
+/* The landing page's demo. Its controls sit over the view, but only the buttons
+ * themselves take the pointer, so a drag can start anywhere between them. */
+.example-view, .example-layer { position: absolute; inset: 0; }
+.example-year {
+  position: absolute;
+  z-index: 2;
+  top: var(--cu-space-3);
+  left: var(--cu-space-4);
+  margin: 0;
+  color: var(--cu-text);
+  font-family: var(--cu-font-data);
+  font-size: var(--cu-text-3xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}
+.example-switch { position: absolute; z-index: 2; top: var(--cu-space-3); right: var(--cu-space-3); }
+.example-years {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--cu-space-3) var(--cu-space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cu-space-3);
+  pointer-events: none;
+}
+.example-years > div { display: flex; flex-wrap: wrap; gap: var(--cu-space-1); }
 .example-years .btn { pointer-events: auto; font-family: var(--cu-font-data); }
+/* As wide as its longest label, so the years beside it never shift. */
+.example-years .example-play { flex: none; width: 6rem; font-family: inherit; }
+.example-stage + .atlas-credit { margin-top: var(--cu-space-3); }
+@media (max-width: 640px) {
+  .example-years { flex-direction: column; gap: var(--cu-space-2); }
+  .example-years > div { justify-content: center; }
+}

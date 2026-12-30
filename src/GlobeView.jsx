@@ -7,6 +7,7 @@ import {
 } from 'three';
 import { getMapPalette } from './palette.js';
 import { getState, useStore, set } from './store.js';
+import { DEFAULT_ATLAS_VIEW } from './atlas/model.js';
 import { ALT, DETAIL, RENDER_ORDER, buildLines, buildPoints, buildSurface, graticuleGeometries, paintRange } from './globeLayers.js';
 import { buildRegionIndex } from './pick.js';
 import { outlineGeometry } from './mapProjections.js';
@@ -59,7 +60,19 @@ function lazy(build) {
   return (...args) => (fn ||= build())(...args);
 }
 
-function GlobeView({ regions, frame = null, land = null, landRegions = regions, rivers, lakes, onSelect, onHover, colorForRegion, focusKey, focusBox, drawing, onDrawn, apiRef }) {
+// What a globe outside the workspace shows in place of the visitor's own setup.
+const STANDALONE = {
+  layers: { rivers: false, lakes: false, graticule: false },
+  points: [], selection: null, rotationsPerMinute: 0, atlasView: DEFAULT_ATLAS_VIEW
+};
+
+/**
+ * `standalone` puts the globe on a page that is not the workspace: it neither
+ * reads the visitor's saved view nor writes to it, and leaves scrolling to the
+ * page. It is { active, playing, at, onReady, onFail }, where `at` gives the
+ * first camera position for the element it fills. Only `active` and `playing` may change.
+ */
+function GlobeView({ regions, frame = null, land = null, landRegions = regions, rivers, lakes, onSelect, onHover, colorForRegion, focusKey, focusBox, drawing, onDrawn, apiRef, standalone = null }) {
   const onRegionKey = useRegionKeyboard(regions, onHover, onSelect);
   const elRef = useRef(null);
   const globeRef = useRef(null);
@@ -74,7 +87,12 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
   const locateRef = useRef(null);         // client x, y -> [lng, lat], or null off the globe
   const flightTargetRef = useRef(null);   // camera a focus flight is heading for
 
-  const { theme, mapColors, layers, selection, rotationsPerMinute, view, points, playing, atlasView } = useStore((s) => s);
+  const store = useStore((s) => s);
+  const { theme, mapColors } = store;
+  const { layers, selection, rotationsPerMinute, points, atlasView } = standalone ? STANDALONE : store;
+  const view = standalone ? (standalone.active ? 'globe' : 'map') : store.view;
+  const playing = standalone ? standalone.playing : store.playing;
+  const standaloneRef = useRef(standalone);
   const pal = getMapPalette(theme, mapColors);
   // Same treatment as the 2D map: borders across the dimmed area recede with it.
   const borderColor = dimBorderColor(pal, !!focusKey || !!focusBox);
@@ -123,6 +141,7 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
       globe = Globe({ rendererConfig: { preserveDrawingBuffer: true, antialias: true, stencil: true } })(el);
     } catch (e) {
       console.error('WebGL init failed', e);
+      if (standaloneRef.current) { standaloneRef.current.onFail(); return; }
       set({ webglOk: false, view: 'map' });
       return;
     }
@@ -164,6 +183,15 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
     globe.camera().updateProjectionMatrix();
     // History opens on the old world, where most of its early borders are.
     globe.pointOfView(getState().destination === 'history' ? { lat: 30, lng: 45, altitude: 2.2 } : { lat: 25, lng: -20, altitude: 2.2 }, 0);
+
+    if (standaloneRef.current) {
+      globe.pointOfView(standaloneRef.current.at(el), 0);
+      // The wheel and a vertical swipe belong to the page around the globe.
+      globe.controls().enableZoom = false;
+      globe.controls().enablePan = false;
+      globe.renderer().domElement.style.touchAction = 'pan-y';
+      standaloneRef.current.onReady();
+    }
 
     // --- analytic picking ----------------------------------------------------
     // Intersect the pointer ray with the land sphere and resolve the resulting
