@@ -2,6 +2,7 @@ import { feature, mergeArcs } from 'topojson-client';
 import { loadData } from '../geo.js';
 import { ATLAS_END, ATLAS_START, ERA, entityEra, isColonyEra } from './model.js';
 import { readOutlines } from './outlines.js';
+import { createWaters } from './waters.js';
 import { ATLAS_SOURCES, atlasCoverage } from './sources.js';
 
 // ---------------------------------------------------------------------------
@@ -42,7 +43,7 @@ export function inlandLines(shape, inland) {
   return { type: 'MultiLineString', arcs: lines };
 }
 
-export function createAtlas(topology, meta) {
+export function createAtlas(topology, meta, waters = null) {
   const shapeOf = readOutlines(topology.outlines);
   const decoded = new Map();
   const outline = id => {
@@ -142,13 +143,13 @@ export function createAtlas(topology, meta) {
     if (cache.size > 24) cache.delete(cache.keys().next().value);
     return result;
   }
-  return { meta, index, spans, frame };
+  return { meta, index, spans, frame, waters: waters && createWaters(waters) };
 }
 
 let loading = null;
 export function loadAtlas() {
-  loading ||= Promise.all([loadData('atlas-topology'), loadData('atlas-metadata')])
-    .then(([topology, meta]) => createAtlas(topology, meta))
+  loading ||= Promise.all([loadData('atlas-topology'), loadData('atlas-metadata'), loadData('atlas-waters')])
+    .then(files => createAtlas(...files))
     .catch(error => { loading = null; throw error; });
   return loading;
 }

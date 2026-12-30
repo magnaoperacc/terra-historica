@@ -19,7 +19,7 @@ Changes made here:
 - Where two territories overlap, the smaller one is drawn and the larger gives way.
 - Land held by treaty, charter or statute that the source leaves blank, such as the American West and Rupert's Land, is given to its owner. `data/atlas/territories.json` lists each case with its legal basis. The outlines are present-day Natural Earth ones, cut by a few generalized lines drawn for this project. No other historical boundary data was used.
 - Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.
-- Every shoreline, of the sea and of lakes, is Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
+- Present-day shorelines, of the sea and of lakes, are Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
 - Some dates and names are corrected. `data/atlas/corrections.json` lists each date change with its evidence, and `data/atlas/polity-rules.json` holds the names.
 - Each polity's form of state and dependency are added by the rules in `data/atlas/polity-rules.json`. They are this project's reading, not the source's.
 - Thirteen states and territories the source leaves out or files under another country are added from Natural Earth: Comoros, Iceland, Kiribati, Liechtenstein, the Maldives, the Marshall Islands, Namibia (as South West Africa), Nauru, Samoa, San Marino, Tonga, Tuvalu and Vatican City.
@@ -29,6 +29,16 @@ The adapted files are offered under CC BY 4.0 as well.
 ## Geography: Natural Earth, public domain
 
 Land, countries, subdivisions, lakes and rivers come from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). No permission is needed to use them.
+
+## Former shorelines: Terrain Tiles
+
+`public/data/atlas/waters.json` holds lakes and seas as they were, and the years each present-day lake was there. `data/atlas/waters.json` lists every one with its evidence. Most old outlines are contours of present-day elevation from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), by Mapzen, at the level recorded for the time. No elevation data is shipped, only the outlines. Open data, attribution: the tiles ask for [credit to their sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+- SRTM, GMTED2010 and 3DEP terrain data courtesy of the U.S. Geological Survey
+- ETOPO1 by the National Oceanic and Atmospheric Administration
+- Produced using Copernicus data and information funded by the European Union - EU-DEM layers
+
+The IJsselmeer's stages use Natural Earth outlines. Lake Flevo, the Almere and the old courses of the Yellow River are generalized outlines drawn for this project. Dam years are Natural Earth's unless `data/atlas/waters.json` gives another.
 
 ## Year notes
 

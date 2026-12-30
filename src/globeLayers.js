@@ -61,6 +61,8 @@ export const ALT = {
 // depth, so their order among themselves is decided here.
 export const RENDER_ORDER = {
   land: 0,
+  // Under the lakes, so that a sea that once reached further covers today's shore.
+  coast: 0.5,
   lake: 1,
   rivers: 2,
   graticule: 3,
@@ -384,12 +386,14 @@ export function buildSurface(features, radius, altitude, detail = DETAIL.land) {
   const positions = new Float32Array(vertexCount * 3);
   const indices = vertexCount > 65535 ? new Uint32Array(indexCount) : new Uint16Array(indexCount);
   const ranges = new Array(features.length);
+  const spans = new Array(features.length);
   let vertex = 0;
   let cursor = 0;
   sinks.forEach((sink, index) => {
     const start = vertex;
     positions.set(sink.positions, vertex * 3);
     for (let i = 0; i < sink.triangles.length; i++) indices[cursor + i] = sink.triangles[i] + start;
+    spans[index] = [cursor, sink.triangles.length];
     cursor += sink.triangles.length;
     vertex += sink.positions.length / 3;
     ranges[index] = [start, vertex - start];
@@ -400,7 +404,19 @@ export function buildSurface(features, radius, altitude, detail = DETAIL.land) {
   geometry.setAttribute('color', new BufferAttribute(new Float32Array(vertexCount * 3), 3));
   geometry.setIndex(new BufferAttribute(indices, 1));
   geometry.computeBoundingSphere();
-  return { geometry, ranges };
+  return { geometry, ranges, spans, indices };
+}
+
+/**
+ * Draw only some of a surface's features, without cutting any of them again.
+ * `shown` says for each feature, by position, whether it is drawn.
+ */
+export function showFeatures({ geometry, spans, indices }, shown) {
+  const kept = spans.filter((_, i) => shown(i));
+  const index = new indices.constructor(kept.reduce((n, [, count]) => n + count, 0));
+  let at = 0;
+  for (const [start, count] of kept) { index.set(indices.subarray(start, start + count), at); at += count; }
+  geometry.setIndex(new BufferAttribute(index, 1));
 }
 
 const scratchColor = new Color();

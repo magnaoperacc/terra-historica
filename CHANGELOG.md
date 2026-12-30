@@ -2,6 +2,17 @@
 
 What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
+## December 30, 2026
+
+### Added
+
+- **Water that changes with the year.** The Salton Sea appears in 1905, the Aral Sea shrinks from 1970, and the Caspian stands higher from 1300 to 1929. The Zuiderzee forms, is closed off, and gives way to polders. Reservoirs appear with their dams. The lower Yellow River moves between its old courses. Lakes since drained, such as the Haarlemmermeer, Tulare and Texcoco, are back. `data/atlas/waters.json` lists each change with its evidence.
+
+### Fixed
+
+- The map and globe zoom, drag and pinch when the pointer is over a state's name. Clicking a name selects its state.
+- Pinching on a Mac trackpad zooms the map in Safari, not the page. On the globe, trackpad zoom is as quick as on the 2D map and goes to the pointer.
+
 ## December 29, 2026
 
 The first version. It is built on [Terra Cognita](https://github.com/magnaoperacc/terra-cognita) and has everything Terra Cognita had on this date. Its [change log](https://github.com/magnaoperacc/terra-cognita/blob/main/CHANGELOG.md) covers the work before this.

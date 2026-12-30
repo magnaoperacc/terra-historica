@@ -2,17 +2,18 @@ import { useRegionKeyboard } from './useRegionKeyboard.js';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Globe from 'globe.gl';
 import {
-  Color, Group, LessEqualDepth, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial,
+  BufferAttribute, Color, Group, LessEqualDepth, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, MeshPhongMaterial,
   Raycaster, Sphere, Vector2, Vector3
 } from 'three';
 import { getMapPalette } from './palette.js';
 import { getState, useStore, set } from './store.js';
 import { DEFAULT_ATLAS_VIEW } from './atlas/model.js';
-import { ALT, DETAIL, RENDER_ORDER, buildLines, buildPoints, buildSurface, graticuleGeometries, paintRange } from './globeLayers.js';
+import { ALT, DETAIL, RENDER_ORDER, buildLines, buildPoints, buildSurface, graticuleGeometries, paintRange, showFeatures } from './globeLayers.js';
 import { buildRegionIndex } from './pick.js';
 import { outlineGeometry } from './mapProjections.js';
 import { atlasOutline } from './atlas/coast.js';
 import { createLandPaint, frameBorders } from './atlas/globe.js';
+import { onWheelZoom } from './wheelZoom.js';
 import { boxBounds, boxOutline, dimBorderColor, focusCamera, globeBox, shouldAnimate } from './focus.js';
 
 // Layers are ordered by ALT, one 10 m rung apart, which is small enough that a
@@ -54,6 +55,8 @@ function disposeObject(object) {
   object.geometry?.dispose();
   object.material?.dispose();
 }
+
+const MIN_ALTITUDE = 0.00404, MAX_ALTITUDE = 20;
 
 function lazy(build) {
   let fn = null;
@@ -109,7 +112,7 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
   const lookupRegion = useMemo(() => lazy(() => buildRegionIndex(regions)), [regions]);
   const lookupLand = useMemo(() => (frame ? lazy(() => buildRegionIndex(landRegions)) : null), [!frame, landRegions]); // eslint-disable-line react-hooks/exhaustive-deps
   const lookupLake = useMemo(
-    () => (lakes ? buildRegionIndex(lakes.features.map((feature) => ({ feature }))) : null),
+    () => (lakes ? lazy(() => buildRegionIndex(lakes.features.map((feature) => ({ feature })))) : null),
     [lakes]
   );
   stateRef.current = { regions, lakes, lookupRegion, lookupLand, lookupLake, showLakes: layers.lakes, onSelect, onHover };
@@ -242,6 +245,22 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
     };
     const onPointerLeave = () => { lastHover = null; stateRef.current.onHover(null); };
 
+    // The controls' own wheel step shrinks with the size of each event, so the
+    // many small ones a trackpad sends barely moved the globe. This one scales
+    // the height above the ground, as the 2D map scales, and keeps the place
+    // under the pointer where it is.
+    const offWheel = standaloneRef.current ? null : onWheelZoom(el, (factor, clientX, clientY) => {
+      const { lat, lng, altitude } = globe.pointOfView();
+      const next = Math.max(MIN_ALTITUDE, Math.min(MAX_ALTITUDE, altitude / factor));
+      if (next === altitude) return;
+      flightTargetRef.current = null;
+      const from = locate(clientX, clientY);
+      globe.pointOfView({ lat, lng, altitude: next }, 0);
+      globe.camera().updateMatrixWorld();
+      const to = from && locate(clientX, clientY);
+      if (to) globe.pointOfView({ lat: Math.max(-89, Math.min(89, lat + from[1] - to[1])), lng: lng + ((from[0] - to[0] + 540) % 360) - 180, altitude: next }, 0);
+    });
+
     // Separate a click from the end of an orbit drag.
     let pressed = null;
     const onPointerDown = (event) => {
@@ -322,7 +341,7 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
         zoomBy(factor) {
           if (!(factor > 0) || !Number.isFinite(factor)) return;
           const pov = globe.pointOfView();
-          globe.pointOfView({ ...pov, altitude: Math.max(0.00404, Math.min(20, pov.altitude / factor)) }, shouldAnimate() ? 240 : 0);
+          globe.pointOfView({ ...pov, altitude: Math.max(MIN_ALTITUDE, Math.min(MAX_ALTITUDE, pov.altitude / factor)) }, shouldAnimate() ? 240 : 0);
         },
         pointOfView() {
           return globe.pointOfView();
@@ -398,6 +417,7 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
 
     return () => {
       clearInterval(settle);
+      offWheel?.();
       window.removeEventListener('terra-fly', fly);
       document.removeEventListener('visibilitychange', landFlight);
       globe.controls().removeEventListener('change', notify);
@@ -454,7 +474,7 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
     const globe = globeRef.current;
     if (!globe) return;
     const coast = frame && land ? buildLines([outlineGeometry(land)], globe.getGlobeRadius(), ALT.borders, DETAIL.land.densify) : null;
-    setLayer('coast', coast && lineObject(coast, colorsRef.current.borderColor, RENDER_ORDER.borders));
+    setLayer('coast', coast && lineObject(coast, colorsRef.current.borderColor, RENDER_ORDER.coast));
   }, [!frame, land, setLayer]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -490,19 +510,40 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
   }, [frame, showChanges, setLayer]);
 
   // --- lakes -----------------------------------------------------------------
+  // Cut once for every year. A new year only changes which ones are drawn.
+  const everyLake = layers.lakes && lakes ? lakes.all || lakes.features : null;
+  const lakeSurface = useRef(null);
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    const features = layers.lakes && lakes
-      ? lakes.features.filter((f) => ['Polygon', 'MultiPolygon'].includes(f.geometry?.type))
-      : [];
+    const features = (everyLake || []).filter((f) => ['Polygon', 'MultiPolygon'].includes(f.geometry?.type));
     const surface = features.length ? buildSurface(features, globe.getGlobeRadius(), ALT.lake, DETAIL.lake) : null;
+    lakeSurface.current = surface && { ...surface, features };
+    if (surface) {
+      // Lit like the sea, which some of these shapes run into. On a sphere a
+      // point's own direction is its normal.
+      const normals = surface.geometry.getAttribute('position').array.map((v) => v / (globe.getGlobeRadius() * (1 + ALT.lake)));
+      surface.geometry.setAttribute('normal', new BufferAttribute(normals, 3));
+    }
     setLayer('lakes', surface && surfaceObject(
       surface.geometry,
-      new MeshBasicMaterial({ color: new Color(colorsRef.current.water), ...OVERLAY_DEPTH }),
+      new MeshPhongMaterial({ color: new Color(colorsRef.current.water), ...OVERLAY_DEPTH }),
       RENDER_ORDER.lake
     ));
-  }, [lakes, layers.lakes, setLayer]);
+  }, [everyLake, setLayer]);
+
+  useEffect(() => {
+    const globe = globeRef.current;
+    if (!globe) return;
+    const surface = lakeSurface.current;
+    if (surface && lakes?.all) {
+      const shown = new Set(lakes.features);
+      showFeatures(surface, (i) => shown.has(surface.features[i]));
+    }
+    const shores = surface ? lakes.features.map((f) => f.shore).filter(Boolean) : [];
+    const lines = shores.length ? buildLines(shores, globe.getGlobeRadius(), ALT.borders) : null;
+    setLayer('shores', lines && lineObject(lines, colorsRef.current.borderColor, RENDER_ORDER.borders));
+  }, [everyLake, lakes, setLayer]);
 
   // --- rivers ----------------------------------------------------------------
   useEffect(() => {
@@ -623,6 +664,7 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
     const o = objectsRef.current;
     o.borders?.material.color.set(borderColor);
     o.coast?.material.color.set(borderColor);
+    o.shores?.material.color.set(borderColor);
     o.rivers?.material.color.set(pal.water);
     o.graticule?.material.color.set(pal.graticule);
     o.lakes?.material.color.set(pal.water);

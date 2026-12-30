@@ -83,6 +83,8 @@ export default function App() {
   const [rivers, setRivers] = useState(null);
   const [lakes, setLakes] = useState(null);
   const [hover, setHover] = useState(null);
+  const [named, setNamed] = useState(null);
+  const namedRef = useRef(null);
   const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(true);
   // An ordinary visit opens on the panel of the destination last used. A link
@@ -472,13 +474,19 @@ export default function App() {
   }, [regionsByKey, closeSelection]);
   useEffect(() => { selectionCameras.current = null; }, [s.destination]);
   const onHover = useCallback((h) => setHover(h), []);
+  // A name or number on the map stands for its region wherever it lies, so it
+  // is read before the ground beneath it.
+  const onNamed = useCallback((key) => { namedRef.current = key; setNamed(key); }, []);
+  const onPick = useCallback((key) => onSelect(namedRef.current || key), [onSelect]);
 
   // Stable props keep the memoized views out of every hover-driven re-render;
   // with the province dataset that is the difference between a repaint of
   // 4,599 paths per mouse move and none at all.
+  const waterIn = useMemo(() => (historical && atlas?.waters ? (year) => ({ lakes: atlas.waters.lakesIn(lakes, year), rivers: atlas.waters.riversIn(rivers, year) }) : null), [historical, atlas, lakes, rivers]);
+  const water = useMemo(() => (waterIn ? waterIn(s.atlasYear) : { lakes, rivers }), [waterIn, s.atlasYear, lakes, rivers]);
   const viewProps = useMemo(
-    () => ({ regions, frame: atlasFrame, land, landRegions, rivers, lakes, onSelect, onHover, colorForRegion: focusColor, focusKey, focusBox }),
-    [regions, atlasFrame, land, landRegions, rivers, lakes, onSelect, onHover, focusColor, focusKey, focusBox]
+    () => ({ regions, frame: atlasFrame, land, landRegions, rivers: water.rivers, lakes: water.lakes, waterIn, onSelect: onPick, onHover, colorForRegion: focusColor, focusKey, focusBox }),
+    [regions, atlasFrame, land, landRegions, water.rivers, water.lakes, waterIn, onPick, onHover, focusColor, focusKey, focusBox]
   );
 
   // Both views stay mounted. In History the hidden one keeps the year it last
@@ -998,7 +1006,10 @@ export default function App() {
         options.lakes ? loadRaw('lakes') : null
       ]);
       if (run.cancelled) return;
-      const scene = api.pixelMapScene(options, { rivers: riverData, lakes: lakeData });
+      const scene = api.pixelMapScene(options, {
+        rivers: historical ? atlas.waters.riversIn(riverData, s.atlasYear) : riverData,
+        lakes: historical ? atlas.waters.lakesIn(lakeData, s.atlasYear) : lakeData
+      });
       const blob = await exportPixelPNG(scene, options, { cancelled: () => run.cancelled,
         onProgress: ({done,total}) => setExporting(`Rendering pixel map… ${Math.round(done/total*100)}%`) });
       if (run.cancelled) return;
@@ -1195,12 +1206,12 @@ export default function App() {
             <Suspense fallback={<div role="status">Loading globe…</div>}>
               <GlobeView {...globeProps.current} apiRef={globeApi} drawing={drawing && s.view === 'globe'} onDrawn={finishDrawing} />
             </Suspense>
-            <ValueLabels apiRef={globeApi} labels={valueLabels} active={s.view === 'globe'} placementRef={labelPlacement} onHover={onHover} className={historical ? 'atlas-names' : ''} />
+            <ValueLabels apiRef={globeApi} labels={valueLabels} active={s.view === 'globe'} placementRef={labelPlacement} onHover={onNamed} className={historical ? 'atlas-names' : ''} />
           </div>
         )}
         <div aria-hidden={s.view !== 'map'} className={`view-layer ${s.view === 'map' ? 'shown' : 'hidden'} ${comparing ? 'comparison-a' : ''}`}>
           <MapView {...mapProps.current} active={s.view === 'map'} apiRef={mapApi} drawing={drawing && s.view === 'map'} onDrawn={finishDrawing} />
-          <ValueLabels apiRef={mapApi} labels={valueLabels} active={s.view === 'map'} placementRef={labelPlacement} onHover={onHover} className={historical ? 'atlas-names' : ''} />
+          <ValueLabels apiRef={mapApi} labels={valueLabels} active={s.view === 'map'} placementRef={labelPlacement} onHover={onNamed} className={historical ? 'atlas-names' : ''} />
           {s.view === 'map' && (
             <div className="zoom-controls">
               <button className="btn" onClick={() => mapApi.current.zoomBy(1.5)} title="Zoom in" aria-label="Zoom in">＋</button>
@@ -1212,7 +1223,7 @@ export default function App() {
 
         {comparing && <div className="view-layer shown comparison-b">
           <MapView {...viewProps} colorForRegion={dimOutsideFocus(comparisonModel.color, isFocused, pal)} apiRef={comparisonApi} />
-          <ValueLabels apiRef={comparisonApi} labels={comparisonValueLabels} active placementRef={comparisonLabels} onHover={onHover} />
+          <ValueLabels apiRef={comparisonApi} labels={comparisonValueLabels} active placementRef={comparisonLabels} onHover={onNamed} />
           <div className="comparison-caption">B · {comparisonField}</div>
           {comparisonModel.active && <Legend legend={comparisonModel.legend} />}
         </div>}
@@ -1346,7 +1357,7 @@ export default function App() {
       {!exportedMap && <WorkNav items={navItems} active={s.destination} onPick={pickDestination} className="work-nav-bottom" />}
 
       <div className="sr-only" role="status" aria-live="polite">{typeof hover === 'string' ? regionsByKey.get(hover)?.name : ''}</div>
-      <Tooltip hover={hover} regionsByKey={regionsByKey} data={tooltipData} year={atlasFrame?.year} />
+      <Tooltip hover={named || hover} regionsByKey={regionsByKey} data={tooltipData} year={atlasFrame?.year} />
       <Toast msg={toast} />
       {s.saveError && <div className="save-warning" role="alert">
         <p>Too large to save in this browser — export a JSON project to keep it</p>
