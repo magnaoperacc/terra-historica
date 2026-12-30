@@ -2,6 +2,13 @@
 
 What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
+## December 30, 2026
+
+### Fixed
+
+- Russia no longer stops at 180°. The Chukotka peninsula beyond it is Russian from 1778, and Wrangel Island is Soviet, then Russian, from 1926.
+- Land on the shores of large lakes, such as Great Bear, Ladoga, Onega, Baikal and the Aral Sea, is no longer blank, and stray border lines no longer cross their water.
+
 ## December 29, 2026
 
 The first version. It is built on [Terra Cognita](https://github.com/magnaoperacc/terra-cognita) and has everything Terra Cognita had on this date. Its [change log](https://github.com/magnaoperacc/terra-cognita/blob/main/CHANGELOG.md) covers the work before this.

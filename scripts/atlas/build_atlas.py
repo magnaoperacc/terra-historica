@@ -27,6 +27,9 @@ WORKERS = 8
 # over them. A leftover along a shore up to THIN wide is a drawing error, and an
 # island never mapped goes to a polity within REACH.
 GRID, OFFSHORE, THIN, REACH, TILE = 1e-6, 0.06, 0.34, 0.35, 5
+# The least share of a hole that must be lake for it to be the source's drawing
+# of that lake, not unclaimed land around one.
+LAKE = 0.2
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data/atlas'
 
@@ -146,6 +149,55 @@ def noded(ring, points, tree):
     return out
 
 
+def divided(p, shapes, close):
+    """A gap between neighbours: each takes what lies nearest to it."""
+    points, whose = [], []
+    for n in close:
+        rim = shapes[n].boundary.intersection(p.buffer(0.01))
+        for l in lines(rim):
+            for d in np.arange(0, l.length + 1e-9, 0.02):
+                points.append(l.interpolate(d)); whose.append(n)
+    if len(points) < 4:
+        return [(close[0], p)]
+    t = STRtree(points)
+    out = []
+    for cell in shapely.get_parts(shapely.voronoi_polygons(shapely.MultiPoint(points), extend_to=p)):
+        hit = t.query(cell, predicate='intersects')
+        if len(hit):
+            out.append((whose[hit[0]], overlap(p, cell)))
+    return out
+
+
+def lake_groups(lakes):
+    """Lakes with the window to look at each in. Large neighbours, such as the
+    Great Lakes, go together, since the source can cut them out as one hole."""
+    large = [l for l in lakes if l.area > 0.3]
+    groups = [[l for l in large if l.intersects(blob)] for blob in polys(union_all([l.buffer(0.2, 2) for l in large]))]
+    return [(union_all(g), box(*union_all(g).buffer(1).bounds)) for g in groups + [[l] for l in lakes if l.area <= 0.3]]
+
+
+def lake_gaps(lake, window, ground, shapes):
+    """What each shape gains where the source leaves a lake out.
+
+    It cuts large lakes out of the land by its own drawing, up to half a degree
+    off Natural Earth's shore. The whole hole is filled, water too: the app
+    draws the lake over it, and no edge is left to show as a border. Blank land
+    that merely has a lake in it, or that runs on past the window, stays blank.
+    """
+    gap = minus(ground, union(shapes))
+    gains = {}
+    x0, y0, x1, y1 = window.bounds
+    for p in polys(gap):
+        a, b, c, d = p.bounds
+        if a <= x0 or b <= y0 or c >= x1 or d >= y1 or not p.intersects(lake) or overlap(p, lake).area < LAKE * p.area:
+            continue
+        close = [n for n, g in enumerate(shapes) if p.distance(g) < 0.005]
+        if close:
+            for n, part in divided(p, shapes, close) if len(close) > 1 else [(close[0], p)]:
+                gains.setdefault(n, []).extend(polys(part))
+    return gains
+
+
 class Shore:
     """Natural Earth's shoreline as the only one.
 
@@ -199,21 +251,8 @@ class Shore:
             if len(close) == 1:
                 gains.setdefault(ids[close[0]], []).append(p)
                 continue
-            # Shared by neighbours: each takes what lies nearest to it.
-            points, whose = [], []
-            for n in close:
-                rim = clips[n].boundary.intersection(p.buffer(0.01))
-                for l in lines(rim):
-                    for d in np.arange(0, l.length + 1e-9, 0.02):
-                        points.append(l.interpolate(d)); whose.append(n)
-            if len(points) < 4:
-                gains.setdefault(ids[close[0]], []).append(p)
-                continue
-            t = STRtree(points)
-            for cell in shapely.get_parts(shapely.voronoi_polygons(shapely.MultiPoint(points), extend_to=p)):
-                hit = t.query(cell, predicate='intersects')
-                if len(hit):
-                    gains.setdefault(ids[whose[hit[0]]], []).extend(polys(overlap(p, cell)))
+            for n, part in divided(p, clips, close):
+                gains.setdefault(ids[n], []).extend(polys(part))
         return {i: [q for g in gs for q in polys(overlap(g, own))] for i, gs in gains.items()}
 
     def clips(self, g):
@@ -227,6 +266,56 @@ class Shore:
                 if not part.is_empty:
                     mine[tile] = part
         return mine
+
+
+def fill_lakes(resolved, by_year, lakes, shore):
+    """Give each lake the source cuts out to the shapes around it, year by year."""
+    groups = lake_groups(lakes)
+    keys = list(resolved)
+    tree = STRtree([resolved[k]['g'] for k in keys])
+    near = {}
+    for i, (_, window) in enumerate(groups):
+        for n in tree.query(window, predicate='intersects'):
+            near.setdefault(keys[n], []).append(i)
+    # A lake is worked out once for each set of shapes that meets there.
+    jobs, frames = {}, {}
+    for year, frame in by_year.items():
+        there = {}
+        for k in frame:
+            for i in near.get(k, ()):
+                there.setdefault(i, []).append(k)
+        frames[year] = [(i, tuple(ks)) for i, ks in there.items()]
+        jobs.update(dict.fromkeys(frames[year]))
+    grounds = [areal(union([overlap(shore.pieces[n], w) for n in shore.tree.query(w, predicate='intersects')])) for _, w in groups]
+
+    def work(job):
+        i, ks = job
+        lake, window = groups[i]
+        found = lake_gaps(lake, window, grounds[i], [areal(shapely.clip_by_rect(resolved[k]['g'], *window.bounds)) for k in ks])
+        return {ks[n]: ps for n, ps in found.items()}
+
+    gains = dict(zip(jobs, spread(work, list(jobs), 32)))
+    recipes = {}
+    for year, frame in by_year.items():
+        mine = {}
+        for job in frames[year]:
+            for k in gains[job]:
+                mine.setdefault(k, []).append(job)
+        by_year[year] = [('lakes', k, tuple(sorted(mine[k], key=repr))) if k in mine else k for k in frame]
+        recipes.update(dict.fromkeys(r for r in by_year[year] if r[0] == 'lakes'))
+
+    def fill(recipe):
+        _, k, along = recipe
+        # The hair's breadth closes seams between a shape and its gains.
+        return snapped(areal(union([resolved[k]['g'], *(p.buffer(2e-5, join_style='mitre') for job in along for p in gains[job][k])])))
+
+    # The area stays the source's own figure.
+    for recipe, g in zip(recipes, spread(fill, list(recipes))):
+        resolved[recipe] = {**resolved[recipe[1]], 'g': g}
+    used = {k for frame in by_year.values() for k in frame}
+    for k in [k for k in resolved if k not in used]:
+        del resolved[k]
+    print(len(jobs), 'lakes looked at,', len(recipes), 'shapes filled', flush=True)
 
 
 def seaward(g, land):
@@ -457,6 +546,8 @@ def main():
 
     lakes = [areal(shape(f['geometry'])) for f in json.loads(Path(args.lakes).read_text())['features']]
     shore = Shore(land, lakes, parts)
+    former = [shape({'type': 'Polygon', 'coordinates': [v['ring']]}) for n, v in territories['former_lakes'].items() if n != 'about']
+    fill_lakes(resolved, by_year, [*lakes, *former], shore)
     keys = sorted(resolved, key=repr)
     number = {k: n for n, k in enumerate(keys)}
     whole = {n: g for n, g in enumerate(spread(lambda k: shore.cut(resolved[k]['g']), keys)) if not g.is_empty}

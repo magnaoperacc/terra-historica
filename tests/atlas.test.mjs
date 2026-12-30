@@ -70,7 +70,23 @@ for (const [year, lng, lat, expected] of [
   [1900, 39, -15, /^Portuguese colonial empire < Kingdom of Portugal/], [1930, 127, 37, /^Japanese colonial empire < Empire of Japan/], [1960, 17, -23, /^South West Africa < South Africa/],
   [1830, -120, 45, /^nobody/] // the Oregon Country, held jointly
 ]) if (!expected.test(owned(year, lng, lat))) wrong.push(`${year} at ${lng}, ${lat}: ${owned(year, lng, lat)}`);
+// The source stops Russia at 180° and leaves Wrangel Island out.
+for (const year of [1778, 1850, 1914, 1920, 1950, 1991, 2026]) if (!/^(Russia|Republics of the Soviet|Union of Soviet|Soviet)/.test(owned(year, -175, 67))) wrong.push(`Chukotka in ${year}: ${owned(year, -175, 67)}`);
+for (const lng of [-179, 179.4]) if (!/^Russia/.test(owned(2026, lng, 71.2))) wrong.push(`Wrangel Island at ${lng}: ${owned(2026, lng, 71.2)}`);
+// It cuts large lakes out by its own drawing, so land on their shores was blank.
+for (const [lng, lat, expected] of [
+  [-121.15, 65.21, /^Canada/], [-121.88, 66.71, /^Canada/], [-112.56, 61.47, /^Canada/], [-97.04, 51.06, /^Canada/], [-88.53, 48.49, /^Canada/],
+  [30.52, 60.5, /^Russia/], [34.22, 62.05, /^Russia/], [35.14, 62.98, /^Russia/], [27.55, 58.98, /^(Russia|Republic of Estonia|Estonia)/], [107.59, 53.65, /^Russia/],
+  [29.17, -5.86, /Tanzania|Congo|Burundi/], [34.03, -11.94, /Malawi/], [31.59, -1.88, /Tanzania/], [58.82, 44.35, /Uzbekistan/], [74.22, 46.52, /Kazakhstan/]
+]) if (!expected.test(owned(2026, lng, lat))) wrong.push(`lake shore at ${lng}, ${lat}: ${owned(2026, lng, lat)}`);
 assert.deepEqual(wrong, []);
+{
+  // Nor may the edge of such a hole cross the water of a lake inside one state.
+  const boxes = { Ladoga: [30.9, 60.2, 32.6, 61.3], Onega: [35, 61.2, 36, 62], 'Great Bear': [-123, 65.4, -119, 66.6] };
+  for (const [name, [w, s, e, n]] of Object.entries(boxes)) for (const r of atlas.frame(2026).regions) {
+    assert.ok(!r.atlas.border.coordinates.flat().some(([x, y]) => x > w && x < e && y > s && y < n), `no border crosses ${name}`);
+  }
+}
 for (const id of Object.values(meta.owners).flat()) assert.ok(meta.entities[id], `owner ${id} exists`);
 for (const year of [117, 1650, 1866, 1914, 1943, 2024]) {
   const plain = atlas.frame(year), whole = atlas.frame(year, true), sum = f => f.regions.reduce((n, r) => n + r.atlas.area, 0);

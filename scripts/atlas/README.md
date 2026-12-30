@@ -20,9 +20,11 @@ To change only the years the landing page plays, edit `PREVIEW_YEARS` in `pack_a
 | `data/atlas/sources.json` | Where the data comes from, its license and checksums |
 | `data/atlas/corrections.json` | Dated fixes to the source, with evidence |
 | `data/atlas/polity-rules.json` | Display names, forms of state, dependencies, who owns them, and states added from Natural Earth |
-| `data/atlas/territories.json` | Legally held land the source leaves blank, statehood years, and possessions to separate from their home country |
+| `data/atlas/territories.json` | Legally held land the source leaves blank, lakes it cuts out at a former extent, statehood years, and possessions to separate from their home country |
 | `data/atlas/chronology.json` | Eras and landmark events |
 
 Historical shapes are cut to one line just offshore of Natural Earth's coast, and the app draws the sea and its coast over them. `src/atlas/coast.js` traces that same coast for selection and focus outlines. Never draw a shape's own outer edge as a shoreline.
+
+The source also cuts large lakes out of the land, up to half a degree off their real shore. `fill_lakes` gives each such hole, water included, to the shapes around it. A hole counts only if it is closed and at least a fifth of it is lake, so unclaimed land with a lake in it stays blank.
 
 `world_topology.json` has to stay under 25 MB, the most Cloudflare serves as one file. Outlines are most of it. Inland borders are not stored twice: `inland` marks, for each shared arc, whether it is a border or a shore.
