@@ -42,10 +42,12 @@ export function inlandLines(shape, inland) {
   return { type: 'MultiLineString', arcs: lines };
 }
 
+/** Without a topology the frames say who was on the map but not where, which is all worker/history.js needs. */
 export function createAtlas(topology, meta) {
-  const shapeOf = readOutlines(topology.outlines);
+  const shapeOf = topology && readOutlines(topology.outlines);
   const decoded = new Map();
   const outline = id => {
+    if (!topology) return { feature: null, border: EMPTY };
     let hit = decoded.get(id);
     if (!hit) {
       const g = shapeOf(id);
@@ -82,6 +84,7 @@ export function createAtlas(topology, meta) {
       parts.slice(1).forEach(part => moved.set(part.key, region.key));
       const key = parts.map(p => p.atlas.shape).join();
       let hit = joined.get(key);
+      if (!hit && !topology) hit = { feature: null, border: EMPTY };
       if (!hit) {
         const whole = mergeArcs(topology, parts.map(p => shapeOf(p.atlas.shape)));
         hit = { feature: { type: 'Feature', properties: {}, geometry: wind(feature(topology, whole).geometry) }, border: feature(topology, inlandLines(whole, topology.inland)).geometry };
@@ -123,7 +126,7 @@ export function createAtlas(topology, meta) {
     const regions = [], changed = new Set();
     for (const id of record.slices) {
       const slice = meta.slices[id], entity = meta.entities[slice.eid], shape = outline(slice.shape);
-      if (!shape.feature) continue;
+      if (topology && !shape.feature) continue;
       const era = entityEra(entity, year);
       if (!before.has(id)) changed.add(slice.eid);
       regions.push({

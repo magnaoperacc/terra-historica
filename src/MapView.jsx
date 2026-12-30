@@ -576,21 +576,30 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
         // the boundary from whatever is under it, then the accent on top.
         // Baked into the cached overlay, so an export that asked for no
         // highlight has to be told before the layer is built, not after.
-        if (focus && focusOutline) {
-          const outline = new Path2D(focusOutline);
-          overCtx.lineJoin = 'round';
-          overCtx.strokeStyle = pal.focusHalo;
-          overCtx.lineWidth = hairline(5);
-          overCtx.stroke(outline);
-          overCtx.strokeStyle = pal.focusStroke;
-          overCtx.lineWidth = hairline(2.25);
-          overCtx.stroke(outline);
-        }
-        if (selectionPath) {
-          overCtx.strokeStyle = pal.selectedStroke;
-          overCtx.lineWidth = hairline(2);
-          overCtx.stroke(new Path2D(selectionPath));
-        }
+        const highlight = (target, focused, selected) => {
+          if (focus && focused) {
+            const outline = new Path2D(focused);
+            target.lineJoin = 'round';
+            target.strokeStyle = pal.focusHalo;
+            target.lineWidth = hairline(5);
+            target.stroke(outline);
+            target.strokeStyle = pal.focusStroke;
+            target.lineWidth = hairline(2.25);
+            target.stroke(outline);
+          }
+          if (selected) {
+            target.strokeStyle = pal.selectedStroke;
+            target.lineWidth = hairline(2);
+            target.stroke(new Path2D(selected));
+          }
+        };
+        // A state's outline changes from year to year, so `draw` adds it.
+        if (frame) highlight(overCtx, focusBoxPath, '');
+        else highlight(overCtx, focusOutline, selectionPath);
+        const outlineIn = (year, key) => {
+          const region = key && year.regions.find((r) => r.key === key);
+          return region ? path(atlasOutline(region, land)) || '' : '';
+        };
 
         const compiled = regionPaths.map(({ r, d }) => ({ key: r.key, path: new Path2D(d) }));
         const canvas = surface();
@@ -621,6 +630,7 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
               ctx.strokeStyle = borderColor;
               ctx.lineWidth = hairline(0.7);
               ctx.stroke(new Path2D(shapes.map(({ border }) => border).join('')));
+              highlight(ctx, outlineIn(year, focusKey), outlineIn(year, selection));
             }
             for (const point of points) {
               const p = proj([point.lng, point.lat]);
@@ -667,7 +677,7 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
         return () => watchersRef.current.delete(callback);
       }
     };
-  }, [apiRef, size, pal, proj, projection, regions, path, borderColor, focusOutline, selectionPath, spherePath, bordersPath, graticulePath, riversPath, lakePaths, regionPaths, layers.lakes, points, applyTransform, frame, land, landPath, pathsFor]);
+  }, [apiRef, size, pal, proj, projection, regions, path, borderColor, focusOutline, selectionPath, spherePath, bordersPath, graticulePath, riversPath, lakePaths, regionPaths, layers.lakes, points, applyTransform, frame, land, landPath, pathsFor, focusBoxPath, focusKey, selection]);
 
   /**
    * Anything drawn over the map in HTML is positioned through the projection,
