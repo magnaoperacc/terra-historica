@@ -97,8 +97,8 @@ export default function Support({ path }) {
             </p>
             <h3>Moving through time</h3>
             <ul>
-              <li>Drag the slider, type a year in the panel, use the arrows beside the year, or choose one of the moments along the bottom.</li>
-              <li><strong>Play</strong> runs forward a year at a time, at the speed you pick. Choose a period, such as 1400 to 1800, to keep the slider and playback inside it.</li>
+              <li>Drag the slider, type a year in the panel or on the timeline, use the arrows beside the year, or choose one of the moments along the bottom.</li>
+              <li><strong>Play</strong> runs forward a year at a time, at the years-per-second rate you type. Choose a period, such as 1400 to 1800, to keep the slider and playback inside it.</li>
               <li>The bars under the slider show how many borders changed in each year. Drag on them to move.</li>
               <li><strong>Highlight borders that changed this year</strong> outlines what is new since the year before.</li>
             </ul>

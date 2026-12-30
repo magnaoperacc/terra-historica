@@ -2,7 +2,30 @@
 .atlas-timeline { display: grid; gap: var(--cu-space-2); min-width: 0; }
 .atlas-timeline > * { min-width: 0; }
 .atlas-timeline .frame-year { min-width: 4.5ch; text-align: center; }
-.atlas-speed { flex: 0 0 8.5rem; }
+.atlas-year {
+  width: 5.5rem;
+  min-width: 0;
+  padding-inline: var(--cu-space-1);
+  color: var(--cu-text);
+  background: var(--cu-surface-subtle);
+  border: var(--cu-border-width) solid var(--cu-border);
+  border-radius: var(--cu-radius-sm);
+}
+.atlas-speed {
+  display: flex;
+  align-items: center;
+  gap: var(--cu-space-1);
+  flex: 0 0 auto;
+  min-width: 0;
+  color: var(--cu-text-muted);
+  font-size: var(--cu-text-xs);
+}
+.atlas-speed input {
+  width: 4.25rem;
+  min-width: 0;
+  color: var(--cu-text);
+}
+.atlas-speed-unit { white-space: nowrap; }
 .atlas-changes { display: block; width: 100%; height: 22px; cursor: ew-resize; touch-action: pan-y; }
 .atlas-shortcuts { display: flex; align-items: center; gap: var(--cu-space-2); }
 .atlas-period { flex: 0 0 12.5rem; }
@@ -62,7 +85,10 @@
   .atlas-bookmark, .atlas-legend-row, .atlas-legend-toggle, .atlas-chronicle button { min-height: 44px; }
 }
 @media (max-width: 760px) {
-  .atlas-timeline .atlas-speed, .atlas-timeline .atlas-period { display: none; }
+  .atlas-timeline .atlas-period { display: none; }
+  .atlas-timeline .atlas-speed { flex: 1 1 auto; justify-content: flex-end; }
+  .atlas-timeline .atlas-speed input { width: 3.75rem; }
+  .atlas-timeline .atlas-year { width: 4.75rem; }
   .atlas-timeline .scrubber { flex: 1 1 100%; order: 5; }
   .atlas-timeline .timeline-controls { flex-wrap: wrap; justify-content: center; }
   .atlas-timeline .atlas-changes { display: none; }

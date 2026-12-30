@@ -26,6 +26,10 @@ const past = sanitizePayload({ v: 1, destination: 'history', detail: 'no-such-le
 assert.equal(past.detail, 'countries'); assert.equal(past.atlasYear, 2026); assert.equal(past.atlasView.lens, DEFAULT_ATLAS_VIEW.lens); assert.equal(past.atlasView.colonies, false);
 const sent = await decodeState(await encodeState({ data: {}, destination: 'history', atlasYear: 1453, atlasView: { ...DEFAULT_ATLAS_VIEW, lens: 'area' } }));
 assert.equal(sent.destination, 'history'); assert.equal(sent.atlasYear, 1453); assert.equal(sent.atlasView.lens, 'area');
+for (const speed of [1, 0.5, 0.22, 0.09, 0.02, 2]) {
+  const kept = await decodeState(await encodeState({ data: {}, destination: 'history', atlasYear: 1453, atlasView: { ...DEFAULT_ATLAS_VIEW, speed } }));
+  assert.equal(kept.atlasView.speed, speed, `shared speed ${speed} is kept`);
+}
 const ordinary = await decodeState(await encodeState({ data: {}, destination: 'create', detail: 'provinces', atlasYear: 1453, atlasView: DEFAULT_ATLAS_VIEW }));
 assert.equal(ordinary.detail, 'provinces'); assert.equal(ordinary.atlasYear, undefined);
 assert(sanitizePayload({ data: {}, workspaceScenes: { history: { data: {} }, other: { data: {} } } }).workspaceScenes.history);

@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "start": "node server/start.mjs",
     "test:admin": "node --test tests/admin.test.mjs && node tests/feature-flags.test.mjs",
-    "test:atlas": "node tests/atlas.test.mjs && node tests/waters.test.mjs && node tests/search-select.test.mjs && node tests/world-bank.test.mjs && node tests/workspace.test.mjs && node tests/country-insights.test.mjs",
+    "test:atlas": "node tests/atlas.test.mjs && node tests/atlas-controls.test.mjs && node tests/waters.test.mjs && node tests/search-select.test.mjs && node tests/world-bank.test.mjs && node tests/workspace.test.mjs && node tests/country-insights.test.mjs",
     "prepare:world-bank": "node scripts/prepare-world-bank.mjs",
     "verify:world-bank": "node scripts/verify-world-bank.mjs"
   },
