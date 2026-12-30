@@ -346,7 +346,7 @@ def main():
     parts = tiled(covered)
     print(len(parts), 'covered tiles', flush=True)
     changes = sorted({START} | {r['from'] for r in rows if r['from'] > START} | {r['to'] + 1 for r in rows if r['to'] < SOURCE_END}
-                     | {y for c in corrections['geometry'] for y in (c['from'], c['to'] + 1)}
+                     | {y for c in corrections['geometry'] for y in (c['from'], c['to'] + 1) if y <= END}
                      | {y for c in claims for y in (c['from'], c['to'] + 1) if y <= END} | {y for y, _, _ in state_steps})
     resolved, by_year = {}, {}
     leftover, derived, serial = {}, {}, itertools.count()

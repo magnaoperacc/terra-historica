@@ -26,6 +26,7 @@ The first version. It is built on [Terra Cognita](https://github.com/magnaoperac
 
 ### Fixed
 
+- Crimea is shown as part of Ukraine in 2024 through 2026. The source for historical borders gives it to Russia in its last year.
 - On the homepage, Alaska is a shade of the United States' color before statehood, not a color that looked Canadian. Other possessions follow their owners too.
 - Long straight borders on the homepage, such as the one between the United States and Canada, no longer curve.
 

@@ -53,6 +53,12 @@ for (const [year, lng, lat, name] of [
   [1914, 37.6, 55.7, /Russian Empire/], [1950, 37.6, 55.7, /Soviet/], [1943, -19, 65, /^Iceland$/], [1900, -19, 65, /^Iceland$/], [1950, -19, 65, /^Iceland$/],
   [2024, 43.4, -11.7, /^Comoros$/], [2024, 12.45, 43.94, /^San Marino$/], [2020, 30, 5, /South Sudan/], [1995, 14.4, 50.1, /Czech/]
 ]) assert.match(holder(year, lng, lat) || 'nobody', name, `${year} at ${lng}, ${lat}`);
+// Crimea is Ukraine's in every year since independence. The source's 2024 record says otherwise.
+for (let year = 1991; year <= ATLAS_END; year++) {
+  for (const [lng, lat, place] of [[34.1, 45, 'Simferopol'], [33.6, 44.65, 'Sevastopol'], [36, 45.3, 'Kerch']]) {
+    assert.equal(holder(year, lng, lat), 'Ukraine', `${place} in ${year}`);
+  }
+}
 
 // --- land a polity owned is its owner's, whether or not it was settled --------
 const owned = (year, lng, lat) => {

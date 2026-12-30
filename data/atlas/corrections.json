@@ -103,6 +103,16 @@
       ]
     },
     {
+      "from": 2024,
+      "to": 2026,
+      "source_year": 2023,
+      "names": ["Ukraine", "Russian Federation"],
+      "reason": "Show Crimea and Sevastopol as Ukraine's. The source does so through 2023, then gives the peninsula to Russia in its last record, 2024, which is held through 2026. UN General Assembly Resolution 68/262 affirms Ukraine's territorial integrity within its internationally recognized borders and calls on states not to recognize any change in the status of Crimea and Sevastopol. The present-day map already follows it (SOVEREIGNTY_FIXES in scripts/prepare-geography.mjs).",
+      "evidence": [
+        "https://undocs.org/A/RES/68/262"
+      ]
+    },
+    {
       "from": 1911,
       "to": 1919,
       "source_year": 1910,
