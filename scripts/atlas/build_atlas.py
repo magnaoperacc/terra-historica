@@ -440,7 +440,8 @@ def main():
         g = union_all([areal(shape(f['geometry'])) for f in areas if f['properties']['code'] in a['codes']])
         g = seaward(areal(g.intersection(box(*a['box']))) if 'box' in a else g, land)
         for r in rows:
-            if r['name'] == a['into'] and r['to'] >= a['from']:
+            # One polity can have several records in a year; join the one it borders.
+            if r['name'] == a['into'] and r['to'] >= a['from'] and r['g'].intersects(g):
                 r['area'] += km2_of(minus(overlap(g, land), r['g']))
                 r['g'] = snapped(union([r['g'], g]))
 
