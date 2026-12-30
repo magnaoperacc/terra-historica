@@ -21,7 +21,9 @@
   },
   "additions": [
     { "id": "crimea", "from": 1991, "into": "Ukraine", "codes": ["UA-43", "UA-40"],
-      "basis": "UN General Assembly Resolution 68/262. The source's outline of Ukraine stops short of the Kerch cape, which left it to Russia, and of the eastern Syvash shore. Crimea and Sevastopol are joined to it whole." }
+      "basis": "UN General Assembly Resolution 68/262. The source's outline of Ukraine stops short of the Kerch cape, which left it to Russia, and of the eastern Syvash shore. Crimea and Sevastopol are joined to it whole." },
+    { "id": "taman", "from": 1992, "into": "Russian Federation", "codes": ["RU-KDA"], "box": [36.4, 44.9, 37.0, 45.6],
+      "basis": "The Russian shore of the Kerch Strait. The source leaves it blank, and it would otherwise go to the nearest outline, Crimea's." }
   ],
   "claims": [
     { "id": "british-ruperts-land", "from": 1713, "to": 1820, "into": ["British Colonial Empire"],

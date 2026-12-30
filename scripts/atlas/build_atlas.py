@@ -345,7 +345,8 @@ def main():
     # Land the source draws only roughly as its owner's. The larger neighbour
     # gives way to it, as it does wherever two outlines overlap.
     for a in territories['additions']:
-        g = seaward(union_all([areal(shape(f['geometry'])) for f in areas if f['properties']['code'] in a['codes']]), land)
+        g = union_all([areal(shape(f['geometry'])) for f in areas if f['properties']['code'] in a['codes']])
+        g = seaward(areal(g.intersection(box(*a['box']))) if 'box' in a else g, land)
         for r in rows:
             if r['name'] == a['into'] and r['to'] >= a['from']:
                 r['area'] += km2_of(minus(overlap(g, land), r['g']))

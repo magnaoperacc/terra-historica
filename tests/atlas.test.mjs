@@ -58,6 +58,8 @@ for (let year = 1991; year <= ATLAS_END; year++) {
   for (const [lng, lat, place] of [[34.1, 45, 'Simferopol'], [33.6, 44.65, 'Sevastopol'], [36, 45.3, 'Kerch'], [36.6, 45.38, 'the Kerch cape'], [34.74, 45.88, 'the Syvash shore']]) {
     assert.equal(holder(year, lng, lat), 'Ukraine', `${place} in ${year}`);
   }
+  // The far shore of the Kerch Strait is Russia's.
+  for (const [lng, lat] of [[36.65, 45.13], [36.68, 45.35]]) assert.equal(holder(year, lng, lat), 'Russian Federation', `Taman in ${year}`);
 }
 
 // --- land a polity owned is its owner's, whether or not it was settled --------
