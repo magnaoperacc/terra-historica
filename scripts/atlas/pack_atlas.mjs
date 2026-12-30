@@ -6,6 +6,8 @@
  *     Decode the app's land and the microstate outlines for build_atlas.py.
  *   node scripts/atlas/pack_atlas.mjs pack <workdir>/atlas.json
  *     Share arcs, quantize, and write public/data/atlas/.
+ *   node scripts/atlas/pack_atlas.mjs waters <workdir>/waters.json
+ *     Date the lakes and pack the old shorelines from build_waters.py.
  *   node scripts/atlas/pack_atlas.mjs preview
  *     Cut the landing page's years out of the packed atlas.
  */
@@ -121,9 +123,31 @@ if (command === 'inputs') {
 
   writePreview(topo, meta);
   console.log(topo.arcs.length, 'arcs,', topo.arcs.reduce((n, a) => n + a.length, 0), 'points,', (JSON.stringify(topo.outlines).length / 1e6).toFixed(1), 'MB of outlines');
+} else if (command === 'waters') {
+  const rules = read(resolve(ROOT, 'data/atlas/waters.json')), built = new Map(read(target).map(s => [s.id, s]));
+  const packed = read(resolve(ROOT, 'public/data/ne_10m_lakes_ranked.topo.json'));
+  const ranked = new Map(Object.values(packed.objects)[0].geometries.map(g => [g.properties.rank, g.properties]));
+  // prepare-geography.mjs ranked the lakes by area; the same order finds each one's source row.
+  const rows = read(resolve(ROOT, 'data/source/ne_10m_lakes.geojson')).features.map(f => ({ p: f.properties, area: geoArea(f) })).sort((a, b) => b.area - a.area);
+  const named = ({ rank, name }) => { if (ranked.get(rank)?.name !== name) throw new Error(`Lake ${rank} is ${ranked.get(rank)?.name}, not ${name}`); return rank; };
+  const natural = new Set(rules.natural.map(named)), lakes = {};
+  rows.forEach(({ p }, i) => {
+    if ((p.name_en || p.name || null) !== ranked.get(i + 1).name) throw new Error(`Lake ${i + 1} does not match its source`);
+    if (p.year > 0 && !natural.has(i + 1)) lakes[i + 1] = [[p.year, null]];
+  });
+  for (const lake of rules.lakes) lakes[named(lake)] = lake.periods;
+  // Features, because bare geometries lose their id and properties on the way in.
+  const item = (geometry, id, properties = {}) => ({ type: 'Feature', id, properties, geometry });
+  const collect = features => ({ type: 'FeatureCollection', features });
+  const topo = topology({
+    shapes: collect(rules.shapes.map(({ id, name, about, periods }) => item(built.get(id).geometry, id, { name, about, periods, area_sqkm: Number(built.get(id).area.toPrecision(2)) }))),
+    shores: collect(rules.shapes.filter(({ id }) => built.get(id).shore).map(({ id }) => item(built.get(id).shore, id))),
+    rivers: collect(rules.rivers.map(({ name, periods, line }) => item({ type: 'LineString', coordinates: line }, undefined, { name, periods })))
+  }, 3e5);
+  write('waters.json', { ...topo, lakes, today: rules.today.map(({ name, name_alt, periods }) => ({ name, name_alt, periods })) });
 } else if (command === 'preview') {
   writePreview(read(resolve(OUT, 'world_topology.json')), read(resolve(OUT, 'atlas_metadata.json')));
 } else {
-  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <atlas.json> | preview');
+  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <atlas.json> | waters <waters.json> | preview');
   process.exit(1);
 }

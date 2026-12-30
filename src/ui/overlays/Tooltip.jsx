@@ -59,6 +59,7 @@ export function Tooltip({ hover, regionsByKey, data: dataProp, year: atlasYear, 
         <strong>{lake.name || 'Lake'}</strong>
         <div className="dim small">Lake{lake.rank ? ` · mapped size rank #${lake.rank}` : ''}</div>
         {lake.area_sqkm && <div className="tt-field"><span className="dim">Approx. area</span> {formatCell(lake.area_sqkm)} km²</div>}
+        {lake.about && <div className="dim small">{lake.about}</div>}
         {lake.admin && <div className="tt-field"><span className="dim">Location</span> {lake.admin}</div>}
       </div>
     );

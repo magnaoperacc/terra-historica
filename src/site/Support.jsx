@@ -97,8 +97,8 @@ export default function Support({ path }) {
             </p>
             <h3>Moving through time</h3>
             <ul>
-              <li>Drag the slider, type a year in the panel, use the arrows beside the year, or choose one of the moments along the bottom.</li>
-              <li><strong>Play</strong> runs forward a year at a time, at the speed you pick. Choose a period, such as 1400 to 1800, to keep the slider and playback inside it.</li>
+              <li>Drag the slider, type a year in the panel or on the timeline, use the arrows beside the year, or choose one of the moments along the bottom.</li>
+              <li><strong>Play</strong> runs forward a year at a time, at the years-per-second rate you type. Choose a period, such as 1400 to 1800, to keep the slider and playback inside it.</li>
               <li>The bars under the slider show how many borders changed in each year. Drag on them to move.</li>
               <li><strong>Highlight borders that changed this year</strong> outlines what is new since the year before.</li>
             </ul>
@@ -390,21 +390,39 @@ CHN,14687744000000,17820460000000,17881782000000`}</pre>
 
           <Section id="ai" title="Making maps with an AI assistant">
             <p>
-              Claude, and other AI assistants that support MCP connectors, can make maps of present-day
-              data for you. They cannot use the historical atlas yet. Add a custom connector with this address, then ask for a map:
+              The Terra Suite MCP lets Claude, ChatGPT, and other AI assistants that support MCP
+              connectors make maps for you, here and in <a href="https://terracognita.magnaopera.cc/">Terra
+              Cognita</a>. Add a custom connector with this address, then ask for a map:
             </p>
-            <p><code>https://terrahistorica.magnaopera.cc/mcp</code></p>
+            <p><code>https://terracognita.magnaopera.cc/mcp</code></p>
             <p>
-              No account or key is needed. The assistant can also check which place names Terra Historica
-              recognizes and list the World Bank measures. It can map data you give it, or the World Bank
-              measures in <strong>Explore</strong>. It replies with a link that opens the map
-              view-only. Choose <strong>Make an editable copy</strong> to work on it yourself. Ask the
-              assistant to focus on a country or an area such as the Mediterranean, and the map opens there. Ask
-              for a change and it sends a new link; the old one keeps showing the old map.
+              No account or key is needed. Setup for each assistant, and a reference for every tool, is on
+              the <a href="https://terracognita.magnaopera.cc/docs/mcp">Terra Suite MCP documentation</a> page.
+            </p>
+            <h3>What to ask for</h3>
+            <ul>
+              <li><strong>A year</strong>: &ldquo;Show the world in 1500, colored by empire.&rdquo;</li>
+              <li><strong>A state</strong>: &ldquo;Show the Mongol Empire at its height.&rdquo; The map opens on the year it was largest, framed on it.</li>
+              <li><strong>An answer</strong>: &ldquo;Who ruled Egypt in 1200?&rdquo; or &ldquo;When was Prussia on the map?&rdquo;</li>
+              <li><strong>A file</strong>: &ldquo;Make a GIF of these borders from 1900 to 1950.&rdquo; Images, animations and web pages are deleted after a week, and only so many can be made each day.</li>
+              <li><strong>Your own numbers</strong>: these open in Terra Cognita, which can draw each year from 1900 with the borders of that year.</li>
+            </ul>
+            <p>
+              Where the assistant supports it, the map opens beside the chat. You always get a link too,
+              which opens the map view-only. Choose <strong>Make an editable copy</strong> to work on it
+              yourself. Ask for a change and you get a new link; the old one keeps showing the old map. You
+              can also give the assistant a history map you shared from the app.
+            </p>
+            <h3>If you connected before</h3>
+            <p>
+              Terra Historica used to have its own server
+              at <code>https://terrahistorica.magnaopera.cc/mcp</code>, which could not use the historical
+              atlas. That address now reaches the Terra Suite MCP. Remove the connector and add it again to
+              get the new tools.
             </p>
             <p>
-              Check the numbers. The source beside the map is what the assistant reported, and
-              Terra Historica does not verify it.
+              Check what the assistant says. Early borders are scholarly estimates, and Terra Historica does
+              not verify the titles and notes an assistant writes.
             </p>
             <p className="callout">
               These maps are saved on the server like any <a href="#sharing">share link</a>, with the
@@ -465,7 +483,10 @@ CHN,14687744000000,17820460000000,17881782000000`}</pre>
               <dd>Check your connection. If the app says the map is too large, send a JSON project instead. If it says too many links were made, wait a minute and try again. If it says no more links can be saved today, try again tomorrow or send a JSON project.</dd>
 
               <dt>My AI assistant says it cannot save a map.</dt>
-              <dd>Too many maps were made in the last minute. Wait a minute, then ask again.</dd>
+              <dd>Too many maps were made in the last minute, or today. Wait a minute, then ask again. If that does not work, try again tomorrow.</dd>
+
+              <dt>My AI assistant says it cannot use the historical atlas.</dt>
+              <dd>It is using an older list of tools. Remove the connector and add it again, as described under <a href="#ai">Making maps with an AI assistant</a>.</dd>
 
               <dt>The app says my map is too large to save.</dt>
               <dd>The browser’s storage for this site is full. Export a JSON project to keep your work, then delete projects you no longer need.</dd>

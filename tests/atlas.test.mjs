@@ -26,7 +26,7 @@ for (const source of ATLAS_SOURCES) {
   assert.ok(licenses.includes(source.license.split(' v')[0]) || licenses.toLowerCase().includes(source.license.toLowerCase()), `${source.name} license`);
 }
 assert.equal(meta.source_sha256, sources.cliopatria.geojson_sha256, 'the atlas was built from the pinned Cliopatria release');
-assert.deepEqual(Object.keys(sources).sort(), ['cliopatria', 'natural_earth']);
+assert.deepEqual(Object.keys(sources).sort(), ['cliopatria', 'natural_earth', 'terrain_tiles']);
 const OTHER = /geacron|polity ?(5|iv|v)\b|cshapes|historical.basemaps|openhistoricalmap|euratlas/i;
 for (const name of [...packed, 'data/atlas/sources.json', 'data/atlas/corrections.json', 'data/atlas/polity-rules.json', 'data/atlas/chronology.json', 'src/atlas/sources.js']) {
   assert.doesNotMatch(text(name), OTHER, `${name} names no other border source`);
@@ -60,6 +60,12 @@ for (let year = 1991; year <= ATLAS_END; year++) {
   }
   // The far shore of the Kerch Strait is Russia's.
   for (const [lng, lat] of [[36.65, 45.13], [36.68, 45.35]]) assert.equal(holder(year, lng, lat), 'Russian Federation', `Taman in ${year}`);
+}
+// The source gives Germany parts of North Holland, Friesland and the southwest
+// delta from 1936. The occupation began in May 1940.
+for (const [lng, lat] of [[5, 52.85], [5.05, 52.75], [4.8, 52.8], [5.32, 53.024], [3.99, 51.71], [4.54, 51.75]]) {
+  for (const year of [1930, 1935, 1936, 1937, 1938, 1939, 1946]) assert.equal(holder(year, lng, lat), 'Netherlands', `${year} at ${lng}, ${lat}`);
+  assert.equal(holder(1941, lng, lat), 'Nazi Germany', `1941 at ${lng}, ${lat}`);
 }
 
 // --- land a polity owned is its owner's, whether or not it was settled --------

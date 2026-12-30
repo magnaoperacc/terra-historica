@@ -40,7 +40,7 @@ export function dataLoaderScript(payloads) {
 
 /** Only what the map on screen needs travels. */
 export function exportAssets({ detail, destination }) {
-  if (destination === 'history') return ['countries', 'rivers', 'lakes', 'atlas-topology', 'atlas-metadata'];
+  if (destination === 'history') return ['countries', 'rivers', 'lakes', 'atlas-topology', 'atlas-metadata', 'atlas-waters'];
   return [detail, 'rivers', 'lakes', ...(destination === 'explore' ? ['country-profiles', 'world-bank-wdi'] : [])];
 }
 

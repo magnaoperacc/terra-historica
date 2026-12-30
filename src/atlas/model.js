@@ -20,6 +20,46 @@ export const clampAtlasYear = value => {
   return Number.isFinite(year) ? Math.max(ATLAS_START, Math.min(ATLAS_END, year)) : DEFAULT_ATLAS_YEAR;
 };
 
+/** Timeline year box: invalid text stays put; a number is clamped to the atlas. */
+export function commitAtlasYear(text, lastYear) {
+  const trimmed = String(text ?? '').trim().replace(/\s*AD$/i, '');
+  if (!/^-?\d+$/.test(trimmed)) return lastYear;
+  return clampAtlasYear(Number(trimmed));
+}
+
+// Playback is stored as seconds per year, matching share links and projects.
+// The control shows years per second. Old dropdown presets keep their labels.
+export const ATLAS_SPEED_MIN_YPS = 0.5;
+export const ATLAS_SPEED_MAX_YPS = 50;
+export const ATLAS_SPEED_STEP = 0.5;
+const LEGACY_ATLAS_SPEED_LABELS = new Map([[1, '1'], [0.5, '2'], [0.22, '4.5'], [0.09, '11']]);
+const MIN_SECONDS_PER_YEAR = 1 / ATLAS_SPEED_MAX_YPS; // 0.02; older links could go down to 0.05
+const MAX_SECONDS_PER_YEAR = 60; // older links could be slower than the new 0.5 years/s floor
+
+export const yearsPerSecondFromSpeed = speed => 1 / speed;
+export const secondsPerYearFromYears = yearsPerSecond => 1 / yearsPerSecond;
+
+export function formatAtlasSpeed(speed) {
+  if (LEGACY_ATLAS_SPEED_LABELS.has(speed)) return LEGACY_ATLAS_SPEED_LABELS.get(speed);
+  const yps = yearsPerSecondFromSpeed(speed);
+  if (!Number.isFinite(yps) || yps <= 0) return formatAtlasSpeed(0.22);
+  return String(Math.round(yps * 100) / 100);
+}
+
+export function normalizeAtlasSpeed(speed) {
+  const n = Number(speed);
+  return Number.isFinite(n) && n >= MIN_SECONDS_PER_YEAR && n <= MAX_SECONDS_PER_YEAR ? n : 0.22;
+}
+
+/** Empty, NaN and negative typing revert; any other number is clamped to the control. */
+export function commitAtlasSpeed(text, lastSpeed) {
+  const trimmed = String(text ?? '').trim();
+  if (!trimmed || trimmed === formatAtlasSpeed(lastSpeed)) return lastSpeed;
+  const years = Number(trimmed);
+  if (!Number.isFinite(years) || years < 0) return lastSpeed;
+  return secondsPerYearFromYears(Math.max(ATLAS_SPEED_MIN_YPS, Math.min(ATLAS_SPEED_MAX_YPS, years)));
+}
+
 /** era tuple: [from, to, name, category, form of state, ruler, empire it belonged to] */
 export const ERA = { from: 0, to: 1, name: 2, category: 3, form: 4, ruler: 5, bloc: 6 };
 
@@ -113,7 +153,7 @@ export function normalizeAtlasView(value) {
     shifts: v.shifts === true,
     labels: v.labels !== false,
     filter: typeof v.filter === 'string' && v.filter ? v.filter : null,
-    speed: Number.isFinite(v.speed) && v.speed >= 0.05 && v.speed <= 60 ? v.speed : DEFAULT_ATLAS_VIEW.speed // seconds per year
+    speed: normalizeAtlasSpeed(v.speed) // seconds per year; old presets stay valid
   };
 }
 

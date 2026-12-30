@@ -34,6 +34,8 @@ import { HelpLink } from './ui/common/HelpLink.jsx';
 import { CountryExplorer, ExplorerCountryDetail } from './ui/panels/CountryExplorer.jsx';
 import { sourceCredits, observationCSV } from './worldBank.js';
 import { normalizeDataset } from './datasets.js';
+import { exporting as serving, useExportService } from './exportService.js';
+import { atlasCSV } from './atlas/csv.js';
 import { atlasYears, loadAtlas, nameLabels } from './atlas/frames.js';
 import { buildAtlasColorModel } from './atlas/colors.js';
 import { ATLAS_END, clampAtlasYear, formatAtlasYear, mergesTerritories, normalizeAtlasView } from './atlas/model.js';
@@ -83,6 +85,8 @@ export default function App() {
   const [rivers, setRivers] = useState(null);
   const [lakes, setLakes] = useState(null);
   const [hover, setHover] = useState(null);
+  const [named, setNamed] = useState(null);
+  const namedRef = useRef(null);
   const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(true);
   // An ordinary visit opens on the panel of the destination last used. A link
@@ -132,6 +136,9 @@ export default function App() {
   const [shareOptions, setShareOptions] = useState({ viewOnly: false, interactiveTimeline: true });
   const [incomingShare, setIncomingShare] = useState(null);
   const [linkError, setLinkError] = useState('');
+  // For the export service: is the linked map on screen, and did it have to be drawn flat?
+  const linked = useRef(!serving);
+  const fellBack = useRef(false);
   const [csvPreview, setCSVPreview] = useState(null);
   const [draggingFile, setDraggingFile] = useState(false);
   const dragDepth = useRef(0);
@@ -199,7 +206,7 @@ export default function App() {
           if (!p.viewOnly) leaveView();
           const current = getState();
           if (!p.viewOnly && (Object.keys(current.data).length || hasTimeline(current.timeline) || current.points?.length)) setIncomingShare(p);
-          else { setIncomingShare(null); applyPayload(p); if (announce) say('Loaded visualization from share link.'); }
+          else { setIncomingShare(null); applyPayload(p); linked.current = true; if (announce) say('Loaded visualization from share link.'); }
         })
         .catch((e) => { if (opened === lastHash) setLinkError(e.message); });
     };
@@ -472,13 +479,19 @@ export default function App() {
   }, [regionsByKey, closeSelection]);
   useEffect(() => { selectionCameras.current = null; }, [s.destination]);
   const onHover = useCallback((h) => setHover(h), []);
+  // A name or number on the map stands for its region wherever it lies, so it
+  // is read before the ground beneath it.
+  const onNamed = useCallback((key) => { namedRef.current = key; setNamed(key); }, []);
+  const onPick = useCallback((key) => onSelect(namedRef.current || key), [onSelect]);
 
   // Stable props keep the memoized views out of every hover-driven re-render;
   // with the province dataset that is the difference between a repaint of
   // 4,599 paths per mouse move and none at all.
+  const waterIn = useMemo(() => (historical && atlas?.waters ? (year) => ({ lakes: atlas.waters.lakesIn(lakes, year), rivers: atlas.waters.riversIn(rivers, year) }) : null), [historical, atlas, lakes, rivers]);
+  const water = useMemo(() => (waterIn ? waterIn(s.atlasYear) : { lakes, rivers }), [waterIn, s.atlasYear, lakes, rivers]);
   const viewProps = useMemo(
-    () => ({ regions, frame: atlasFrame, land, landRegions, rivers, lakes, onSelect, onHover, colorForRegion: focusColor, focusKey, focusBox }),
-    [regions, atlasFrame, land, landRegions, rivers, lakes, onSelect, onHover, focusColor, focusKey, focusBox]
+    () => ({ regions, frame: atlasFrame, land, landRegions, rivers: water.rivers, lakes: water.lakes, waterIn, onSelect: onPick, onHover, colorForRegion: focusColor, focusKey, focusBox }),
+    [regions, atlasFrame, land, landRegions, water.rivers, water.lakes, waterIn, onPick, onHover, focusColor, focusKey, focusBox]
   );
 
   // Both views stay mounted. In History the hidden one keeps the year it last
@@ -636,7 +649,7 @@ export default function App() {
         views, flags: featureFlags
       });
       const blob = new Blob([html], { type: 'text/html' });
-      downloadBlob(exportFilename(exportTitle(state)), blob);
+      deliver.current(exportFilename(exportTitle(state)), blob);
       say(`Interactive map saved (${(blob.size / 1e6).toFixed(1)} MB).`);
     } catch (e) {
       say(`Could not save the interactive map — ${e.message}.`);
@@ -645,6 +658,7 @@ export default function App() {
 
   function applyPayload(p) {
     p = sanitizePayload(p);
+    fellBack.current = p.view !== 'map' && !getState().webglOk;
     const detail = normalizeDataset(p.detail);
     const timeline = normalizeTimeline(p.timeline);
     const themePreference = ['system', 'light', 'dark'].includes(p.themePreference)
@@ -837,10 +851,7 @@ export default function App() {
 
   const exportCSV = () => {
     if (atlasFrame) {
-      const cell = (value) => (/[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
-      const rows = atlasFrame.regions.map(({ name, atlas: a }) => [name, a.era[4], a.era[5] || '', a.era[6] || '', a.area, a.from, a.to].map(String).map(cell).join(','));
-      download(`terra-historica-${atlasFrame.year}.csv`, ['name,form,ruler,part_of,area_km2,borders_from,borders_to', ...rows,
-        ...ATLAS_SOURCES.map((c) => cell(`# ${c.attribution}. ${c.license}. ${c.source_url}`))].join('\n'), 'text/csv');
+      download(`terra-historica-${atlasFrame.year}.csv`, atlasCSV(atlasFrame), 'text/csv');
       return;
     }
     const st = getState(); download('terra-historica.csv', hasTimeline(st.timeline) ? observationCSV(st) : dataToCSV(st.data, regions), 'text/csv');
@@ -976,6 +987,9 @@ export default function App() {
     return { years: atlasYears(from, to, exportOptions.step || 1).map(String), secondsPerFrame: s.atlasView.speed, from, to };
   }, [historical, s.timeline, s.atlasYear, s.atlasView.speed, exportOptions.from, exportOptions.to, exportOptions.step]);
 
+  // Where a finished file goes: a download, unless the export service asked for it.
+  const deliver = useRef(downloadBlob);
+
   // One export at a time: two concurrent runs would both drive frameIndex and
   // interleave their frames into each other's encoders.
   const exportRun = useRef(null);
@@ -998,11 +1012,14 @@ export default function App() {
         options.lakes ? loadRaw('lakes') : null
       ]);
       if (run.cancelled) return;
-      const scene = api.pixelMapScene(options, { rivers: riverData, lakes: lakeData });
+      const scene = api.pixelMapScene(options, {
+        rivers: historical ? atlas.waters.riversIn(riverData, s.atlasYear) : riverData,
+        lakes: historical ? atlas.waters.lakesIn(lakeData, s.atlasYear) : lakeData
+      });
       const blob = await exportPixelPNG(scene, options, { cancelled: () => run.cancelled,
         onProgress: ({done,total}) => setExporting(`Rendering pixel map… ${Math.round(done/total*100)}%`) });
       if (run.cancelled) return;
-      downloadBlob(`terra-historica-pixel-${options.output}.png`, blob);
+      deliver.current(`terra-historica-pixel-${options.output}.png`, blob);
       say(`Pixel map exported at ${scene.size.w}×${scene.size.h}.`);
     } catch (error) { say(`Pixel export failed: ${error.message}`); }
     finally { exportRun.current = null; setExporting(''); setExportingPixels(false); }
@@ -1091,7 +1108,7 @@ export default function App() {
           setExportProgress({ done: timeline.years.length, total: timeline.years.length });
           const blob = await writer.finish();
           const seconds = (performance.now() - started) / 1000;
-          downloadBlob(`terra-historica-${stamp}.${video ? 'webm' : 'gif'}`, blob);
+          deliver.current(`terra-historica-${stamp}.${video ? 'webm' : 'gif'}`, blob);
           say(`${animationFormat} exported — ${writer.frames} frames, ${(blob.size / 1048576).toFixed(1)} MB, ${seconds.toFixed(1)}s.`);
         } finally {
           writer.dispose?.();
@@ -1105,7 +1122,7 @@ export default function App() {
       await settle();
       const canvas = await composeCurrentFrame({ pixelRatio: exportOptions.scale, highlight: exportOptions.highlight !== false });
       if (run.cancelled) { say('Export cancelled.'); return; }
-      download(`terra-historica-${s.view}-${stamp}.${spec.extension}`, canvasToDataURL(canvas, spec.id));
+      deliver.current(`terra-historica-${s.view}-${stamp}.${spec.extension}`, await (await fetch(canvasToDataURL(canvas, spec.id))).blob());
       say(`${spec.label} exported at ${canvas.width}×${canvas.height}.`);
     } catch (e) {
       say(`Export failed: ${e.message}`);
@@ -1116,6 +1133,19 @@ export default function App() {
       setExportProgress(null);
     }
   };
+
+  // Files for AI assistants are made here too, by a browser on the server, so they
+  // are the files a person would have exported.
+  useExportService({
+    problem: linkError || loadError || atlasError,
+    message: toast,
+    ready: () => linked.current && !loading && regions.length > 0 && (!historical || !!atlasFrame) && (!s.layers.lakes || !!lakes) && (!s.layers.rivers || !!rivers)
+      && !!(s.view === 'globe' ? globeApi.current : mapApi.current) && (!comparing || !!comparisonApi.current),
+    fellBack: () => fellBack.current,
+    historical, animation, settle, deliver, setOptions: setExportOptions,
+    run: (format, pixel) => (format === 'html' ? saveHTML() : format === 'pixel' ? exportPixelMap(pixel) : exportImage()),
+    view: s.view, setView: (view) => set({ view })
+  });
 
   const navItems = [
     { id: 'history', label: 'History', icon: '◷', hint: 'See the world’s borders in any year', disabled: s.viewOnly && !historical },
@@ -1147,7 +1177,9 @@ export default function App() {
         <div className="topbar-tail">
           {!s.viewOnly && <HistoryButtons />}
           <button className="btn" onClick={() => pickPanel(panel === 'view' ? null : 'view')} aria-expanded={panel === 'view'}>View</button>
-          <button className="btn primary" onClick={() => pickPanel(panel === 'export' ? null : 'export')} aria-expanded={panel === 'export'}>Export ↗</button>
+          {/* Beside an AI assistant's chat, downloads are blocked, so the way on is the map's own page. */}
+          {exportedMap?.host ? <button className="btn primary" onClick={() => exportedMap.host.open()}>Open in Terra Historica ↗</button>
+            : <button className="btn primary" onClick={() => pickPanel(panel === 'export' ? null : 'export')} aria-expanded={panel === 'export'}>Export ↗</button>}
           <HelpLink className="help-link help-link-top" />
           <ThemeSwitch />
         </div>
@@ -1195,12 +1227,12 @@ export default function App() {
             <Suspense fallback={<div role="status">Loading globe…</div>}>
               <GlobeView {...globeProps.current} apiRef={globeApi} drawing={drawing && s.view === 'globe'} onDrawn={finishDrawing} />
             </Suspense>
-            <ValueLabels apiRef={globeApi} labels={valueLabels} active={s.view === 'globe'} placementRef={labelPlacement} onHover={onHover} className={historical ? 'atlas-names' : ''} />
+            <ValueLabels apiRef={globeApi} labels={valueLabels} active={s.view === 'globe'} placementRef={labelPlacement} onHover={onNamed} className={historical ? 'atlas-names' : ''} />
           </div>
         )}
         <div aria-hidden={s.view !== 'map'} className={`view-layer ${s.view === 'map' ? 'shown' : 'hidden'} ${comparing ? 'comparison-a' : ''}`}>
           <MapView {...mapProps.current} active={s.view === 'map'} apiRef={mapApi} drawing={drawing && s.view === 'map'} onDrawn={finishDrawing} />
-          <ValueLabels apiRef={mapApi} labels={valueLabels} active={s.view === 'map'} placementRef={labelPlacement} onHover={onHover} className={historical ? 'atlas-names' : ''} />
+          <ValueLabels apiRef={mapApi} labels={valueLabels} active={s.view === 'map'} placementRef={labelPlacement} onHover={onNamed} className={historical ? 'atlas-names' : ''} />
           {s.view === 'map' && (
             <div className="zoom-controls">
               <button className="btn" onClick={() => mapApi.current.zoomBy(1.5)} title="Zoom in" aria-label="Zoom in">＋</button>
@@ -1212,7 +1244,7 @@ export default function App() {
 
         {comparing && <div className="view-layer shown comparison-b">
           <MapView {...viewProps} colorForRegion={dimOutsideFocus(comparisonModel.color, isFocused, pal)} apiRef={comparisonApi} />
-          <ValueLabels apiRef={comparisonApi} labels={comparisonValueLabels} active placementRef={comparisonLabels} onHover={onHover} />
+          <ValueLabels apiRef={comparisonApi} labels={comparisonValueLabels} active placementRef={comparisonLabels} onHover={onNamed} />
           <div className="comparison-caption">B · {comparisonField}</div>
           {comparisonModel.active && <Legend legend={comparisonModel.legend} />}
         </div>}
@@ -1346,7 +1378,7 @@ export default function App() {
       {!exportedMap && <WorkNav items={navItems} active={s.destination} onPick={pickDestination} className="work-nav-bottom" />}
 
       <div className="sr-only" role="status" aria-live="polite">{typeof hover === 'string' ? regionsByKey.get(hover)?.name : ''}</div>
-      <Tooltip hover={hover} regionsByKey={regionsByKey} data={tooltipData} year={atlasFrame?.year} />
+      <Tooltip hover={named || hover} regionsByKey={regionsByKey} data={tooltipData} year={atlasFrame?.year} />
       <Toast msg={toast} />
       {s.saveError && <div className="save-warning" role="alert">
         <p>Too large to save in this browser — export a JSON project to keep it</p>

@@ -15,7 +15,13 @@ export const NATURAL_EARTH = {
   license: 'Public domain', license_url: 'https://www.naturalearthdata.com/about/terms-of-use/',
   source_url: 'https://www.naturalearthdata.com/'
 };
-export const ATLAS_SOURCES = [CLIOPATRIA, NATURAL_EARTH];
+export const TERRAIN = {
+  id: 'terrain-tiles', name: 'Terrain Tiles',
+  attribution: 'Former shorelines: from Terrain Tiles by Mapzen (SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey; ETOPO1 by NOAA; EU-DEM produced using Copernicus data and information funded by the European Union)',
+  license: 'Open data, attribution', license_url: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
+  source_url: 'https://registry.opendata.aws/terrain-tiles/'
+};
+export const ATLAS_SOURCES = [CLIOPATRIA, NATURAL_EARTH, TERRAIN];
 
 /** What was done to the source, which its license asks to be stated. */
 export const ATLAS_CHANGES = [
@@ -23,7 +29,8 @@ export const ATLAS_CHANGES = [
   'Where two territories overlap, the smaller one is drawn and the larger gives way.',
   'Land held by treaty, charter or statute that the source leaves blank is given to its owner, using present-day Natural Earth outlines. Each case is listed in data/atlas/territories.json.',
   'Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.',
-  'Every shoreline, of the sea and of lakes, is Natural Earth’s. The source’s own coastline is not used, and land it leaves along a shore joins the neighbouring territory.',
+  'Present-day shorelines, of the sea and of lakes, are Natural Earth’s. The source’s own coastline is not used, and land it leaves along a shore joins the neighbouring territory.',
+  'Reservoirs appear in the year of their dam. Lakes and seas that have since moved, shrunk or been drained are drawn from present-day elevation at their recorded level. Each is listed with its evidence in data/atlas/waters.json.',
   'A few dates and names were corrected; each change is listed with its evidence in data/atlas/corrections.json.',
   `The last map, ${SOURCE_END}, is held through ${ATLAS_END}.`
 ];
@@ -33,7 +40,7 @@ export const ATLAS_LIMITS = [
   'Ownership here is legal title as states recognised it. Much of that land was governed by Indigenous nations who had not agreed to it.',
   'Land without a color was not mapped by the source. It was not necessarily empty.',
   'The form of state is worked out mostly from each polity’s name and is a reading aid, not a judgement of how it was governed.',
-  'Coastlines are today’s, in every year.'
+  'Water changes with the year only where it is listed: the Aral, Caspian and Dead Seas, the Zuiderzee and the lakes of Holland, lakes Chad, Cahuilla, Texcoco, Tulare, Owens, Fucino and Copais, the lower Yellow River, and larger reservoirs. Former shorelines are approximate. Every other coast and river is today’s.'
 ];
 
 /** What the map for one year really shows. */

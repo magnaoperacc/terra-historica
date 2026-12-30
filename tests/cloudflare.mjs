@@ -3,7 +3,7 @@
 import { registerHooks } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
 
-const module = 'data:text/javascript,export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }';
+const module = 'data:text/javascript,export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } export class WorkerEntrypoint extends DurableObject {}';
 registerHooks({ resolve: (name, context, next) => name === 'cloudflare:workers' ? { url: module, shortCircuit: true } : next(name, context) });
 
 /** The BUDGET binding, backed by a real SQLite database in memory. */
