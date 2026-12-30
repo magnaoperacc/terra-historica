@@ -53,6 +53,34 @@ for (const [year, lng, lat, name] of [
   [1914, 37.6, 55.7, /Russian Empire/], [1950, 37.6, 55.7, /Soviet/], [1943, -19, 65, /^Iceland$/], [1900, -19, 65, /^Iceland$/], [1950, -19, 65, /^Iceland$/],
   [2024, 43.4, -11.7, /^Comoros$/], [2024, 12.45, 43.94, /^San Marino$/], [2020, 30, 5, /South Sudan/], [1995, 14.4, 50.1, /Czech/]
 ]) assert.match(holder(year, lng, lat) || 'nobody', name, `${year} at ${lng}, ${lat}`);
+// Slivers no year of the source means to leave blank, between neighbours whose
+// outlines do not quite meet.
+for (const [lng, lat] of [[-100.033, 36.224], [-100.028, 34.779], [-99.075, 34.255], [-90.549, 42.287], [-91.132, 40.886], [-105.781, 38.641], [-100.033, 37.352], [-87.39, 40.459]]) {
+  assert.ok(holder(1833, lng, lat), `1833 has no gap at ${lng}, ${lat}`);
+}
+// A border that follows today's is drawn as Natural Earth draws it.
+{
+  const land = json('public/data/ne_10m_admin_0_countries_dissolved.topo.json');
+  const today = mesh(land, Object.values(land.objects)[0], (a, b) => a !== b).coordinates;
+  const CELL = 0.1, grid = new Map();
+  const key = (x, y) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`;
+  for (const region of atlas.frame(2020).regions) for (const line of region.atlas.border.coordinates) {
+    line.forEach(([x, y], i) => {
+      if (!i) return;
+      const [a, b] = line[i - 1], steps = Math.ceil(Math.hypot(x - a, y - b) / 0.01) || 1;
+      for (let n = 0; n <= steps; n++) { const p = [a + (x - a) * n / steps, b + (y - b) * n / steps]; (grid.get(key(...p)) || grid.set(key(...p), []).get(key(...p))).push(p); }
+    });
+  }
+  const near = (x, y) => [-1, 0, 1].some(i => [-1, 0, 1].some(j => grid.get(key(x + i * CELL, y + j * CELL))?.some(([a, b]) => Math.hypot(x - a, y - b) < 0.03)));
+  let total = 0, held = 0;
+  for (const line of today) line.forEach(([x, y], i) => {
+    if (!i) return;
+    const [a, b] = line[i - 1], steps = Math.ceil(Math.hypot(x - a, y - b) / 0.05) || 1;
+    for (let n = 0; n < steps; n++) { total++; if (near(a + (x - a) * (n + 0.5) / steps, b + (y - b) * (n + 0.5) / steps)) held++; }
+  });
+  console.log(`2020: ${(100 * held / total).toFixed(1)}% of today's borders drawn as Natural Earth has them`);
+  assert.ok(held / total > 0.85, 'modern borders follow Natural Earth');
+}
 // The source gives Germany parts of North Holland, Friesland and the southwest
 // delta from 1936. The occupation began in May 1940.
 for (const [lng, lat] of [[5, 52.85], [5.05, 52.75], [4.8, 52.8], [5.32, 53.024], [3.99, 51.71], [4.54, 51.75]]) {

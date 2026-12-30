@@ -67,8 +67,11 @@ export function createLandPaint(material) {
             context.closePath();
           }
         }
-        context.fillStyle = colorForRegion(key);
+        context.fillStyle = context.strokeStyle = colorForRegion(key);
         context.fill('evenodd');
+        // Two soft edges on one line leave the bare land showing between them.
+        context.lineWidth = 1.5;
+        context.stroke();
       }
       texture.needsUpdate = true;
     },
