@@ -77,8 +77,8 @@ function ExampleStage() {
       <div className="home-section-head">
         <h2>Watch a century of borders change</h2>
         <p className="dim">
-          The world from 1900 to 2000, a decade at a time, coloured by form of state. Drag the
-          globe to turn it, or choose a year to stop there. The app has every year from 0 to 2026.
+          The world from 1900 to 2000, a decade at a time, with every state in a colour of its own.
+          Drag the globe to turn it, or choose a year to stop there. The app has every year from 0 to 2026.
         </p>
       </div>
       <div ref={stage} className="example-stage">
@@ -107,7 +107,10 @@ export default function Home({ path }) {
             share what you find. There is nothing to install and no account.
           </p>
         </div>
-        <HeroGlobe />
+        <div className="home-hero-art">
+          <HeroGlobe />
+          <AtlasCredit />
+        </div>
       </section>
 
       <section className="site-shell home-steps" aria-label="How it works">

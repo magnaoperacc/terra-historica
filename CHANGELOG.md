@@ -21,6 +21,8 @@ The first version. It is built on [Terra Cognita](https://github.com/magnaoperac
 ### Changed
 
 - The homepage plays a short demo of changing borders: 1900 to 2000, a decade at a time, on a globe visitors can turn. It can be paused, replayed, stopped at any decade, or switched to the 2D map. It replaces the map of eight separate years.
+- The globe beside the homepage's headline plays the same decades as it turns.
+- Both homepage globes give each state its own color, in place of a color for its form of government.
 
 ### Data
 

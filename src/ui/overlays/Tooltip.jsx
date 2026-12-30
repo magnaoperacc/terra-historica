@@ -24,7 +24,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pointerdown', trackPointer, { passive: true });
 }
 
-export function Tooltip({ hover, regionsByKey, data: dataProp, year: atlasYear }) {
+export function Tooltip({ hover, regionsByKey, data: dataProp, year: atlasYear, showForm }) {
   const box = useRef(null);
   // Followed by writing to the node, and only while something is hovered.
   //
@@ -66,7 +66,7 @@ export function Tooltip({ hover, regionsByKey, data: dataProp, year: atlasYear }
 
   const r = regionsByKey.get(hover);
   if (!r) return null;
-  if (r.atlas) return <div className="tooltip" ref={box}><AtlasTooltip region={r} year={atlasYear} /></div>;
+  if (r.atlas) return <div className="tooltip" ref={box}><AtlasTooltip region={r} year={atlasYear} showForm={showForm} /></div>;
   if (destination === 'explore' && !atlas) return <div className="tooltip country-tooltip" ref={box}>
     <strong>{r.name}</strong>
     {subdivisionLabel(r) ? <div className="dim small">{subdivisionLabel(r)}</div> : <CountryIndicators regionKey={r.key} compact />}

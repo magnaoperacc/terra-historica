@@ -282,11 +282,11 @@ export function AtlasInspector({ atlas, entityId, frame, onSelect, onClose, isFo
   </aside>;
 }
 
-export function AtlasTooltip({ region, year }) {
+export function AtlasTooltip({ region, year, showForm = true }) {
   const { era, area } = region.atlas;
   return <>
     <strong>{region.name}</strong>
-    <div className="dim small">{formatAtlasYear(year)} · {FORMS[era[ERA.category]]?.label || era[ERA.form]}</div>
+    <div className="dim small">{formatAtlasYear(year)}{showForm && ` · ${FORMS[era[ERA.category]]?.label || era[ERA.form]}`}</div>
     {(era[ERA.ruler] || era[ERA.bloc]) && <div className="tt-field">{status(era)}</div>}
     <div className="tt-field">{km2(area)}</div>
   </>;

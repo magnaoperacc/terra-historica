@@ -1,6 +1,11 @@
 // How the landing page's demo plays: once through the years, stopping at the
 // last. Plain functions, so the rules can be tested without a browser.
 
+import { DEFAULT_ATLAS_VIEW } from '../atlas/model.js';
+
+/** Every polity in a colour of its own, possessions included. */
+export const DEMO_VIEW = Object.freeze({ ...DEFAULT_ATLAS_VIEW, lens: 'distinct', colonies: false });
+
 /** Milliseconds each year stays on screen. */
 export const DEMO_STEP = 2000;
 

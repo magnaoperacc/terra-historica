@@ -1,4 +1,6 @@
 import { geoOrthographic, geoPath } from 'd3-geo';
+import { feature, mesh } from 'topojson-client';
+import { wind } from '../atlas/frames.js';
 
 // ---------------------------------------------------------------------------
 // The geometry and the clock behind the landing page's turning globe.
@@ -69,6 +71,39 @@ export function heroPaths(land, rotation) {
     land: path(land) || '',
     graticule: path(heroGraticule) || '',
     rim: path(HERO_SPHERE) || ''
+  };
+}
+
+// --- borders by decade ------------------------------------------------------
+
+/**
+ * The years in `hero-borders.json`, ready to draw. A year's borders are the
+ * arcs two shapes share, so neither the coast nor the cut at 180° is stroked.
+ */
+export function createHeroBorders(data) {
+  const outlines = [], cache = new Map();
+  const outline = (i) => (outlines[i] ||= wind(feature(data, data.shapes[i]).geometry));
+  return {
+    years: Object.keys(data.years).map(Number),
+    at(year) {
+      if (!cache.has(year)) {
+        const placed = data.years[year];
+        cache.set(year, {
+          polities: placed.map(([shape, light, dark]) => ({ geometry: outline(shape), light, dark })),
+          borders: mesh(data, { type: 'GeometryCollection', geometries: placed.map(([shape]) => data.shapes[shape]) }, (a, b) => a !== b)
+        });
+      }
+      return cache.get(year);
+    }
+  };
+}
+
+/** One year's fills and border lines, for one rotation. Hidden polities are left out. */
+export function heroPolityPaths({ polities, borders }, rotation, theme) {
+  const path = geoPath(heroProjection(rotation)).digits(1);
+  return {
+    fills: polities.map((p) => ({ d: path(p.geometry), color: theme === 'dark' ? p.dark : p.light })).filter((p) => p.d),
+    borders: path(borders) || ''
   };
 }
 

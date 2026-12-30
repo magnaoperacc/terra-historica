@@ -20,7 +20,7 @@ npm run verify:offline
 
 - `npm run prepare:geography` regenerates runtime geography from the checked-in Natural Earth sources.
 - [scripts/atlas/README.md](scripts/atlas/README.md) explains how the historical borders are built.
-- `npm run prepare:hero` regenerates the landing page's coarse land outline (`src/site/hero-land.json`).
+- `npm run prepare:hero` regenerates the landing page's coarse land outline (`src/site/hero-land.json`) and the borders it plays over it (`src/site/hero-borders.json`, cut from `preview.json`). Run it after rebuilding the atlas.
 - Hosted deployments must rewrite unknown paths to `index.html`. If they cannot, use `?p=/about`-style routing.
 - The single-file offline build is written to `dist-offline/Terra Historica (offline).html` and opens directly into the workspace. Only `npm run build:offline` makes it. The hosted app has no button that downloads the workspace; its **Download interactive map** button saves one view-only map.
 - `npm run build` also writes `dist/mcp-data/`, which the MCP server reads. To run the server locally, build, then `npx wrangler dev`. Share links need it too: `npm run dev` and `npm start` have nowhere to save maps.
@@ -178,6 +178,8 @@ The globe draws its focus outline as a single line because WebGL renders every `
 It is inline SVG rather than an image, so `--cu-*` tokens resolve against the live document and the light/dark switch repaints it with everything else. The whole sphere is one link: a circular full-bleed anchor written *before* the artwork, so plain sibling selectors light the land and the `Go to app` pill on `:hover` with no JavaScript in between, and a keyboard reaches the same treatment through `:focus-visible`. Pointing at it also eases the rotation up — read from the anchor's own `:hover` inside the animation frame rather than from delegated pointer events, and gated on `(hover: hover)` so a touch device's sticky hover does not leave the globe spinning fast. `prefers-reduced-motion` drops the rotation and leaves the link responsive.
 
 Resting the cursor on the globe is an easter egg: it keeps spinning faster, up to half a turn a second, until the pointer leaves. Reduced motion turns it off along with the rotation.
+
+It plays the decades of the demo below it, without controls: 1900 to 2000, two seconds each, over and over, with each polity in its own color. The outlines load after the page, and only where the globe is shown and the visitor is not saving data.
 
 The geometry and the rotation clock are in `src/site/hero.js` so `tests/hero.test.mjs` can measure them. Two things it holds in place: the rim is the projection's own `Sphere`, not a `geoCircle` around the origin — with the globe tilted, that circle is a bright ring cutting across the sphere's face rather than its edge — and the clock claims its start timestamp on the first frame, or every frame measures zero elapsed, falls under the frame-rate floor, and the globe never turns.
 
