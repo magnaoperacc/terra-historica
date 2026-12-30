@@ -14,7 +14,7 @@ land held by treaty that the source leaves blank is added, thin gaps between
 neighbours are closed, every shoreline and every border that follows today's is
 replaced by Natural Earth's, a few dated corrections are applied, and 2024 is held through 2026.
 """
-import argparse, hashlib, itertools, json, multiprocessing, pickle, re
+import argparse, gc, hashlib, itertools, json, multiprocessing, pickle, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -800,14 +800,21 @@ def main():
         rings = [[noded(r, ends, tree) if tree else list(r.coords) for r in (p.exterior, *p.interiors)] for p in polys(g)]
         return {'shape': n, 'geometry': {'type': 'MultiPolygon', 'coordinates': rings}, 'border': [list(l.coords) for l in border]}
 
-    features = spread(packed, list(enumerate(shapes)), 32)
     meta = {'start_year': START, 'end_year': END, 'source_end': SOURCE_END, 'source_sha256': digest,
             'owners': {ruler: [slug(n) for n in names if slug(n) in entities] for ruler, names in rules['owners'].items()},
             'slices': slices, 'entities': entities, 'years': years}
     # One record to a line: as a single value it is longer than Node can read.
-    with open(args.out, 'w') as out:
-        for record in (meta, *features):
-            out.write(json.dumps(record, separators=(',', ':'), ensure_ascii=False) + '\n')
+    # The shapes are written as they are made, and what made them is let go
+    # first: holding both takes more memory than the build may have.
+    for held in (resolved, by_year, met, stretches, recipes, clips, whole, finished, shore.tiles):
+        held.clear()
+    gc.freeze()
+    global _work
+    _work = lambda item: json.dumps(packed(item), separators=(',', ':'))
+    with open(args.out, 'w') as out, multiprocessing.get_context('fork').Pool(WORKERS) as pool:
+        out.write(json.dumps(meta, separators=(',', ':'), ensure_ascii=False) + '\n')
+        for line in pool.imap(_run, list(enumerate(shapes)), 32):
+            out.write(line + '\n')
     print(len(slices), 'slices', len(entities), 'entities', flush=True)
 
 
