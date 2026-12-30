@@ -26,3 +26,8 @@
 - `src/webgl.js`: the WebGL check, shared with the app.
 - `src/GlobeView.jsx`: `standalone` mode for a page that is not the workspace.
 - `src/site/ExamplePreview.jsx`, `Home.jsx`, `site.css`: the demo itself.
+
+## Added at the owner's request
+
+- The globe beside the headline plays the same decades, without controls, looping while it is on screen. Reduced motion shows 1900, still.
+- Every polity has its own color (`DEMO_VIEW`), possessions included, not a color for its form of state.

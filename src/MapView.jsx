@@ -43,7 +43,7 @@ const RiverLines = memo(function RiverLines({ d, water }) {
   return <path d={d} fill="none" stroke={water} data-hairline="0.8" strokeWidth="0.8" pointerEvents="none" />;
 });
 
-function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, onHover, colorForRegion, focusKey, focusBox, drawing, onDrawn, apiRef, active = true }) {
+function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, onHover, colorForRegion, focusKey, focusBox, drawing, onDrawn, apiRef, active = true, atlasView: fixedView = null }) {
   const onRegionKey = useRegionKeyboard(regions, onHover, onSelect);
   const wrapRef = useRef(null);
   const svgRef = useRef(null);
@@ -54,7 +54,8 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, onSelect, 
   const watchersRef = useRef(new Set());
   const [size, setSize] = useState({ w: 800, h: 500 });
 
-  const { theme, mapColors, layers, selection, projection, points, atlasView } = useStore((s) => s);
+  const { theme, mapColors, layers, selection, projection, points, atlasView: savedView } = useStore((s) => s);
+  const atlasView = fixedView || savedView; // the landing page's map is not the visitor's own
   // Memoized: this object feeds the API effect's dependency list, and a fresh
   // one every render made that effect — and the frame renderer it rebuilds —
   // run on every render.

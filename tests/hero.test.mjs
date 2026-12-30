@@ -16,9 +16,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { geoPath } from 'd3-geo';
+import { geoArea, geoPath } from 'd3-geo';
+import { createAtlas } from '../src/atlas/frames.js';
+import { atlasStyle } from '../src/atlas/model.js';
+import { DEMO_VIEW } from '../src/site/demo.js';
 import {
-  HERO_SIZE, HERO_SPHERE, SPIN, createSpin, heroGraticule, heroPaths, heroProjection
+  HERO_SIZE, HERO_SPHERE, SPIN, createHeroBorders, createSpin, heroGraticule, heroPaths, heroPolityPaths, heroProjection
 } from '../src/site/hero.js';
 
 const CENTRE = HERO_SIZE / 2;
@@ -61,6 +64,26 @@ const turned = heroPaths(land, 90);
 for (const key of ['land', 'graticule', 'rim']) assert.ok(still[key].length, `${key} draws something`);
 assert.notEqual(still.land, turned.land, 'turning the globe redraws the land');
 assert.notEqual(still.graticule, turned.graticule, 'turning the globe redraws the graticule');
+
+// --- the borders it plays -------------------------------------------------------
+const file = readFileSync(resolve('src/site/hero-borders.json'), 'utf8');
+assert.ok(file.length < 450e3, 'the hero borders stay small');
+const heroBorders = createHeroBorders(JSON.parse(file));
+const { topology: previewTopology, meta: previewMeta } = JSON.parse(readFileSync(resolve('public/data/atlas/preview.json'), 'utf8'));
+assert.deepEqual(heroBorders.years, Object.keys(previewMeta.years).map(Number), 'the hero plays the same years as the demo below it');
+const previewAtlas = createAtlas(previewTopology, previewMeta);
+for (const year of heroBorders.years) {
+  const { polities } = heroBorders.at(year);
+  const wanted = new Set(previewAtlas.frame(year).regions.map((r) => atlasStyle(r, DEMO_VIEW, 'light').color));
+  for (const p of polities) {
+    assert.ok(wanted.has(p.light), `${year}: colors match the app's; run npm run prepare:hero`);
+    assert.ok(geoArea(p.geometry) < 2 * Math.PI, `${year}: no outline is wound inside out`);
+  }
+  assert.ok(new Set(polities.map((p) => p.light)).size > polities.length * 0.9, `${year}: polities have colors of their own`);
+}
+const drawn = (year, rotation) => heroPolityPaths(heroBorders.at(year), rotation, 'light');
+assert.notEqual(drawn(1900, 0).borders, drawn(2000, 0).borders, 'the borders change');
+assert.ok(drawn(1900, 0).fills.length < heroBorders.at(1900).polities.length, 'the far side is not drawn');
 
 // --- the rotation clock ---------------------------------------------------------
 const spin = createSpin();

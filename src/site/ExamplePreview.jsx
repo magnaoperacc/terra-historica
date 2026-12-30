@@ -3,12 +3,12 @@ import MapView from '../MapView.jsx';
 import { loadLand } from '../geo.js';
 import { loadAtlasPreview } from '../atlas/frames.js';
 import { buildAtlasColorModel } from '../atlas/colors.js';
-import { DEFAULT_ATLAS_VIEW, formatAtlasYear } from '../atlas/model.js';
+import { formatAtlasYear } from '../atlas/model.js';
 import { getMapPalette } from '../palette.js';
 import { useStore } from '../store.js';
 import { Tooltip } from '../ui.jsx';
 import { detectWebGL } from '../webgl.js';
-import { DEMO_STEP, demoReducer, demoStart } from './demo.js';
+import { DEMO_STEP, DEMO_VIEW, demoReducer, demoStart } from './demo.js';
 
 // A globe that cannot be downloaded is treated like one that cannot be drawn.
 const GlobeView = lazy(() => import('../GlobeView.jsx').catch(() => ({ default: GlobeMissing })));
@@ -61,7 +61,7 @@ export default function ExamplePreview() {
   const regions = frame?.regions || NONE;
   const landRegions = useMemo(() => (land ? [{ key: 'land', name: '', feature: { type: 'Feature', properties: {}, geometry: land } }] : NONE), [land]);
   const colorModel = useMemo(
-    () => (frame ? buildAtlasColorModel(frame, DEFAULT_ATLAS_VIEW, theme, getMapPalette(theme, mapColors)) : null),
+    () => (frame ? buildAtlasColorModel(frame, DEMO_VIEW, theme, getMapPalette(theme, mapColors)) : null),
     [frame, theme, mapColors]
   );
 
@@ -123,7 +123,7 @@ export default function ExamplePreview() {
             </Suspense>
           </div>
         )}
-        {view === 'map' && <div className="example-layer"><MapView {...shared} apiRef={mapApi} /></div>}
+        {view === 'map' && <div className="example-layer"><MapView {...shared} atlasView={DEMO_VIEW} apiRef={mapApi} /></div>}
       </div>
       {ready && <>
         <p className="example-year">{formatAtlasYear(year)}</p>
@@ -157,7 +157,7 @@ export default function ExamplePreview() {
           )}
         </div>
       )}
-      <Tooltip hover={(playing && !held ? null : hover) || picked} regionsByKey={frame?.byKey || NO_KEYS} data={NO_DATA} year={year} />
+      <Tooltip hover={(playing && !held ? null : hover) || picked} regionsByKey={frame?.byKey || NO_KEYS} data={NO_DATA} year={year} showForm={false} />
     </div>
   );
 }
