@@ -22,7 +22,12 @@ The first version. It is built on [Terra Cognita](https://github.com/magnaoperac
 
 - The homepage plays a short demo of changing borders: 1900 to 2000, a decade at a time, on a globe visitors can turn. It can be paused, replayed, stopped at any decade, or switched to the 2D map. It replaces the map of eight separate years.
 - The globe beside the homepage's headline plays the same decades as it turns.
-- Both homepage globes give each state its own color, in place of a color for its form of government.
+- Both homepage globes give each state its own color, and its territories a lighter shade of it, in place of a color for its form of government.
+
+### Fixed
+
+- On the homepage, Alaska is a shade of the United States' color before statehood, not a color that looked Canadian. Other possessions follow their owners too.
+- Long straight borders on the homepage, such as the one between the United States and Canada, no longer curve.
 
 ### Data
 

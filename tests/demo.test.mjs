@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { createAtlas } from '../src/atlas/frames.js';
-import { demoReducer, demoStart } from '../src/site/demo.js';
+import { DEMO_VIEW, demoReducer, demoStart } from '../src/site/demo.js';
+import { createHeroBorders } from '../src/site/hero.js';
+import { atlasStyle, colonyShade } from '../src/atlas/model.js';
+import { geoContains, geoInterpolate } from 'd3-geo';
 
 const file = name => new URL(`../public/data/atlas/${name}.json`, import.meta.url);
 const { topology, meta } = JSON.parse(readFileSync(file('preview'), 'utf8'));
@@ -41,4 +44,29 @@ years.forEach((year, i) => {
 const names = year => atlas.frame(year).regions.map(r => r.name).join('|');
 assert.match(names(1900), /Ottoman/);
 assert.doesNotMatch(names(1930), /Ottoman/);
+
+// --- who holds what ---------------------------------------------------------
+// A possession is a shade of its owner's color, so Alaska reads as American.
+for (const year of years) {
+  const frame = atlas.frame(year), color = region => atlasStyle(region, DEMO_VIEW, 'light');
+  for (const region of frame.regions.filter(r => r.atlas.owner)) {
+    assert.equal(color(region).color, colonyShade(color(frame.byKey.get(region.atlas.owner)).color), `${year}: ${region.name} is a shade of ${region.atlas.ownerName}`);
+  }
+}
+const alaska = atlas.frame(1930).regions.find(r => geoContains(r.feature, [-150, 65]));
+assert.match(alaska.atlas.ownerName, /^United States/, 'Alaska is American in 1930');
+
+// --- straight borders -------------------------------------------------------
+// The map and the headline globe join two points by a great circle. A border
+// along a parallel needs points along the way, or it bows toward the pole.
+const bow = ([a, b], [c, d]) => { // how far the arc strays from the straight line, in degrees
+  const [lng, lat] = geoInterpolate([a, b], [c, d])(0.5);
+  return Math.abs((lng - a) * (d - b) - (lat - b) * (c - a)) / (Math.hypot(c - a, d - b) || 1);
+};
+const worst = lines => Math.max(...lines.flatMap(line => line.slice(1).map((point, i) => (Math.abs(point[0] - line[i][0]) < 180 ? bow(line[i], point) : 0))));
+const hero = createHeroBorders(JSON.parse(readFileSync(new URL('../src/site/hero-borders.json', import.meta.url), 'utf8')));
+for (const year of years) {
+  assert.ok(worst(atlas.frame(year).regions.flatMap(r => r.atlas.border.coordinates)) < 0.05, `${year}: demo borders do not bow`);
+  assert.ok(worst(hero.at(year).borders.coordinates) < 0.05, `${year}: headline globe borders do not bow`);
+}
 console.log(`demo tests passed: ${years.length} years, plays once, stops when told`);

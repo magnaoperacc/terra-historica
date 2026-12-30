@@ -79,7 +79,6 @@ for (const year of heroBorders.years) {
     assert.ok(wanted.has(p.light), `${year}: colors match the app's; run npm run prepare:hero`);
     assert.ok(geoArea(p.geometry) < 2 * Math.PI, `${year}: no outline is wound inside out`);
   }
-  assert.ok(new Set(polities.map((p) => p.light)).size > polities.length * 0.9, `${year}: polities have colors of their own`);
 }
 const drawn = (year, rotation) => heroPolityPaths(heroBorders.at(year), rotation, 'light');
 assert.notEqual(drawn(1900, 0).borders, drawn(2000, 0).borders, 'the borders change');

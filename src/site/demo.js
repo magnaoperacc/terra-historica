@@ -3,8 +3,8 @@
 
 import { DEFAULT_ATLAS_VIEW } from '../atlas/model.js';
 
-/** Every polity in a colour of its own, possessions included. */
-export const DEMO_VIEW = Object.freeze({ ...DEFAULT_ATLAS_VIEW, lens: 'distinct', colonies: false });
+/** Every state in a colour of its own, and what it holds in a lighter shade of it. */
+export const DEMO_VIEW = Object.freeze({ ...DEFAULT_ATLAS_VIEW, lens: 'distinct', colonies: true });
 
 /** Milliseconds each year stays on screen. */
 export const DEMO_STEP = 2000;
