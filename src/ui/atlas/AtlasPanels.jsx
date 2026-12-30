@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import { useStore, set, getState } from '../../store.js';
 import { useDismiss, useDialogFocus, DISMISS_LEVEL } from '../dismiss.js';
 import { SearchSelect } from '../common/SearchSelect.jsx';
-import { ATLAS_END, ATLAS_LENSES, ATLAS_START, ERA, FORMS, TERRITORY_MODES, clampAtlasYear, entityEra, formatAtlasYear, isColonyEra, normalizeAtlasView, territoryMode } from '../../atlas/model.js';
+import { ATLAS_END, ATLAS_LENSES, ATLAS_SPEED_MAX_YPS, ATLAS_SPEED_MIN_YPS, ATLAS_SPEED_STEP, ATLAS_START, ERA, FORMS, TERRITORY_MODES, clampAtlasYear, commitAtlasSpeed, commitAtlasYear, entityEra, formatAtlasSpeed, formatAtlasYear, isColonyEra, normalizeAtlasView, territoryMode } from '../../atlas/model.js';
 import { ATLAS_CHANGES, ATLAS_LIMITS, ATLAS_SOURCES, CLIOPATRIA, resolveAtlasYear } from '../../atlas/sources.js';
 import { searchAtlas, yearFor } from '../../atlas/frames.js';
 import './atlas.css';
@@ -16,7 +16,6 @@ const BOOKMARKS = [
   [1938, 'Before World War II'], [1945, 'After World War II'], [1960, 'Year of Africa'], [1991, 'After the USSR'], [ATLAS_END, 'Present']
 ];
 const RANGES = [[ATLAS_START, ATLAS_END], [0, 500], [500, 1400], [1400, 1800], [1800, 1914], [1914, ATLAS_END]];
-const SPEEDS = [[1, '1 year/s'], [0.5, '2 years/s'], [0.22, '4.5 years/s'], [0.09, '11 years/s']];
 
 const seek = year => set({ atlasYear: clampAtlasYear(year), playing: false });
 const updateView = patch => set({ atlasView: normalizeAtlasView({ ...getState().atlasView, ...patch }) });
@@ -143,6 +142,57 @@ function ChangeStrip({ years, range, year, theme }) {
 /** The border data's license asks for this wherever its map is shown. */
 export const AtlasCredit = () => <p className="atlas-credit">Borders adapted from <a href={CLIOPATRIA.source_url} target="_blank" rel="noreferrer">Cliopatria</a>, <a href={CLIOPATRIA.license_url} target="_blank" rel="noreferrer">{CLIOPATRIA.license}</a>. Land: Natural Earth.</p>;
 
+/** Type a year on the dock. Out-of-range numbers clamp; anything else reverts. */
+function TimelineYearInput({ year, playing }) {
+  const [text, setText] = useState(String(year));
+  useEffect(() => { setText(String(year)); }, [year]);
+  const apply = () => {
+    const next = commitAtlasYear(text, year);
+    setText(String(next));
+    if (next !== year) seek(next);
+  };
+  const step = delta => seek(year + delta);
+  return <input type="text" inputMode="numeric" className="frame-year atlas-year" value={text}
+    aria-label="Year" aria-valuetext={formatAtlasYear(year)} autoComplete="off" spellCheck={false}
+    onFocus={() => { if (playing) set({ playing: false }); }}
+    onChange={e => setText(e.target.value)} onBlur={apply}
+    onKeyDown={e => {
+      if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); apply(); e.currentTarget.blur(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); step(-1); }
+    }} />;
+}
+
+/** Years per second. Stored as seconds per year so old links keep their pace. */
+function SpeedInput({ speed }) {
+  const [text, setText] = useState(() => formatAtlasSpeed(speed));
+  const focused = useRef(false);
+  useEffect(() => { if (!focused.current) setText(formatAtlasSpeed(speed)); }, [speed]);
+  const apply = raw => {
+    const next = commitAtlasSpeed(raw, speed);
+    setText(formatAtlasSpeed(next));
+    if (next !== speed) updateView({ speed: next });
+  };
+  return <label className="atlas-speed">
+    <input type="number" inputMode="decimal" min={ATLAS_SPEED_MIN_YPS} max={ATLAS_SPEED_MAX_YPS} step={ATLAS_SPEED_STEP}
+      value={text} aria-label="Playback speed in years per second" autoComplete="off"
+      onFocus={() => { focused.current = true; }}
+      onChange={e => {
+        const raw = e.target.value;
+        setText(raw);
+        const years = Number(raw);
+        // Steppers, arrows and finished in-range numbers take effect during playback.
+        if (raw !== '' && !raw.endsWith('.') && Number.isFinite(years) && years >= ATLAS_SPEED_MIN_YPS && years <= ATLAS_SPEED_MAX_YPS) {
+          const next = commitAtlasSpeed(raw, speed);
+          if (next !== speed) updateView({ speed: next });
+        }
+      }}
+      onBlur={e => { focused.current = false; apply(e.target.value); }}
+      onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); apply(e.currentTarget.value); } }} />
+    <span className="atlas-speed-unit" aria-hidden="true">years/s</span>
+  </label>;
+}
+
 export function AtlasTimeline({ years }) {
   const { atlasYear: year, playing, atlasView: { speed }, theme } = useStore(s => s);
   const [range, setRange] = useState(RANGES[0]);
@@ -167,7 +217,7 @@ export function AtlasTimeline({ years }) {
       if (now >= range[1]) set({ playing: false }); else set({ atlasYear: now + 1 });
     };
     // A hidden tab holds its place instead of skipping ahead unseen.
-    const sync = () => { clearInterval(timer); if (!document.hidden) timer = setInterval(tick, Math.max(50, speed * 1000)); };
+    const sync = () => { clearInterval(timer); if (!document.hidden) timer = setInterval(tick, Math.max(20, speed * 1000)); };
     sync();
     document.addEventListener('visibilitychange', sync);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', sync); };
@@ -178,12 +228,11 @@ export function AtlasTimeline({ years }) {
     <div className="timeline-controls">
       <button className="btn" onClick={toggle} title={playing ? 'Pause' : 'Play'} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '⏸' : '▶'}</button>
       <button className="btn" onClick={() => seek(year - 1)} disabled={year <= ATLAS_START} aria-label="Previous year">‹</button>
-      <div className="frame-year" aria-live={playing ? 'off' : 'polite'}>{formatAtlasYear(year)}</div>
+      <TimelineYearInput year={year} playing={playing} />
       <button className="btn" onClick={() => seek(year + 1)} disabled={year >= ATLAS_END} aria-label="Next year">›</button>
       <input type="range" className="scrubber" min={range[0]} max={range[1]} step={1} value={year} aria-label="Year"
         aria-valuetext={formatAtlasYear(year)} onChange={e => seek(+e.target.value)} />
-      <SearchSelect label="Speed" hideLabel className="atlas-speed" value={speed} onChange={value => updateView({ speed: value })}
-        options={[...SPEEDS, ...(SPEEDS.some(([s]) => s === speed) ? [] : [[speed, `${speed} s per year`]])].map(([value, label]) => ({ value, label }))} />
+      <SpeedInput speed={speed} />
     </div>
     <ChangeStrip years={years} range={range} year={year} theme={theme} />
     <div className="atlas-shortcuts">

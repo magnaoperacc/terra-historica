@@ -13,6 +13,8 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 ### Changed
 
 - `https://terrahistorica.magnaopera.cc/mcp` now reaches the Terra Suite MCP. It was a separate server that could not use the atlas. Maps it already made still open. Remove the connector and add it again to get the new tools.
+- History playback speed is a number of years per second, from 0.5 to 50, instead of four presets. Older share links and projects keep the pace they were saved with.
+- The year on the History timeline can be typed, stepped with the arrows beside it, or moved with the Up and Down keys.
 
 ### Fixed
 
