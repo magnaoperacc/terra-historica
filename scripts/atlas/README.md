@@ -16,6 +16,8 @@ The build takes about an hour. Add `--stage work/stage.pkl` to keep the resolved
 
 To change only the years the landing page plays, edit `PREVIEW_YEARS` in `pack_atlas.mjs` and run `node scripts/atlas/pack_atlas.mjs preview`. It needs no Python and no download.
 
+`pack` also colors the states. `color_atlas.mjs` treats every border of every year as one map, so a country keeps one color through time and never matches a neighbor. Two polities are neighbors when their outlines share a line. Run `node scripts/atlas/pack_atlas.mjs colors` after changing the colors or who owns what; it needs no Python and no download.
+
 To change water, edit `data/atlas/waters.json` and run these. They need `pillow` and `contourpy` too, and no Cliopatria download. Elevation tiles are fetched once into `work/tiles`.
 
 ```bash

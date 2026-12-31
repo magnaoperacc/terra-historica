@@ -50,7 +50,7 @@ assert.doesNotMatch(names(1930), /Ottoman/);
 for (const year of years) {
   const frame = atlas.frame(year), color = region => atlasStyle(region, DEMO_VIEW, 'light');
   for (const region of frame.regions.filter(r => r.atlas.owner)) {
-    assert.equal(color(region).color, colonyShade(color(frame.byKey.get(region.atlas.owner)).color), `${year}: ${region.name} is a shade of ${region.atlas.ownerName}`);
+    assert.equal(color(region).color, colonyShade(color(frame.byKey.get(region.atlas.owner)).color, region.atlas.step), `${year}: ${region.name} is a shade of ${region.atlas.ownerName}`);
   }
 }
 const alaska = atlas.frame(1930).regions.find(r => geoContains(r.feature, [-150, 65]));
