@@ -103,6 +103,15 @@ for (const [lng, lat] of [[-91.1, 43.28], [-90.8, 38.4], [-89.75, 37.1], [-91.72
   const both = points(spain).filter(p => shared.has(p)).length;
   assert.ok(shared.size > 100 && both / points(spain).length > 0.98, 'the Mississippi is one line, the same from both sides');
 }
+// The source files the fur-trade posts of 1788 to 1821 with British India. Each belongs to the land around it.
+for (const year of [1789, 1795, 1801, 1812, 1821]) {
+  const india = atlas.frame(year).regions.find(r => r.name === 'British Empire');
+  assert.ok(!india?.feature.geometry.coordinates.some(([ring]) => ring[0][0] < -50 && ring[0][1] > 40), `${year}: no trading post is a state of its own`);
+  assert.equal(holder(year, -102.1, 50.9), 'British Colonial Empire', `Assiniboia in ${year}`);
+}
+assert.match(holder(1801, -96.73, 48.69), /Spanish/, 'Pembina, in Spanish land');
+for (const year of [1806, 1821, 1822]) assert.match(holder(year, -96.73, 48.69), /^United States/, `Pembina in ${year}`);
+assert.match(holder(1806, -93.2, 46.32), /^United States/, 'a post in Minnesota');
 // Outlines that overlap by a sliver still join into closed rings.
 {
   const arcs = [[[0, 0], [2, 0]], [[2, 0], [2, 2], [0, 2], [0, 0]], [[2, 0], [1, 1], [0, 0]], [[0, 0], [0, -2], [2, 0]]];
