@@ -2,6 +2,12 @@
 
 What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
+## December 31, 2026
+
+### Fixed
+
+- **Neighbors no longer share a color.** Colored by polity or by shaded empires, no two states or territories that border each other look the same, in any year. A country keeps one color through time. Some countries and empires have new colors, and neighboring territories of one owner take different shades of its color.
+
 ## December 30, 2026
 
 ### Added

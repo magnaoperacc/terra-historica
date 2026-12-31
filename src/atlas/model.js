@@ -75,31 +75,34 @@ export const FORMS = {
   other: { label: 'People, culture or unclassified', dark: '#5a718a', light: '#697d94' }
 };
 
-// Rulers and empires that keep one recognisable color through time.
+// Rulers and empires that keep one recognisable color through time. Each is
+// far enough from the rest to tell apart where two of them meet.
 const EMPIRES = [
   ['British Empire', '#d9386a', /british|united kingdom|great britain|^(kingdom of )?england/i],
   ['Spanish Empire', '#e0b419', /spain|spanish|castil/i],
   ['French colonial empire', '#2b5ce0', /france|french|frankish/i],
   ['Portuguese Empire', '#198a5b', /portug/i],
   ['Russia and the USSR', '#b82828', /russia|soviet|ussr|muscov|moscow/i],
-  ['Ottoman Empire', '#148c94', /ottoman/i],
+  ['Ottoman Empire', '#1ed2c6', /ottoman/i],
   ['Chinese dynasties', '#c9822b', /china|chinese|\b(han|tang|song|yuan|ming|qing|sui|xin|western jin|eastern jin) (dynasty|empire)|great (ming|qing|yuan)|^(ming|qing|tang|yuan|sui)\b/i],
-  ['Dutch Empire', '#e66a17', /netherlands|dutch/i],
+  ['Dutch Empire', '#ff7a1a', /netherlands|dutch/i],
   ['Austria and the Habsburgs', '#7244d4', /austria|habsburg/i],
   ['Germany', '#4b5a6b', /german|prussia/i],
   ['United States', '#1b88c9', /united states/i],
   ['Japan', '#b838b5', /japan|shogunate/i],
   ['Belgium', '#9ea81e', /belgi/i],
-  ['Italy', '#4ea832', /ital(y|ian)/i],
-  ['Denmark', '#4d88a8', /denmark|danish|kalmar/i],
+  ['Italy', '#4ed266', /ital(y|ian)/i],
+  ['Denmark', '#8a6696', /denmark|danish|kalmar/i],
   ['Mongol states', '#8a5a3c', /mongol|timurid|golden horde|ilkhanate|chagatai|chaghadaid/i],
-  ['Rome and Byzantium', '#9e2a4b', /\broman empire|byzantin|^roman/i],
-  ['Caliphates', '#16876a', /caliphate/i],
-  ['Persian empires', '#a85a24', /parthia|sas+an|safavid|achaemenid|persia/i],
-  ['Indian empires', '#d17b24', /gupta|kushan|mughal|maurya|chola|delhi sultanate|maratha/i],
-  ['Sweden', '#3876b8', /swed/i],
-  ['Venice', '#a83654', /veni(ce|tian)/i]
+  ['Rome and Byzantium', '#8a2a72', /\broman empire|byzantin|^roman/i],
+  ['Caliphates', '#66aeea', /caliphate/i],
+  ['Persian empires', '#d2a2de', /parthia|sas+an|safavid|achaemenid|persia/i],
+  ['Indian empires', '#eaa28a', /gupta|kushan|mughal|maurya|chola|delhi sultanate|maratha/i],
+  ['Sweden', '#967eea', /swed/i],
+  ['Venice', '#5aa296', /veni(ce|tian)/i]
 ].map(([name, color, pattern]) => ({ name, color, pattern }));
+/** The colors states are told apart by. color_atlas.mjs hands them out so that no neighbors match. */
+export const HUES = EMPIRES.map(e => e.color);
 const HOLY = /holy roman/i;
 export const OTHER = 'Other states';
 const SINGLE = 'single';
@@ -157,6 +160,9 @@ export function normalizeAtlasView(value) {
   };
 }
 
+/** What shares one color: a nation and all it holds, else one polity. */
+export const colorKey = (nation, entityId) => (nation ? `nation:${nation}` : entityId);
+
 // --- color ------------------------------------------------------------------
 
 const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -166,14 +172,24 @@ function hsl(h, s, l) {
   const f = n => 255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)));
   return hex([f(0), f(8), f(4)]);
 }
+/** How much lighter a dependency is drawn. Neighbors under one owner take different steps. */
+export const COLONY_SHADES = [0.38, 0.2, 0.52];
 /** A dependency keeps its group's hue, lighter. */
-export const colonyShade = color => hex(rgb(color).map(v => v + (255 - v) * 0.42));
-/** A stable, seeded color for one polity. */
-export function distinctColor(id, seed, theme) {
+export const colonyShade = (color, step = 0) => hex(rgb(color).map(v => v + (255 - v) * COLONY_SHADES[step]));
+/** A seed's shuffle of the hues. Shuffling keeps different slots different. */
+const shuffles = new Map([[1, HUES]]);
+function huesFor(seed) {
+  let hues = shuffles.get(seed);
+  if (hues) return hues;
+  hues = [...HUES];
   let h = (seed * 1013904223) >>> 0;
-  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 2246822507) >>> 0;
-  h ^= h >>> 15;
-  return hsl(((h >>> 0) % 3600) / 10, 0.46 + ((h >>> 12) % 26) / 100, (theme === 'light' ? 0.5 : 0.44) + ((h >>> 18) % 16) / 100);
+  for (let i = hues.length - 1; i > 0; i--) {
+    h = (Math.imul(h ^ (h >>> 15), 2246822507) + 0x6d2b79f5) >>> 0;
+    const j = h % (i + 1);
+    [hues[i], hues[j]] = [hues[j], hues[i]];
+  }
+  shuffles.set(seed, hues);
+  return hues;
 }
 
 // --- one polity, one year ----------------------------------------------------
@@ -187,28 +203,28 @@ export const isColonyEra = era => era[ERA.category] === 'colony';
 export function atlasStyle(region, view, theme, palette) {
   const { era, entityId, area } = region.atlas;
   const colony = isColonyEra(era);
-  const shade = color => (view.colonies && colony ? colonyShade(color) : color);
+  const shade = (color, step) => (view.colonies && colony ? colonyShade(color, step) : color);
   switch (view.lens) {
     case 'blank': return { color: (palette || PALETTES[theme]).land, group: 'blank', colony };
     case 'core_colony': { const g = colony ? COLONY : CORE; return { color: g.color, group: g.key, colony }; }
     case 'area': { const b = areaBucket(area); return { color: b.color, group: b.key, colony }; }
     case 'distinct': {
       // A possession is colored from its owner, and a country keeps its color
-      // when its government changes. Empires with a usual color start from it.
-      const { nation, owner, holds } = region.atlas;
+      // when its government changes. Empires start from their usual color.
+      const { nation, owner, holds, slot, ownSlot, step } = region.atlas;
       const own = !view.colonies && colony;
-      const base = !own && nation ? (view.seed === 1 && empireOf(nation)?.color) || distinctColor(`nation:${nation}`, view.seed, theme) : distinctColor(entityId, view.seed, theme);
+      const base = huesFor(view.seed)[own ? ownSlot : slot];
       const group = owner || (nation && colony ? `nation:${nation}` : holds ? entityId : SINGLE);
-      return { color: shade(base), base, group: view.colonies ? group : SINGLE, label: group === SINGLE ? undefined : region.atlas.ownerName || (colony ? nation : era[ERA.name]), colony };
+      return { color: shade(base, step), base, group: view.colonies ? group : SINGLE, label: group === SINGLE ? undefined : region.atlas.ownerName || (colony ? nation : era[ERA.name]), colony };
     }
     case 'empire':
     case 'empire_colonies': {
       const empire = empireOf(era[ERA.ruler]) || empireOf(era[ERA.name]) || empireOf(era[ERA.bloc]);
       const shaded = view.lens === 'empire_colonies';
       const group = empire?.name || OTHER;
-      const base = empire ? (view.seed === 1 || !shaded ? empire.color : distinctColor(`empire:${group}`, view.seed, theme))
-        : shaded ? distinctColor(era[ERA.ruler] || entityId, view.seed, theme) : '#4f6680';
-      return { color: colony && (shaded || view.colonies) ? colonyShade(base) : base, base, group, colony };
+      const hues = huesFor(shaded ? view.seed : 1);
+      const base = empire ? hues[HUES.indexOf(empire.color)] : shaded ? hues[region.atlas.slot] : '#4f6680';
+      return { color: colony && (shaded || view.colonies) ? colonyShade(base, shaded ? region.atlas.step : 0) : base, base, group, colony };
     }
     default: {
       const key = FORMS[era[ERA.category]] ? era[ERA.category] : 'other';

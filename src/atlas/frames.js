@@ -1,6 +1,6 @@
 import { feature } from 'topojson-client';
 import { loadData } from '../geo.js';
-import { ATLAS_END, ATLAS_START, ERA, entityEra, isColonyEra } from './model.js';
+import { ATLAS_END, ATLAS_START, ERA, colorKey, entityEra, isColonyEra } from './model.js';
 import { readOutlines } from './outlines.js';
 import { createWaters } from './waters.js';
 import { ATLAS_SOURCES, atlasCoverage } from './sources.js';
@@ -136,6 +136,10 @@ export function createAtlas(topology, meta, waters = null) {
       atlas.owner = owner?.key || null;
       atlas.ownerName = owner?.name || '';
       atlas.nation = nationOf.get(atlas.owner || key) || ruler || null;
+      // Worked out ahead by color_atlas.mjs, over all years at once.
+      atlas.slot = meta.colors?.slot[colorKey(atlas.nation, key)] ?? 0;
+      atlas.ownSlot = meta.colors?.slot[key] ?? atlas.slot;
+      atlas.step = meta.colors?.step[key] || 0;
       if (owner) owner.atlas.holds.push({ key, name, area: atlas.area });
     }
     for (const { atlas } of regions) atlas.holds.sort((a, b) => b.area - a.area);
