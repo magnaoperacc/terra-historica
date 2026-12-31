@@ -152,6 +152,7 @@ Saving a map and the MCP server need no account, and Cloudflare bills for use wi
 - These limits do not replace a spending limit on the Cloudflare account, which covers all Workers.
 - `workers_dev` is off because the firewall rule covers only the custom domain.
 - `npm run build` writes `dist/_headers` with the content security policy (`scripts/security-headers.mjs`). A new outside script, font or API has to be added there.
+- `npm run build` also writes an HTML file for each public page, with its text in it, and `sitemap.xml` and `robots.txt` (`scripts/seo.mjs`). A new public page needs an entry in `src/site/pages.js` and its title and description in `src/site/seo.js`. The pages are drawn in Node, so nothing may use `window` while rendering, only in effects.
 - `SaveBudget` was added by a migration. Cloudflare cannot roll back to a version from before it; revert the code and deploy again instead.
 
 ## Area of focus

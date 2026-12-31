@@ -5,7 +5,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    // Each public page and /app has a file of its own: scripts/seo.mjs. Anything else
+    // gets 404.html, which opens the app too but tells search engines there is no such page.
+    "not_found_handling": "404-page",
     // Everything else is served as plain files without running (or billing) the Worker.
     "run_worker_first": ["/mcp", "/api/maps", "/api/maps/*"]
   },

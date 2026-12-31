@@ -4,9 +4,14 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ## December 31, 2026
 
+### Added
+
+- Each public page has its own title, description and address for search results and shared links, and its text can be read before the app loads. There is a sitemap and a robots.txt.
+
 ### Fixed
 
 - **No more British specks in American land.** The posts at Miami's town (Fort Wayne, Indiana) from 1783 to 1795 and Fort Miami (near Toledo, Ohio) from 1794 to 1795 are part of the United States.
+- An address that does not exist now says so to search engines. It still opens the app.
 - **Neighbors no longer share a color.** Colored by polity or by shaded empires, no two states or territories that border each other look the same, in any year. A country keeps one color through time. Some countries and empires have new colors, and neighboring territories of one owner take different shades of its color.
 
 ## December 30, 2026
