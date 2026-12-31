@@ -14,8 +14,13 @@ const server = createServer((req, res) => admin(req, res, async () => {
     if (path.startsWith('/api/')) { res.writeHead(404).end(); return; }
     let file = resolve(dist, `.${path}`);
     if (file !== resolve(dist) && !file.startsWith(dist.endsWith(sep) ? dist : dist + sep)) { res.writeHead(404).end(); return; }
-    try { if (!(await stat(file)).isFile()) file = resolve(dist, 'index.html'); }
-    catch { if (extname(path)) { res.writeHead(404).end(); return; } file = resolve(dist, 'index.html'); }
+    const isFile = (name) => stat(name).then((found) => found.isFile(), () => false);
+    if (path === '/') file = resolve(dist, 'index.html');
+    else if (!await isFile(file)) {
+      if (extname(path)) { res.writeHead(404).end(); return; }
+      // A public page has a file of its own; any other address opens the app.
+      file = await isFile(`${file}.html`) ? `${file}.html` : resolve(dist, 'app.html');
+    }
     const data = await readFile(file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
     res.end(req.method === 'HEAD' ? undefined : data);
