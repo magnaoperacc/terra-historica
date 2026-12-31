@@ -41,6 +41,41 @@
    "smooth": 0.008
   },
   {
+   "id": "aral-medieval",
+   "name": "Aral Sea",
+   "periods": [
+    [
+     1300,
+     1573
+    ]
+   ],
+   "about": "At its medieval low, while much of the Amu Darya flowed west to Sarygamysh: drawn at 30 m above the sea. The level and dates are approximate.",
+   "evidence": "Reviews of the Kerderi regression put the level at about 29 to 31 m in the 12th to 15th centuries (Krivonogov et al. 2014, Gondwana Research 26, 284-300). The Kerderi mausoleums and settlement stood on what is lake bed at 53 m. It refilled after the Amu Darya returned about 1573.",
+   "level": 30,
+   "box": [
+    57.5,
+    43,
+    62.3,
+    47.2
+   ],
+   "zoom": 8,
+   "seeds": [
+    [
+     58.6,
+     45
+    ],
+    [
+     59.5,
+     45
+    ],
+    [
+     60.7,
+     46.5
+    ]
+   ],
+   "smooth": 0.008
+  },
+  {
    "id": "aral-1970",
    "name": "Aral Sea",
    "periods": [
@@ -1046,22 +1081,18 @@
      null
     ]
    ],
-   "evidence": "Split from the south about 1989. Also stands in for the medieval lowstand, late 1200s to 1573."
+   "evidence": "Split from the south about 1989. Also stands in for the northern basin at the medieval low, 1300 to 1573, when it was probably smaller: elevation data shows the lake surface there, not its bed."
   },
   {
    "rank": 59,
    "name": "South Aral Sea",
    "periods": [
     [
-     1300,
-     1573
-    ],
-    [
      2007,
      null
     ]
    ],
-   "evidence": "What was left after the eastern basin dried. Also stands in for the medieval lowstand, late 1200s to 1573."
+   "evidence": "What was left after the eastern basin dried."
   },
   {
    "rank": 52,

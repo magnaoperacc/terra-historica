@@ -18,6 +18,7 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ### Fixed
 
+- From 1300 to 1573 the Aral Sea is drawn at its medieval low, about 30 m above the sea, instead of with today’s outline of the South Aral Sea.
 - Borders that run close to today’s, within about 20 km, are drawn along today’s line.
 - Thin gaps between neighbouring states, such as along the United States and Mexican line in the 1830s, are filled.
 - The globe no longer shows a pale fringe where two states meet.
