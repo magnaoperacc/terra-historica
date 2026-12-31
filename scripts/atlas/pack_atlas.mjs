@@ -4,8 +4,8 @@
  *
  *   node scripts/atlas/pack_atlas.mjs inputs <workdir>
  *     Decode the app's land and the microstate outlines for build_atlas.py.
- *   node scripts/atlas/pack_atlas.mjs pack <workdir>/atlas.json
- *     Share arcs, quantize, and write public/data/atlas/.
+ *   node scripts/atlas/pack_atlas.mjs pack <workdir>/refined.json
+ *     Simplify, quantize, and write public/data/atlas/.
  *   node scripts/atlas/pack_atlas.mjs waters <workdir>/waters.json
  *     Date the lakes and pack the old shorelines from build_waters.py.
  *   node scripts/atlas/pack_atlas.mjs preview
@@ -18,7 +18,7 @@ import { straighten } from './straighten.mjs';
 import { inlandLines } from '../../src/atlas/frames.js';
 import { resolve } from 'node:path';
 import { geoArea } from 'd3-geo';
-import { feature, quantize } from 'topojson-client';
+import { feature, mesh, quantize } from 'topojson-client';
 import { topology } from 'topojson-server';
 import { presimplify, simplify } from 'topojson-simplify';
 
@@ -31,11 +31,10 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
 /** Outlines as one TopoJSON object, with a mark on every arc that is a border. */
 function pack(features, weight, grid) {
-  let topo = topology({
+  const topo = topology({
     shapes: { type: 'FeatureCollection', features: features.map(f => ({ type: 'Feature', id: f.shape, properties: {}, geometry: f.geometry })) },
     borders: { type: 'GeometryCollection', geometries: features.map(f => ({ type: 'MultiLineString', id: f.shape, coordinates: f.border })) }
   }, 1e6);
-  topo = straighten(simplify(presimplify(topo), weight));
   // Every inland border is part of some shape's outline, so one mark per arc
   // says which parts of an outline to draw. Storing the lines again would add
   // 13 MB; hosting allows 25 MB for a file.
@@ -43,8 +42,14 @@ function pack(features, weight, grid) {
   const visit = arcs => { for (const a of arcs) if (Array.isArray(a)) visit(a); else inland.add(a < 0 ? ~a : a); };
   for (const g of topo.objects.borders.geometries) visit(g.arcs || []);
   delete topo.objects.borders;
-  topo = quantize(topo, grid);
   topo.inland = topo.arcs.map((_, i) => (inland.has(i) ? 1 : 0)).join('');
+  return finish(topo, weight, grid);
+}
+
+/** Simplify, quantize, and store the outlines the short way. */
+function finish({ inland, ...raw }, weight, grid) {
+  const topo = quantize(straighten(simplify(presimplify(raw), weight)), grid);
+  topo.inland = inland;
   topo.outlines = packOutlines(topo.objects.shapes.geometries);
   topo.objects = {};
   return topo;
@@ -96,28 +101,33 @@ if (command === 'inputs') {
     ...countries.filter(f => ['AUS', 'NZL', 'GRL', 'CHN', 'RUS'].includes(codeOf(f))).map(f => [codeOf(f), f.geometry])
   ].map(([code, geometry]) => ({ type: 'Feature', properties: { code }, geometry }));
   writeFileSync(resolve(target, 'areas.json'), JSON.stringify({ type: 'FeatureCollection', features: areas }));
+  // Today's borders, for refine_borders.py: between countries, and between the
+  // states or provinces of one. Where those are as small as a district, one lies
+  // near any old border by chance, so they say nothing.
+  const units = Object.values(states.objects)[0], sizes = new Map();
+  for (const f of feature(states, units).features) {
+    const { adm0_a3: country } = f.properties;
+    sizes.set(country, [...(sizes.get(country) || []), geoArea(f) * 6371.0088 ** 2]);
+  }
+  const middle = list => list.sort((a, b) => a - b)[list.length >> 1];
+  const lines = [
+    mesh(topo, Object.values(topo.objects)[0], (a, b) => a !== b),
+    mesh(states, units, (a, b) => a !== b && a.properties.adm0_a3 === b.properties.adm0_a3 && middle(sizes.get(a.properties.adm0_a3)) >= 4000)
+  ];
+  writeFileSync(resolve(target, 'modern.json'), JSON.stringify(lines.map(l => l.coordinates)));
+  console.log(lines.map(l => l.coordinates.length).join(' and '), 'lines of present-day border');
   const lakes = read(resolve(ROOT, 'public/data/ne_10m_lakes_ranked.topo.json'));
   const large = feature(lakes, Object.values(lakes.objects)[0]).features.filter(f => f.properties.area_sqkm >= 100);
   writeFileSync(resolve(target, 'lakes.json'), JSON.stringify({ type: 'FeatureCollection', features: large }));
   console.log(`${areas.length} areas, ${large.length} lakes`);
   console.log(`${countries.length} land features, ${micro.length} microstates`);
 } else if (command === 'pack') {
+  // refine_borders.py has worked out which lines are shared, and which are borders.
   const records = [];
   for await (const line of createInterface({ input: createReadStream(target) })) records.push(JSON.parse(line));
-  const [meta, ...features] = records;
-  // Islets and slivers under about 10 km² are most of the file and none of the
-  // picture. A shape always keeps its largest part.
-  const TINY = 8e-4, SHORT = 0.02;
-  const area = ring => Math.abs(ring.reduce((sum, [x, y], i) => { const [a, b] = ring[i ? i - 1 : ring.length - 1]; return sum + a * y - x * b; }, 0) / 2);
-  const reach = line => { const xs = line.map(p => p[0]), ys = line.map(p => p[1]); return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)); };
-  for (const f of features) {
-    const polygons = (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)
-      .map(rings => ({ rings: rings.filter((ring, i) => !i || area(ring) > TINY), size: area(rings[0]) })).sort((a, b) => b.size - a.size);
-    f.geometry = { type: 'MultiPolygon', coordinates: polygons.filter((p, i) => !i || p.size > TINY).map(p => p.rings) };
-    f.border = f.border.filter(line => reach(line) > SHORT);
-  }
+  const [meta, { inland, ...raw }] = records;
   mkdirSync(OUT, { recursive: true });
-  const topo = pack(features, Number(process.env.ATLAS_MIN_WEIGHT || 2e-4), 1e5);
+  const topo = finish({ ...raw, inland }, Number(process.env.ATLAS_MIN_WEIGHT || 1e-6), 1e6);
   write('world_topology.json', topo);
   write('atlas_metadata.json', meta);
 
@@ -148,6 +158,6 @@ if (command === 'inputs') {
 } else if (command === 'preview') {
   writePreview(read(resolve(OUT, 'world_topology.json')), read(resolve(OUT, 'atlas_metadata.json')));
 } else {
-  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <atlas.json> | waters <waters.json> | preview');
+  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <refined.json> | waters <waters.json> | preview');
   process.exit(1);
 }

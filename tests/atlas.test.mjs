@@ -2,7 +2,7 @@ import { mesh } from 'topojson-client';
 import { packOutlines, readOutlines } from '../src/atlas/outlines.js';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import { atlasYears, createAtlas, nameLabels, searchAtlas, yearFor } from '../src/atlas/frames.js';
+import { atlasYears, createAtlas, nameLabels, searchAtlas, yearFor, union } from '../src/atlas/frames.js';
 import { buildAtlasColorModel } from '../src/atlas/colors.js';
 import { ATLAS_END, ATLAS_LENSES, ATLAS_START, DEFAULT_ATLAS_VIEW, ERA, SOURCE_END, TERRITORY_MODES, colonyShade, normalizeAtlasView, territoryMode } from '../src/atlas/model.js';
 import { ATLAS_SOURCES, resolveAtlasYear } from '../src/atlas/sources.js';
@@ -80,6 +80,39 @@ for (const [lng, lat] of [[-100.033, 36.224], [-100.028, 34.779], [-99.075, 34.2
   });
   console.log(`2020: ${(100 * held / total).toFixed(1)}% of today's borders drawn as Natural Earth has them`);
   assert.ok(held / total > 0.85, 'modern borders follow Natural Earth');
+}
+// In 1801 too, where the border was already today's.
+{
+  const land = json('public/data/ne_10m_admin_0_countries_dissolved.topo.json'), name = f => f.properties.ADM0_A3 || f.properties.iso_a3 || f.properties.adm0_a3;
+  const line = mesh(land, Object.values(land.objects)[0], (a, b) => a !== b && ['ESP', 'PRT'].includes(name(a)) && ['ESP', 'PRT'].includes(name(b))).coordinates.flat();
+  assert.ok(line.length > 100, 'Spain and Portugal share a border today');
+  const spain = atlas.frame(1801).regions.find(r => r.name === 'Kingdom of Spain').atlas.border.coordinates.flat().filter(([x, y]) => x > -9 && x < -6 && y > 37.3 && y < 42.2);
+  const on = spain.filter(([x, y]) => line.some(([a, b]) => Math.hypot(a - x, b - y) < 0.001)).length;
+  assert.ok(spain.length > 100 && on / spain.length > 0.95, `Portugal's border in 1801 is Natural Earth's, point for point; ${on} of ${spain.length}`);
+}
+// France ceded Louisiana in 1762. The source leaves it patches on the Mississippi.
+for (const [lng, lat] of [[-91.1, 43.28], [-90.8, 38.4], [-89.75, 37.1], [-91.72, 33.8], [-91.75, 31.6]]) {
+  for (const year of [1770, 1801, 1802]) assert.match(holder(year, lng, lat) || 'nobody', /Spanish/, `${year} at ${lng}, ${lat}`);
+}
+{
+  const inBox = ([x, y], [w, s, e, n]) => x > w && x < e && y > s && y < n;
+  const whole = atlas.frame(1801, true), us = whole.regions.find(r => r.name === 'United States of America'), spain = whole.regions.find(r => r.name === 'Kingdom of Spain');
+  assert.ok(!us.atlas.border.coordinates.flat().some(p => inBox(p, [-88, 36, -78.5, 41.4])), 'no line is left inside the United States where its territories began');
+  const points = r => r.atlas.border.coordinates.flat().filter(p => inBox(p, [-93, 31.5, -88, 44])).map(p => p.join());
+  const shared = new Set(points(us));
+  const both = points(spain).filter(p => shared.has(p)).length;
+  assert.ok(shared.size > 100 && both / points(spain).length > 0.98, 'the Mississippi is one line, the same from both sides');
+}
+// Outlines that overlap by a sliver still join into closed rings.
+{
+  const arcs = [[[0, 0], [2, 0]], [[2, 0], [2, 2], [0, 2], [0, 0]], [[2, 0], [1, 1], [0, 0]], [[0, 0], [0, -2], [2, 0]]];
+  // The upper square takes the edge; the lower one reaches over it to [1, 1].
+  const joined = union({ type: 'Topology', objects: {}, arcs }, [{ arcs: [[[0, 1]]] }, { arcs: [[[3, 2]]] }]);
+  assert.ok(joined.arcs.length);
+  for (const ring of joined.arcs.flat()) {
+    const line = ring.flatMap(a => (a < 0 ? [...arcs[~a]].reverse() : arcs[a]));
+    assert.deepEqual(line[0], line.at(-1), 'rings close');
+  }
 }
 // Crimea is Ukraine's in every year since independence. The source's 2024 record says otherwise.
 for (let year = 1991; year <= ATLAS_END; year++) {

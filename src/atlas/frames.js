@@ -1,4 +1,4 @@
-import { feature, mergeArcs } from 'topojson-client';
+import { feature } from 'topojson-client';
 import { loadData } from '../geo.js';
 import { ATLAS_END, ATLAS_START, ERA, entityEra, isColonyEra } from './model.js';
 import { readOutlines } from './outlines.js';
@@ -42,6 +42,72 @@ export function inlandLines(shape, inland) {
   }
   return { type: 'MultiLineString', arcs: lines };
 }
+
+/**
+ * Several outlines as one. Every ring in the file has its land on the left, so
+ * an arc two of them share is walked once each way and drops out. What is left
+ * always closes, even where outlines overlap by a sliver, which topojson's own
+ * mergeArcs would tear open.
+ */
+export function union(topology, shapes) {
+  const net = new Map(), order = [];
+  for (const arc of shapes.flatMap(s => s.arcs.flat(2))) {
+    const id = arc < 0 ? ~arc : arc;
+    if (!net.has(id)) { net.set(id, 0); order.push(id); }
+    net.set(id, net.get(id) + (arc < 0 ? -1 : 1));
+  }
+  const ends = arc => {
+    const points = topology.arcs[arc < 0 ? ~arc : arc], from = points[0], to = [0, 0];
+    if (topology.transform) for (const [x, y] of points) { to[0] += x; to[1] += y; } else [to[0], to[1]] = points.at(-1);
+    return arc < 0 ? [to.join(), from.join()] : [from.join(), to.join()];
+  };
+  const rings = [], leaving = new Map();
+  for (const id of order) for (let n = Math.abs(net.get(id)); n > 0; n--) {
+    const arc = net.get(id) < 0 ? ~id : id, [from, to] = ends(arc);
+    if (from === to) rings.push([arc]);
+    else (leaving.get(from) || leaving.set(from, []).get(from)).push([arc, to]);
+  }
+  for (const start of leaving.keys()) while (leaving.get(start).length) {
+    // Walk on until a place comes up again; the way since then is a ring.
+    const path = [], seen = new Map([[start, 0]]);
+    let at = start;
+    do {
+      const [arc, to] = leaving.get(at).pop();
+      path.push(arc);
+      if (seen.has(to)) {
+        const from = seen.get(to);
+        rings.push(path.splice(from));
+        for (const [place, n] of seen) if (n > from) seen.delete(place);
+      } else seen.set(to, path.length);
+      at = to;
+    } while (path.length);
+  }
+  const drawn = rings.map(arcs => {
+    const [points] = feature(topology, { type: 'Polygon', arcs: [arcs] }).geometry.coordinates;
+    let area = 0, west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
+    points.forEach(([x, y], i) => {
+      const [a, b] = points[i ? i - 1 : points.length - 1];
+      area += (a * y - x * b) / 2;
+      west = Math.min(west, x); east = Math.max(east, x); south = Math.min(south, y); north = Math.max(north, y);
+    });
+    return { arcs, points, area, box: [west, south, east, north] };
+  }).sort((a, b) => b.area - a.area);
+  const land = drawn.filter((r, i) => r.area > SPECK || !i).map(r => ({ ...r, holes: [] }));
+  for (const hole of drawn.filter(r => r.area < -SPECK)) {
+    // The smallest land around it. A corner may be shared, so ask the middle of a side.
+    const [[a, b], [c, d]] = hole.points, x = (a + c) / 2, y = (b + d) / 2;
+    const [w, s, e, n] = hole.box;
+    land.findLast(({ box, area, points }) => area > -hole.area && box[0] <= w && box[1] <= s && box[2] >= e && box[3] >= n && within(points, x, y))?.holes.push(hole.arcs);
+  }
+  return { type: 'MultiPolygon', arcs: land.map(r => [r.arcs, ...r.holes]) };
+}
+// Square degrees: about a tenth of a square kilometre.
+const SPECK = 1e-5;
+const within = (ring, x, y) => {
+  let hit = false;
+  ring.forEach(([a, b], i) => { const [c, d] = ring[i ? i - 1 : ring.length - 1]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) hit = !hit; });
+  return hit;
+};
 
 /** Without a topology the frames say who was on the map but not where, which is all worker/history.js needs. */
 export function createAtlas(topology, meta, waters = null) {
@@ -87,7 +153,7 @@ export function createAtlas(topology, meta, waters = null) {
       let hit = joined.get(key);
       if (!hit && !topology) hit = { feature: null, border: EMPTY };
       if (!hit) {
-        const whole = mergeArcs(topology, parts.map(p => shapeOf(p.atlas.shape)));
+        const whole = union(topology, parts.map(p => shapeOf(p.atlas.shape)));
         hit = { feature: { type: 'Feature', properties: {}, geometry: wind(feature(topology, whole).geometry) }, border: feature(topology, inlandLines(whole, topology.inland)).geometry };
         joined.set(key, hit);
         if (joined.size > 200) joined.delete(joined.keys().next().value);

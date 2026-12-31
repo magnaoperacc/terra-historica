@@ -2,13 +2,14 @@
 
 The files in `public/data/atlas/` are built from one source, Cliopatria v0.1.3 (CC BY 4.0). See [DATA-LICENSES.md](../../DATA-LICENSES.md).
 
-You need Python 3.11 or newer with `shapely` 2.1 and `numpy`, and the Cliopatria release. The address and checksums are in `data/atlas/sources.json`. The builder refuses any other file.
+You need Python 3.11 or newer with `shapely` 2.1, `numpy` and `scipy`, and the Cliopatria release. The address and checksums are in `data/atlas/sources.json`. The builder refuses any other file.
 
 ```bash
 mkdir -p work
 node scripts/atlas/pack_atlas.mjs inputs work
 python3 scripts/atlas/build_atlas.py --cliopatria cliopatria_polities_only.geojson --land work/land.json --microstates work/microstates.json --areas work/areas.json --lakes work/lakes.json --out work/atlas.json
-node --max-old-space-size=8000 scripts/atlas/pack_atlas.mjs pack work/atlas.json
+python3 scripts/atlas/refine_borders.py --atlas work/atlas.json --modern work/modern.json --out work/refined.json
+node --max-old-space-size=8000 scripts/atlas/pack_atlas.mjs pack work/refined.json
 ```
 
 The build takes about an hour. Add `--stage work/stage.pkl` to keep the resolved years, so that a change to the shoreline step alone does not work them out again; delete that file after changing anything in `data/atlas/`. `work/` is not needed afterwards.
@@ -36,4 +37,6 @@ Historical shapes are cut to one line just offshore of Natural Earth's coast, an
 
 The source also cuts large lakes out of the land, up to half a degree off their real shore. `fill_lakes` gives each such hole, water included, to the shapes around it. A hole counts only if it is closed and at least a fifth of it is lake, so unclaimed land with a lake in it stays blank.
 
-`world_topology.json` has to stay under 25 MB, the most Cloudflare serves as one file. Outlines are most of it. Inland borders are not stored twice: `inland` marks, for each shared arc, whether it is a border or a shore.
+`refine_borders.py` works on the lines territories share, in all years at once, never on one territory. It joins lines that nearly touch, replaces those that follow a border of today's with Natural Earth's, and smooths the rest. Its limits are the constants at the top.
+
+`world_topology.json` has to stay under 25 MB, the most Cloudflare serves as one file. Runs of arcs that recur are stored once (`src/atlas/outlines.js`). Inland borders are not stored twice: `inland` marks, for each shared arc, whether it is a border or a shore.

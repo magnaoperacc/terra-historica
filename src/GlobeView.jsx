@@ -12,7 +12,7 @@ import { ALT, DETAIL, RENDER_ORDER, buildLines, buildPoints, buildSurface, grati
 import { buildRegionIndex } from './pick.js';
 import { outlineGeometry } from './mapProjections.js';
 import { atlasOutline } from './atlas/coast.js';
-import { createLandPaint, frameBorders } from './atlas/globe.js';
+import { MARKS_LAND, createFills, frameBorders } from './atlas/globe.js';
 import { onWheelZoom } from './wheelZoom.js';
 import { boxBounds, boxOutline, dimBorderColor, focusCamera, globeBox, shouldAnimate } from './focus.js';
 
@@ -104,10 +104,10 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
   const colorsRef = useRef(null);
   colorsRef.current = { ...pal, borderColor };
 
-  // Historical territories are painted over present-day land: the mesh stays
-  // the same in every year and only its paint and border lines change.
+  // Historical territories are laid over present-day land: that mesh stays the
+  // same in every year, and only the territories and their borders change.
   const surfaceRegions = frame ? landRegions : regions;
-  const paintRef = useRef(null);
+  const fillsRef = useRef(null);
   // Built on the first look, because playback replaces it several times a second.
   const lookupRegion = useMemo(() => lazy(() => buildRegionIndex(regions)), [regions]);
   const lookupLand = useMemo(() => (frame ? lazy(() => buildRegionIndex(landRegions)) : null), [!frame, landRegions]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -452,8 +452,8 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    paintRef.current?.dispose();
-    paintRef.current = null;
+    fillsRef.current?.dispose();
+    fillsRef.current = null;
     if (!surfaceRegions.length) {
       rangesRef.current = null;
       setLayer('land', null);
@@ -462,12 +462,18 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
     const radius = globe.getGlobeRadius();
     const surface = buildSurface(surfaceRegions.map((r) => r.feature), radius, ALT.land, DETAIL.land);
     rangesRef.current = surface?.ranges || null;
-    const material = new MeshBasicMaterial({ vertexColors: true, depthFunc: LessEqualDepth });
-    if (frame) paintRef.current = createLandPaint(material);
+    const material = new MeshBasicMaterial({ vertexColors: true, depthFunc: LessEqualDepth, ...(frame && MARKS_LAND) });
     setLayer('land', surface && surfaceObject(surface.geometry, material, RENDER_ORDER.land));
-  }, [surfaceRegions, !frame, setLayer]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (frame && surface) {
+      fillsRef.current = createFills(radius);
+      attachGroup().add(fillsRef.current.group);
+    }
+  }, [surfaceRegions, !frame, setLayer, attachGroup]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => () => paintRef.current?.dispose(), []);
+  useEffect(() => () => fillsRef.current?.dispose(), []);
+
+  // Declared before the colors, which are written onto these shapes.
+  useEffect(() => { if (frame) fillsRef.current?.show(frame.regions); }, [frame, surfaceRegions]);
 
   // The present-day coast, under historical borders.
   useEffect(() => {
@@ -490,14 +496,17 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
     const ranges = rangesRef.current;
     if (!mesh || !ranges) return;
     if (frame) {
-      // Half the resolution while the years are moving keeps each upload small.
-      const most = globeRef.current.renderer().capabilities.maxTextureSize;
-      paintRef.current?.paint(frame, colorForRegion, Math.min(playing ? 4096 : 8192, most));
+      fillsRef.current?.paint(colorForRegion);
+      const bare = colorForRegion('');
+      if (mesh.userData.bare === bare) return;
+      mesh.userData.bare = bare;
+      ranges.forEach((range) => paintRange(mesh.geometry, range, bare));
+      mesh.geometry.getAttribute('color').needsUpdate = true;
       return;
     }
     regions.forEach((region, i) => paintRange(mesh.geometry, ranges[i], colorForRegion(region.key)));
     mesh.geometry.getAttribute('color').needsUpdate = true;
-  }, [regions, surfaceRegions, frame, playing, colorForRegion]);
+  }, [regions, surfaceRegions, frame, colorForRegion]);
 
   // Territories whose borders moved this year.
   const showChanges = !!frame && atlasView.shifts;

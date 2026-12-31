@@ -11,27 +11,24 @@ boundary data is read. Changes made to the source, as its license asks us to
 state: aggregate empires become metadata, overlaps are resolved so that the
 smaller territory wins, possessions drawn inside a home country are separated,
 land held by treaty that the source leaves blank is added, thin gaps between
-neighbours are closed, every shoreline and every border that follows today's is
-replaced by Natural Earth's, a few dated corrections are applied, and 2024 is held through 2026.
+neighbours are closed, every shoreline is replaced by Natural Earth's, a few
+dated corrections are applied, and 2024 is held through 2026. refine_borders.py
+then redraws and smooths the borders themselves.
 """
-import argparse, gc, hashlib, itertools, json, multiprocessing, pickle, re
+import argparse, gc, hashlib, itertools, json, multiprocessing, os, pickle, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 import shapely
 from shapely import STRtree, box, make_valid, set_precision, union_all
 from shapely.geometry import shape
-from shapely.ops import substring
 
 START, END, SOURCE_END = 0, 2026, 2024
-WORKERS = 8
+WORKERS = min(8, os.cpu_count() or 1)
 # Degrees. Shapes run OFFSHORE past Natural Earth's coast, which the app draws
 # over them. A leftover along a shore up to THIN wide is a drawing error, and an
 # island never mapped goes to a polity within REACH.
 GRID, OFFSHORE, THIN, REACH, TILE = 1e-6, 0.06, 0.34, 0.35, 5
-# A border that follows today's to within SNAP is drawn as Natural Earth draws
-# it, decided one STRETCH at a time.
-SNAP, STRETCH = 0.2, 0.4
 # The least share of a hole that must be lake for it to be the source's drawing
 # of that lake, not unclaimed land around one.
 LAKE = 0.2
@@ -203,65 +200,6 @@ def lake_gaps(lake, window, ground, shapes):
     return gains
 
 
-class Today:
-    """Today's land borders from Natural Earth, in short stretches."""
-
-    def __init__(self, countries, land):
-        """countries is one outline for each of today's countries."""
-        tree = STRtree(countries)
-        shared = []
-        for i, a in enumerate(countries):
-            for j in tree.query(a, predicate='intersects'):
-                if j > i:
-                    both = lines(a.boundary.intersection(countries[j].boundary))
-                    if both:
-                        shared += [(i, int(j), l) for l in lines(shapely.line_merge(union_all(both)))]
-        self.stretches = []
-        pieces = tiled(land)
-        ground = STRtree(pieces)
-        for i, j, line in shared:
-            line = line.simplify(0.005)
-            count = int(np.ceil(line.length / STRETCH))
-            for n in range(count):
-                part = substring(line, line.length * n / count, line.length * (n + 1) / count)
-                reach = part.buffer(2 * SNAP, 4)
-                window = box(*reach.bounds)
-                band = part.buffer(SNAP, 4)
-                # Who holds each side is read just outside the band, square to
-                # the stretch: round ends would reach back across the old line.
-                ring = minus(part.buffer(2 * SNAP, 4, cap_style='flat'), part.buffer(SNAP, 4, cap_style='flat'))
-                near = [areal(shapely.clip_by_rect(countries[k], *window.bounds)) for k in (i, j)]
-                dry = union([shapely.clip_by_rect(pieces[k], *window.bounds) for k in ground.query(window, predicate='intersects')])
-                # Each side's part of the band, carried out over the water off its coast.
-                x, y = (overlap(band, union([c, minus(c.buffer(OFFSHORE, 2), dry)])) for c in near)
-                self.stretches.append((reach, x, minus(y, x), overlap(ring, near[0]), overlap(ring, near[1])))
-        self.tree = STRtree([t[0] for t in self.stretches])
-
-    def redraw(self, own, clips):
-        """The same clips with today's line wherever the two holding the land on
-        either side of it are the ones today's border parts."""
-        drawn = list(clips)
-        for t in sorted(self.tree.query(own, predicate='intersects')):
-            _, *cells, x_side, y_side = self.stretches[t]
-            holders = []
-            for side in (x_side, y_side):
-                if side.area < 1e-3:
-                    break
-                held = [overlap(c, side).area if c.intersects(side) else 0 for c in clips]
-                best = int(np.argmax(held))
-                if held[best] < 0.9 * side.area:
-                    break
-                holders.append(best)
-            if len(holders) < 2 or holders[0] == holders[1]:
-                continue
-            for mine, other, cell in ((*holders, cells[0]), (*holders[::-1], cells[1])):
-                taken = overlap(drawn[other], cell)
-                if not taken.is_empty:
-                    drawn[other] = minus(drawn[other], taken)
-                    drawn[mine] = union([drawn[mine], taken])
-        return drawn
-
-
 class Shore:
     """Natural Earth's shoreline as the only one.
 
@@ -270,8 +208,7 @@ class Shore:
     for all of them, and land left between a shape and that line joins it.
     """
 
-    def __init__(self, land, lakes, covered, today):
-        self.today = today
+    def __init__(self, land, lakes, covered):
         self.sea = areal(union_all([p.buffer(OFFSHORE, 2).simplify(OFFSHORE / 2) for p in polys(land)]).intersection(box(-180, -60, 180, 84)))
         self.pieces = tiled(self.sea)
         self.tree = STRtree(self.pieces)
@@ -281,8 +218,7 @@ class Shore:
         self.tiles = {}
         for x in range(-180, 180, TILE):
             for y in range(-60, 85, TILE):
-                # Wide enough to judge a stretch of border that only just reaches in.
-                wide = box(x - 1, y - 1, x + TILE + 1, y + TILE + 1)
+                wide = box(x - 0.5, y - 0.5, x + TILE + 0.5, y + TILE + 0.5)
                 near = [coast.geometries[i] for i in coast.query(wide, predicate='intersects')]
                 wet = [lakes[i] for i in lake_tree.query(wide, predicate='intersects')]
                 here = [self.pieces[i] for i in self.tree.query(wide, predicate='intersects')]
@@ -295,11 +231,12 @@ class Shore:
         return snapped(areal(union([overlap(g, self.pieces[i]) for i in self.tree.query(g, predicate='intersects')])))
 
     def leftovers(self, tile, ids, clips):
-        """For one tile and the shapes in it, the land each should gain and give
-        up: thin gaps left along shores and between neighbours, then the borders
-        that today's line replaces."""
+        """For one tile and the shapes in it, the land each should gain:
+        thin gaps left along shores and between neighbours."""
         wide, ground, edge, own = self.tiles[tile]
         gap = minus(ground, union(clips))
+        if gap.is_empty:
+            return {}
         r = THIN / 2
         broad = gap.buffer(-r, join_style='mitre')
         thin = minus(gap, broad.buffer(r * 1.02, join_style='mitre')) if not broad.is_empty else gap
@@ -319,19 +256,8 @@ class Shore:
                 continue
             for n, part in divided(p, clips, close):
                 gains.setdefault(n, []).extend(polys(part))
-        filled = [union([c, *(q.buffer(2e-5, join_style='mitre') for q in gains[n])]) if n in gains else c for n, c in enumerate(clips)]
-        drawn = self.today.redraw(own, filled)
-        # What fills a gap is kept apart from what changes hands at a border:
-        # only the first may overlap, or neighbours stop sharing their edge.
-        changes = {}
-        for n, (clip, before, after) in enumerate(zip(clips, filled, drawn)):
-            fills = [q for g in gains.get(n, ()) for q in polys(overlap(g, own))]
-            more, less = [], []
-            if after is not before:
-                more, less = ([q for q in polys(overlap(minus(x, y), own)) if q.area > 1e-7] for x, y in ((after, before), (before, after)))
-            if fills or more or less:
-                changes[ids[n]] = (fills, more, less)
-        return changes
+        kept = {ids[n]: [q for g in gs for q in polys(overlap(g, own))] for n, gs in gains.items()}
+        return {i: ps for i, ps in kept.items() if ps}
 
     def clips(self, g):
         """A shape's part in each tile it reaches."""
@@ -635,12 +561,12 @@ def main():
         resolved = {key: resolved[key] for key in used}
         if stage:
             stage.write_bytes(pickle.dumps((resolved, by_year)))
+    for held in (rows, leftover, derived):
+        held.clear()
+    gc.collect()
 
     lakes = [areal(shape(f['geometry'])) for f in json.loads(Path(args.lakes).read_text())['features']]
-    countries = [areal(shape(f['geometry'])) for f in json.loads(Path(args.land).read_text())['features']]
-    today = Today(countries, land)
-    print(len(today.stretches), "stretches of today's borders", flush=True)
-    shore = Shore(land, lakes, parts, today)
+    shore = Shore(land, lakes, parts)
     former = [shape({'type': 'Polygon', 'coordinates': [v['ring']]}) for n, v in territories['former_lakes'].items() if n != 'about']
     fill_lakes(resolved, by_year, lakes, former, shore)
     keys = sorted(resolved, key=repr)
@@ -673,15 +599,9 @@ def main():
     def finish(recipe):
         k, along = recipe
         g = whole[number[k]]
-        fills, more, less = ([p for s in along for p in stretches[s][number[k]][i]] for i in range(3))
-        if not (fills or more or less):
-            return g
+        extra = [p for s in along for p in stretches[s][number[k]]]
         # The hair's breadth closes seams between a shape and its gains.
-        if fills:
-            g = union([g, *(p.buffer(2e-4, join_style='mitre') for p in fills)])
-        if less:
-            g = minus(g, union(less))
-        return snapped(areal(union([g, *more]) if more else g))
+        return snapped(areal(union([g, *(p.buffer(2e-4, join_style='mitre') for p in extra)]))) if extra else g
 
     finished = spread(finish, list(recipes))
     shapes, shape_ids, outline_of_recipe = [], {}, {}
@@ -745,6 +665,7 @@ def main():
         slices[run]['eyr'] = year
         return run
 
+    # Drawn over their neighbours in Natural Earth's own outline.
     micro_shape = {}
     for name, code, since, key, label in rules['microstates']:
         g = areal(shape(next(f for f in micro['features'] if f['properties']['code'] == code)['geometry']))
@@ -798,6 +719,8 @@ def main():
     land_tree = STRtree(pieces)
     land_tree.query(shapes[0])
 
+    exact = set(micro_shape.values())
+
     def packed(item):
         n, g = item
         edge = union_all(lines(g.boundary))
@@ -809,7 +732,7 @@ def main():
         ends = np.array([c for l in border for c in (l.coords[0], l.coords[-1])])
         tree = STRtree(shapely.points(ends)) if len(ends) else None
         rings = [[noded(r, ends, tree) if tree else list(r.coords) for r in (p.exterior, *p.interiors)] for p in polys(g)]
-        return {'shape': n, 'geometry': {'type': 'MultiPolygon', 'coordinates': rings}, 'border': [list(l.coords) for l in border]}
+        return {'shape': n, **({'exact': True} if n in exact else {}), 'geometry': {'type': 'MultiPolygon', 'coordinates': rings}, 'border': [list(l.coords) for l in border]}
 
     meta = {'start_year': START, 'end_year': END, 'source_end': SOURCE_END, 'source_sha256': digest,
             'owners': {ruler: [slug(n) for n in names if slug(n) in entities] for ruler, names in rules['owners'].items()},

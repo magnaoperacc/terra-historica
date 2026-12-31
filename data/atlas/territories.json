@@ -123,6 +123,9 @@
   "splits": {
     "about": "Possessions the source draws inside the home country. `carve` moves parts centred in a box to a named polity; anything else outside `home` goes to `into`. The Nazi Germany rule is a source error, not a possession: it takes Dutch land off Germany, and the matching entry in corrections.json then draws the Netherlands. Boxes are [west, south, east, north].",
     "rules": [
+      { "about": "The Mississippi settlements. The source keeps them French, but Spain held Louisiana from the treaties of 1762 and 1763 until the handover of 1803, San Ildefonso notwithstanding.", "rows": "^(New France|French Louisiana|French First Republic)$", "from": 1763, "to": 1802, "carve": [[[-100, 28, -87, 50], "Spanish Empire"]] },
+      { "about": "A scrap of Louisiana the source still draws as French after the purchase.", "rows": "^(French Louisiana|French First Republic|Bourbon Kingdom of France)$", "from": 1803, "to": 1835, "carve": [[[-100, 28, -87, 50], "United States of America"]] },
+      { "about": "A stray French mark in Oregon.", "rows": "^Second French Empire$", "from": 1863, "to": 1863, "carve": [[[-125, 40, -115, 49], "United States of America"]] },
       { "rows": "^Kingdom of Great Britain$", "home": [[-11, 49, 3, 62]], "into": "British Colonial Empire" },
       { "rows": "^(French (First|Second|Third|Fourth|Fifth) Republic|Bourbon Kingdom of France|Second French Empire|Vichy France)$", "to": 1870, "home": [[-12, 38, 45, 72], [28, 24, 38, 34]], "into": "French overseas territories" },
       { "rows": "^(French (Third|Fourth|Fifth) Republic|Vichy France)$", "from": 1871, "home": [[-12, 38, 20, 60]], "into": "French overseas territories" },
