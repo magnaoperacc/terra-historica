@@ -31,7 +31,8 @@ const wet = (year, lng, lat) => {
 };
 for (const [place, lng, lat, wetYears, dryYears] of [
   ['the Salton Sea', -115.85, 33.33, [1500, 1732, 1905, 2026], [400, 1400, 1800, 1904]],
-  ['the eastern Aral Sea', 60.2, 45, [100, 1000, 1600, 1960, 2004], [1400, 2010, 2026]],
+  ['the eastern Aral Sea', 60.2, 45, [100, 1000, 1400, 1600, 1960, 2004], [2010, 2026]],
+  ['Kerderi, a medieval settlement on the bed of the Aral Sea', 60.58, 45.69, [1000, 1299, 1574, 1960], [1300, 1400, 1573, 2026]],
   ['the western Aral Sea', 58.4, 45.2, [100, 1400, 1960, 2026], []],
   ['the north shore of the Caspian', 49.5, 46.8, [1300, 1700], [1000, 2020]],
   ['the Noordoostpolder', 5.75, 52.72, [1300, 1900, 1941], [400, 1942, 2026]],
@@ -55,8 +56,13 @@ for (const [place, lng, lat, wetYears, dryYears] of [
 const phases = prefix => rules.shapes.filter(s => s.name === prefix).flatMap(s => s.periods);
 for (let year = 0; year < 2007; year++) {
   const count = phases('Aral Sea').filter(([a, b]) => year >= a && year <= b).length;
-  assert.equal(count, year >= 1300 && year <= 1573 ? 0 : 1, `the Aral Sea has one outline in ${year}`);
+  assert.equal(count, 1, `the Aral Sea has one outline in ${year}`);
 }
+
+// The medieval low is its own outline, not a copy of what is left today.
+const aralIn = year => waters.lakesIn(lakes, year).features.filter(f => /Aral Sea/.test(f.properties.name)).map(f => f.properties.name).sort();
+assert.deepEqual(aralIn(1400), ['Aral Sea', 'North Aral Sea']);
+assert.deepEqual(aralIn(2026), ['North Aral Sea', 'South Aral Sea']);
 
 // --- the Yellow River -------------------------------------------------------
 const reaches = (year, lng, lat) => waters.riversIn(rivers, year).features.some(f => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates).flat().some(([x, y]) => Math.hypot(x - lng, y - lat) < 0.05));
