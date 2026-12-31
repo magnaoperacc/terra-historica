@@ -23,6 +23,7 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 - Territories on the globe have sharp edges however far you zoom in.
 - The patches of French land left along the Mississippi after 1762 are Spain’s, and from 1803 the United States’.
 - Merging territories into their owner no longer leaves scraps of border behind, such as the line through Ohio in 1801.
+- From 1300 to 1573 the Aral Sea is drawn at its medieval low, about 30 m above the sea, instead of with today’s outline of the South Aral Sea.
 - Thin gaps between neighbouring states, such as along the United States and Mexican line in the 1830s, are filled.
 - The globe no longer shows a pale fringe where two states meet.
 - Crimea is shown as part of Ukraine in 2024 through 2026. The source for historical borders gives it to Russia in its last year. The Kerch cape and the eastern Syvash shore, which the source also misses, are Ukraine's from 1991.
