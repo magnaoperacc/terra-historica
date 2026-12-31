@@ -112,6 +112,11 @@ for (const year of [1789, 1795, 1801, 1812, 1821]) {
 assert.match(holder(1801, -96.73, 48.69), /Spanish/, 'Pembina, in Spanish land');
 for (const year of [1806, 1821, 1822]) assert.match(holder(year, -96.73, 48.69), /^United States/, `Pembina in ${year}`);
 assert.match(holder(1806, -93.2, 46.32), /^United States/, 'a post in Minnesota');
+// The source leaves British posts as islands in American land, at Miami's town and Fort Miami.
+for (let year = 1783; year <= 1795; year++) {
+  assert.match(holder(year, -85.28, 41.1), /^United States/, `Miami's town in ${year}`);
+  if (year >= 1794) assert.match(holder(year, -83.5, 41.49), /^United States/, `Fort Miami in ${year}`);
+}
 // Outlines that overlap by a sliver still join into closed rings.
 {
   const arcs = [[[0, 0], [2, 0]], [[2, 0], [2, 2], [0, 2], [0, 0]], [[2, 0], [1, 1], [0, 0]], [[0, 0], [0, -2], [2, 0]]];

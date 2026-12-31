@@ -6,6 +6,7 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ### Fixed
 
+- **No more British specks in American land.** The posts at Miami's town (Fort Wayne, Indiana) from 1783 to 1795 and Fort Miami (near Toledo, Ohio) from 1794 to 1795 are part of the United States.
 - **Neighbors no longer share a color.** Colored by polity or by shaded empires, no two states or territories that border each other look the same, in any year. A country keeps one color through time. Some countries and empires have new colors, and neighboring territories of one owner take different shades of its color.
 
 ## December 30, 2026
