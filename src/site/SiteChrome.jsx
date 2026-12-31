@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useState } from 'react';
 import { BrandLockup, ParentBrand } from './Brand.jsx';
 import { ThemeSwitch } from '../ui.jsx';
 import { navigate } from '../router.js';
+import { APP_NAME, PAGE_META } from './seo.js';
 
 const NAV = [
   { path: '/', label: 'Home' },
@@ -108,8 +109,9 @@ export function SiteFooter() {
 /** Header, page, footer — the shell every public page shares. */
 export function SitePage({ path, title, lead, children, wide = false }) {
   useEffect(() => {
-    document.title = title ? `${title} · Terra Historica` : 'Terra Historica';
-  }, [title]);
+    document.title = PAGE_META[path].title;
+    return () => { document.title = APP_NAME; }; // For the workspace, which sets no title of its own.
+  }, [path]);
 
   return (
     <div className="site">

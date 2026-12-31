@@ -2,15 +2,11 @@ import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import App from './App.jsx';
 import { getFeatureFlags } from './features.js';
 import { leaveView, switchDestination } from './store.js';
-import Home from './site/Home.jsx';
-import About from './site/About.jsx';
-import Support from './site/Support.jsx';
+import { PAGES } from './site/pages.js';
 import { usePath } from './router.js';
 import { usePageKind, useThemeSync } from './theme.js';
 
 const AdminPage = lazy(() => import('./admin/AdminPage.jsx'));
-
-const PAGES = { '/': Home, '/about': About, '/support': Support };
 
 /**
  * The atlas with the report form. Whether it is open is settled on arrival, so that

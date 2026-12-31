@@ -11,7 +11,7 @@ const ORIGIN = 'https://maps.test', TEAM = 'https://team.test', AUD = 'this-app'
 const { publicKey, privateKey } = await generateKeyPair('RS256');
 const keys = createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), alg: 'RS256', kid: 'a' }] });
 const token = (claims = {}, key = privateKey) => new SignJWT({}).setProtectedHeader({ alg: 'RS256', kid: 'a' }).setIssuer(claims.issuer || TEAM).setAudience(claims.audience || AUD).setExpirationTime(claims.expires || '1h').sign(key);
-const env = { REPORTS: await reportsBinding(), ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: AUD, ASSETS: { fetch: async () => new Response('<html>', { headers: { 'content-type': 'text/html' } }) } };
+const env = { REPORTS: await reportsBinding(), ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: AUD, ASSETS: { fetch: async (asked) => new Response(new URL(asked.url).pathname, { headers: { 'content-type': 'text/html' } }) } };
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 const report = { polity: { id: 'o', name: 'Ottoman Empire' }, year: 1400, from: 1390, to: 1402, problem: 'Too far east', source: 'Atlas', contributor: { email: 'ana@example.org' } };
@@ -31,7 +31,7 @@ const flags = async () => (await worker.fetch(new Request(`${ORIGIN}/api/feature
   const other = await generateKeyPair('RS256');
   for (const bad of ['nonsense', await token({ audience: 'another-app' }), await token({ issuer: 'https://evil.test' }), await token({ expires: '-1h' }), await token({}, other.privateKey)]) assert.equal((await own('/api/reports', {}, bad)).status, 403);
   for (const missing of ['ACCESS_AUD', 'ACCESS_TEAM_DOMAIN']) assert.equal((await admin(new Request(`${ORIGIN}/admin`, { headers: { 'cf-access-jwt-assertion': await token() } }), { ...env, [missing]: undefined }, keys)).status, 403, `closed without ${missing}`);
-  const page = await own(''); assert.equal(page.status, 200); assert.equal(page.headers.get('cache-control'), 'no-store');
+  const page = await own(''); assert.equal(page.status, 200); assert.equal(await page.text(), '/app', 'the app, not the home page written for search engines'); assert.equal(page.headers.get('cache-control'), 'no-store');
   assert.equal((await own('/api/flags', { method: 'POST', body: '{"contribute":true}', headers: { origin: 'https://evil.test' } })).status, 403, 'another site cannot flip a switch');
   console.log('PASS only the owner gets in');
 }

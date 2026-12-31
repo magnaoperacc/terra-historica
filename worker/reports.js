@@ -93,7 +93,7 @@ export async function admin(request, env, keys) {
   const write = !['GET', 'HEAD'].includes(request.method);
   if (path === undefined) {
     if (write) return json({ error: 'Method not allowed' }, 405);
-    const page = await env.ASSETS.fetch(new Request(`${origin}/`)), response = new Response(page.body, page);
+    const page = await env.ASSETS.fetch(new Request(`${origin}/app`)), response = new Response(page.body, page);
     response.headers.set('Cache-Control', 'no-store');
     return response;
   }
