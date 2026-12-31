@@ -22,6 +22,7 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 - Older borders that follow no line of today’s are smoothed.
 - Territories on the globe have sharp edges however far you zoom in.
 - The patches of French land left along the Mississippi after 1762 are Spain’s, and from 1803 the United States’.
+- British trading posts in North America from 1788 to 1821 are part of the land around them, not small circles with a border of their own.
 - Merging territories into their owner no longer leaves scraps of border behind, such as the line through Ohio in 1801.
 - From 1300 to 1573 the Aral Sea is drawn at its medieval low, about 30 m above the sea, instead of with today’s outline of the South Aral Sea.
 - Thin gaps between neighbouring states, such as along the United States and Mexican line in the 1830s, are filled.

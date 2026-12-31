@@ -22,6 +22,7 @@ Changes made here:
 - Thin gaps the source leaves between neighbours, up to about 35 km across, are divided among them.
 - Where a border follows one of today's to within about 20 km, today's Natural Earth line replaces it. That covers borders between countries and, where they are not as small as districts, between the states or provinces of one. A real historical difference smaller than that is lost.
 - All other borders are smoothed. Lines the source draws less than about 1.5 km apart in different years are drawn as one.
+- Fur-trade posts in North America from 1788 to 1821, which the source files with British India, are given to British North America. Those on Spanish or American soil go to Spain or the United States.
 - Patches the source leaves France along the Mississippi after 1762 are given to Spain, and from 1803 to the United States.
 - Overseas possessions, and United States land before statehood, are separated from the home country and linked to it.
 - Present-day shorelines, of the sea and of lakes, are Natural Earth's. The source's own coastline is not used, and land it leaves along a shore joins the neighbouring territory. Outlines are simplified, and islets and gaps under about 10 km² are dropped.
