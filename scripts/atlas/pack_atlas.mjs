@@ -8,6 +8,8 @@
  *     Simplify, quantize, and write public/data/atlas/.
  *   node scripts/atlas/pack_atlas.mjs waters <workdir>/waters.json
  *     Date the lakes and pack the old shorelines from build_waters.py.
+ *   node scripts/atlas/pack_atlas.mjs colors
+ *     Color the packed atlas so that no neighbors match.
  *   node scripts/atlas/pack_atlas.mjs preview
  *     Cut the landing page's years out of the packed atlas.
  */
@@ -15,6 +17,7 @@ import { createReadStream, readFileSync, writeFileSync, mkdirSync } from 'node:f
 import { createInterface } from 'node:readline';
 import { packOutlines, readOutlines } from '../../src/atlas/outlines.js';
 import { straighten } from './straighten.mjs';
+import { colorAtlas } from './color_atlas.mjs';
 import { inlandLines } from '../../src/atlas/frames.js';
 import { resolve } from 'node:path';
 import { geoArea } from 'd3-geo';
@@ -129,6 +132,7 @@ if (command === 'inputs') {
   mkdirSync(OUT, { recursive: true });
   const topo = finish({ ...raw, inland }, Number(process.env.ATLAS_MIN_WEIGHT || 1e-6), 1e6);
   write('world_topology.json', topo);
+  meta.colors = colorAtlas(topo, meta);
   write('atlas_metadata.json', meta);
 
   writePreview(topo, meta);
@@ -155,9 +159,14 @@ if (command === 'inputs') {
     rivers: collect(rules.rivers.map(({ name, periods, line }) => item({ type: 'LineString', coordinates: line }, undefined, { name, periods })))
   }, 3e5);
   write('waters.json', { ...topo, lakes, today: rules.today.map(({ name, name_alt, periods }) => ({ name, name_alt, periods })) });
+} else if (command === 'colors') {
+  const topo = read(resolve(OUT, 'world_topology.json')), meta = read(resolve(OUT, 'atlas_metadata.json'));
+  meta.colors = colorAtlas(topo, meta);
+  write('atlas_metadata.json', meta);
+  writePreview(topo, meta);
 } else if (command === 'preview') {
   writePreview(read(resolve(OUT, 'world_topology.json')), read(resolve(OUT, 'atlas_metadata.json')));
 } else {
-  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <refined.json> | waters <waters.json> | preview');
+  console.error('Usage: pack_atlas.mjs inputs <workdir> | pack <refined.json> | waters <waters.json> | colors | preview');
   process.exit(1);
 }
