@@ -35,7 +35,7 @@ export async function loadWorldBank() {
 /** Refresh only a published, validated package; never mutate a scene implicitly. */
 export async function refreshWorldBank(current, signal) {
   if (isStandalone) throw new Error('Offline edition uses its bundled dated snapshot.');
-  const response = await fetch(DATA_FILES['world-bank-wdi'], { cache: 'no-store', signal });
+  const response = await fetch(`/${DATA_FILES['world-bank-wdi']}`, { cache: 'no-store', signal });
   if (!response.ok) throw new Error(`Snapshot update failed: HTTP ${response.status}. Your current data is still available.`);
   const next = validateWBSnapshot(await response.json());
   if (!sameCrosswalk(next.crosswalk, current.crosswalk)) throw new Error('The update changes geography or country identities; install a matching application release.');

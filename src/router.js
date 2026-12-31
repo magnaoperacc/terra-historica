@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { isStandalone } from './exportedMap.js';
 
 // ---------------------------------------------------------------------------
-// A four-route path router, small enough not to warrant a dependency.
+// A small path router, small enough not to warrant a dependency.
 //
 // Paths rather than hashes: the hash already carries share links (#m=...),
 // and a router competing for it would break every existing link. The offline
@@ -14,7 +14,10 @@ export const ROUTES = {
   '/': 'home',
   '/app': 'workspace',
   '/about': 'about',
-  '/support': 'support'
+  '/support': 'support',
+  '/contribute': 'contribute',
+  '/admin': 'admin',
+  '/admin/contribute': 'contribute'
 };
 
 /**

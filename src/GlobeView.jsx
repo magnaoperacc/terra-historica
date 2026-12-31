@@ -379,6 +379,21 @@ function GlobeView({ regions, frame = null, land = null, landRegions = regions, 
           return screen ? [screen.x, screen.y] : null;
         },
 
+        /** A function from a point of the view, as it is now, to `[lng, lat]`, or null beside the globe. It keeps its answer when the globe turns. */
+        unprojector() {
+          const camera = globe.camera().clone(), ray = new Raycaster(), at = new Vector3(), width = el.clientWidth, height = el.clientHeight;
+          const group = attachGroup();
+          group.updateWorldMatrix(true, false);
+          const toLocal = group.matrixWorld.clone().invert(), land = new Sphere(new Vector3().setFromMatrixPosition(group.matrixWorld), sphere.radius);
+          camera.updateMatrixWorld();
+          return (x, y) => {
+            ray.setFromCamera(new Vector2(x / width * 2 - 1, 1 - y / height * 2), camera);
+            if (!ray.ray.intersectSphere(land, at)) return null;
+            const { lat, lng } = globe.toGeoCoords(at.clone().applyMatrix4(toLocal));
+            return [lng, lat];
+          };
+        },
+
         /** The view's own CSS size, so overlays and exports share a scale. */
         size() {
           return { width: el.clientWidth, height: el.clientHeight };

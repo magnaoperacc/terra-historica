@@ -18,13 +18,14 @@ export async function refreshFeatureFlags() {
   } catch { /* Offline/static builds keep their existing defaults or last known values. */ }
   return flags;
 }
+export const getFeatureFlags = () => flags;
 const subscribe = listener => { listeners.add(listener); return () => listeners.delete(listener); };
 export function useFeatureFlags() {
   const value = useSyncExternalStore(subscribe, () => flags, () => DEFAULT_FEATURE_FLAGS);
   useEffect(() => {
     refreshFeatureFlags();
     if (isStandalone) return;
-    const timer = setInterval(refreshFeatureFlags, 15000);
+    const timer = setInterval(() => { if (!document.hidden) refreshFeatureFlags(); }, 60000);
     window.addEventListener('focus', refreshFeatureFlags);
     return () => { clearInterval(timer); window.removeEventListener('focus', refreshFeatureFlags); };
   }, []);

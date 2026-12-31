@@ -97,7 +97,7 @@ export function adminMiddleware({ store = adminStore, password = process.env.ADM
       if (path === '/api/admin/flags') {
         if (req.method === 'GET') return json(200, (await store.read()).flags);
         const flags = await body(req);
-        if (!object(flags) || Object.entries(flags).some(([key, value]) => !Object.hasOwn(FEATURE_FLAGS, key) || typeof value !== 'boolean')) throw fail(400, 'Use boolean values for timeline and export_to_url.');
+        if (!object(flags) || Object.entries(flags).some(([key, value]) => !Object.hasOwn(FEATURE_FLAGS, key) || typeof value !== 'boolean')) throw fail(400, `Use boolean values for ${Object.keys(FEATURE_FLAGS).join(', ')}.`);
         return json(200, await store.setFlags(flags));
       }
       if (path === '/api/admin/stage') {

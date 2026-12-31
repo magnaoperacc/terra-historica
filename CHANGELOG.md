@@ -6,6 +6,7 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ### Added
 
+- **Report a border.** Contribute opens the atlas with a form beside it. Capture the map, circle the border that is wrong, say what it should be, and add a better map or its source. Send the report, or download it as a Word document. It is off until it is opened to the public.
 - Each public page has its own title, description and address for search results and shared links, and its text can be read before the app loads. There is a sitemap and a robots.txt.
 
 ### Fixed

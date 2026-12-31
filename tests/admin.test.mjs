@@ -67,7 +67,7 @@ test('flags persist, validate types and expose server evaluation', async t => {
   assert.equal(await store.getFeatureFlag('missing'), false);
   assert.equal((await request('/api/admin/flags', { timeline: false, export_to_url: false })).status, 200);
   assert.equal(await new AdminStore(directory).getFeatureFlag('timeline'), false);
-  assert.deepEqual(await (await request('/api/admin/flags')).json(), { timeline: false, export_to_url: false });
+  assert.deepEqual(await (await request('/api/admin/flags')).json(), { timeline: false, export_to_url: false, contribute: false });
   for (const flags of [{ timeline: 'true' }, { '../bad': true }, JSON.parse('{"__proto__":true}'), null, []]) assert.equal((await request('/api/admin/flags', flags)).status, 400);
   await Promise.all([request('/api/admin/flags', { timeline: true }), request('/api/admin/flags', { export_to_url: true })]);
   assert.equal(await store.getFeatureFlag('timeline'), true); assert.equal(await store.getFeatureFlag('export_to_url'), true);
@@ -114,20 +114,20 @@ test('large uploads accept the exact size limit and reject excess bytes', async 
 
 test('public flags expose only supported defaults and reflect authenticated changes', async t => {
   const { request, login } = await fixture(t);
-  assert.deepEqual(await (await request('/api/features')).json(), { timeline: true, export_to_url: true });
+  assert.deepEqual(await (await request('/api/features')).json(), { timeline: true, export_to_url: true, contribute: false });
   assert.equal((await request('/api/features', { timeline: false })).status, 405);
   await login();
   assert.equal((await request('/api/admin/flags', { unknown: true })).status, 400);
   await request('/api/admin/flags', { timeline: false, export_to_url: false });
-  assert.deepEqual(await (await request('/api/features')).json(), { timeline: false, export_to_url: false });
+  assert.deepEqual(await (await request('/api/features')).json(), { timeline: false, export_to_url: false, contribute: false });
 });
 
 
 test('a store saved with the removed History flag still loads and accepts changes', async t => {
   const { request, login, directory } = await fixture(t); await login();
   await writeFile(join(directory, 'state.json'), JSON.stringify({ flags: { timeline: false, retired_flag: true, export_to_url: true }, staged: [], active: {}, pushes: [] }));
-  assert.deepEqual(await (await request('/api/features')).json(), { timeline: false, export_to_url: true });
+  assert.deepEqual(await (await request('/api/features')).json(), { timeline: false, export_to_url: true, contribute: false });
   assert.equal((await request('/api/admin/flags', { timeline: true })).status, 200);
-  assert.deepEqual(await (await request('/api/admin/flags')).json(), { timeline: true, export_to_url: true });
+  assert.deepEqual(await (await request('/api/admin/flags')).json(), { timeline: true, export_to_url: true, contribute: false });
   assert.equal((await request('/api/retired/jobs')).status, 404);
 });

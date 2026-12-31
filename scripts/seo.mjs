@@ -97,6 +97,7 @@ export function seoPlugin() {
         else emit(`${path.slice(1)}.html`, page);
       }
       emit('app.html', appPage(html));
+      emit('contribute.html', appPage(html)); // Without a file of its own it would answer 404.
       // Served, with a 404 status, for any address that is not a file. The app opens there as it always has.
       emit('404.html', appPage(html));
       emit('sitemap.xml', sitemapXml());

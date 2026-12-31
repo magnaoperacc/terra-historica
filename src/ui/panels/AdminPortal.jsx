@@ -56,7 +56,7 @@ export default function AdminPortal() {
     <nav className="admin-portal-tabs" aria-label="Admin sections">
       {[['flags', 'Feature flags'], ['releases', 'Application configuration releases']].map(([id, label]) => <button className={`btn ${section === id ? 'primary' : ''}`} aria-pressed={section === id} key={id} onClick={() => setSection(id)}>{label}</button>)}
     </nav><p role="status" aria-live="polite">{message}</p>
-    {section === 'flags' && <div className="admin-flag-list"><h2>Feature flags</h2><p>Changes apply immediately here and within 15 seconds in other open tabs.</p>
+    {section === 'flags' && <div className="admin-flag-list"><h2>Feature flags</h2><p>Changes apply immediately here and within a minute in other open tabs.</p>
       {Object.entries(FEATURE_FLAGS).map(([name, definition]) => <label className="admin-flag" key={name}>
         <span><strong>{definition.label}</strong><small>{definition.description}</small></span>
         <input type="checkbox" aria-label={definition.label} checked={flags[name] === true} disabled={busy} onChange={event => {
