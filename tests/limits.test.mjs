@@ -79,7 +79,9 @@ const at = (days) => { Date.now = () => realNow() + days * DAY; };
   const lines = securityHeaders('').split('\n'); assert(lines.every((line) => line.length < 2000));
   const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
   assert.equal(config.workers_dev, false); assert(config.limits.cpu_ms <= 5000);
-  assert.deepEqual(config.migrations.flatMap((entry) => entry.new_sqlite_classes), ['SaveBudget']);
+  assert.deepEqual(config.migrations.flatMap((entry) => entry.new_sqlite_classes), ['SaveBudget', 'ReportStore']);
   assert.equal(new Set(config.ratelimits.map((entry) => entry.namespace_id)).size, config.ratelimits.length);
+  for (const path of ['/admin', '/admin/*', '/api/reports', '/api/features']) assert(config.assets.run_worker_first.includes(path), `${path} must reach the Worker`);
+  assert(config.vars.ACCESS_AUD && config.vars.ACCESS_TEAM_DOMAIN.startsWith('https://'));
   console.log('PASS the headers and hosting settings are in place');
 }

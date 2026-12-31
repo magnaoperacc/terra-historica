@@ -47,12 +47,11 @@ function YearInput({ year }) {
   </div>;
 }
 
-export function AtlasPanel({ frame, locked }) {
-  const { atlasView: view, atlasYear } = useStore(s => s);
+/** How the atlas is colored and labeled. */
+export function AtlasControls() {
+  const { atlasView: view } = useStore(s => s);
   const lens = ATLAS_LENSES.find(l => l.id === view.lens);
-  return <>
-    {!locked && <div className="panel-section"><YearInput year={atlasYear} /></div>}
-    <div className="panel-section atlas-controls">
+  return <div className="panel-section atlas-controls">
       <SearchSelect label="Color by" value={lens.id} onChange={value => updateView({ lens: value, filter: null })}
         options={ATLAS_LENSES.map(l => ({ value: l.id, label: l.label }))} />
       {['distinct', 'empire_colonies'].includes(lens.id) && <button className="btn" onClick={() => updateView({ seed: view.seed % 9999 + 1 })}>Shuffle colors</button>}
@@ -61,7 +60,14 @@ export function AtlasPanel({ frame, locked }) {
         options={TERRITORY_MODES.map(m => ({ value: m.id, label: m.id === 'lighter' && !['distinct', 'empire', 'empire_colonies'].includes(lens.id) ? 'Marked with stripes' : m.label }))} />}
       <label className="check"><input type="checkbox" checked={view.shifts} onChange={e => updateView({ shifts: e.target.checked })} /> Highlight borders that changed this year</label>
       <label className="check"><input type="checkbox" checked={view.labels} onChange={e => updateView({ labels: e.target.checked })} /> Show names</label>
-    </div>
+    </div>;
+}
+
+export function AtlasPanel({ frame, locked }) {
+  const { atlasYear } = useStore(s => s);
+  return <>
+    {!locked && <div className="panel-section"><YearInput year={atlasYear} /></div>}
+    <AtlasControls />
     {frame && <div className="panel-section">
       <h3>{formatAtlasYear(frame.year)} · {frame.era}</h3>
       <p className="small">{frame.coverage.summary}</p>

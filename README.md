@@ -57,7 +57,7 @@ The first deployment creates the subdomain with its DNS record and certificate, 
 - A shared timeline is interactive by default — the dock opens on arrival and the recipient can play, scrub, set the frame rate, and toggle the value labels — or the sharer can withhold the controls and hand over one year. A view-only link always locks the data, the measure shown, its color scale, the projection, the map colors, and the layers.
 - Interactive map export: one view-only HTML file holding the current map, its data, and the geography it needs, which opens anywhere without a connection on the view it was left on. Its viewer can also change the projection, layers, and measure, which a view-only link locks.
 - History maps through the Terra Suite MCP, so Claude and other AI assistants can map any year from 0 AD to 2026, look up states, change maps and export files. No account is needed. The server is in [Terra Cognita](https://github.com/magnaoperacc/terra-cognita), at `https://terracognita.magnaopera.cc/mcp`, and `/mcp` here passes requests on to it. Setup and the tool reference are at [`/docs/mcp`](https://terracognita.magnaopera.cc/docs/mcp) there.
-- Hosted pages: `/`, `/app`, `/about`, and `/support`, plus the password-protected `/admin`. The workspace links to `/support`. The hash is reserved for share links.
+- Hosted pages: `/`, `/app`, `/about`, and `/support`, plus `/contribute` while its feature flag is on, and `/admin`, which needs a sign-in. The workspace links to `/support`. The hash is reserved for share links.
 
 ## Code map
 
@@ -72,6 +72,7 @@ The first deployment creates the subdomain with its DNS record and certificate, 
 | Theme and page kind | `src/theme.js`, the bootstrap in `index.html` |
 | Brand lockup | `src/site/Brand.jsx`, `src/site/HeroGlobe.jsx`, `src/site/hero.js` |
 | Sharing and export | `src/share.js`, `src/savedMap.js`, `src/exporter.js`, `src/htmlExport.js`, `src/exportedMap.js` |
+| Border reports and hosted admin | `src/contribute/`, `src/admin/`, `worker/reports.js`, `worker/reportStore.js`, `worker/access.js` |
 | Geography | `src/geo.js`, `public/data/`, `scripts/prepare-geography.mjs` |
 | Admin and feature flags | `server/`, `src/features.js`, `src/featureFlagDefinitions.js` |
 | History maps for the Terra Suite MCP, and saved maps | `worker/` (`worker/history.js` builds them), `scripts/mcp-data.mjs`, `wrangler.jsonc`, `src/savedMap.js` |
@@ -145,6 +146,7 @@ Saving a map and the MCP server need no account, and Cloudflare bills for use wi
 | CPU time | 3 seconds per request | `wrangler.jsonc` |
 | Maps saved each day | 100 maps or 40 MB per address, 3,000 maps or 250 MB for everyone, with a separate allowance of that size for Claude | `worker/budget.js` |
 | Everything saved | 10 GB, about $5 a month | `worker/budget.js` |
+| Border reports | 10 per address and 100 in all each day, 12 MB of files in each, 2 GB in all | `worker/reportStore.js`, `src/contribute/report.js` |
 
 - The per-minute limits are approximate and count separately in each Cloudflare location. `SaveBudget`, a Durable Object, is the one exact count. Without its `BUDGET` binding, saving is off.
 - When a daily or total limit is reached, nobody can save until it frees up, but saved maps still open. The Worker logs `Save refused` with the reason. To allow more, raise the number in `worker/budget.js`.
@@ -152,7 +154,7 @@ Saving a map and the MCP server need no account, and Cloudflare bills for use wi
 - These limits do not replace a spending limit on the Cloudflare account, which covers all Workers.
 - `workers_dev` is off because the firewall rule covers only the custom domain.
 - `npm run build` writes `dist/_headers` with the content security policy (`scripts/security-headers.mjs`). A new outside script, font or API has to be added there.
-- `SaveBudget` was added by a migration. Cloudflare cannot roll back to a version from before it; revert the code and deploy again instead.
+- `SaveBudget` and `ReportStore` were added by migrations. Cloudflare cannot roll back to a version from before them; revert the code and deploy again instead.
 
 ## Area of focus
 
@@ -221,4 +223,4 @@ The intentional exception is `src/palette.js`. WebGL materials, SVG attributes, 
 
 ## Password-protected admin portal
 
-The `/admin` portal provides server-managed feature flags and staged content releases. See [Admin setup and API](docs/ADMIN.md) for `.env` setup, HTTPS deployment, storage, and backend helpers. Run `npm run test:admin` for the focused integration suite.
+On the hosted site, `/admin` shows border reports and feature flags behind Cloudflare Access. The self-hosted Node server has a separate, password-protected `/admin` with feature flags and staged content releases. See [Admin setup and API](docs/ADMIN.md) for `.env` setup, HTTPS deployment, storage, and backend helpers. Run `npm run test:admin` for the focused integration suite.

@@ -1,5 +1,21 @@
 # Admin portal
 
+There are two, because the site can run in two ways. They share the list of flags in `src/featureFlagDefinitions.js` and nothing else.
+
+## Hosted site (Cloudflare)
+
+Open `https://terrahistorica.magnaopera.cc/admin`. Cloudflare Access asks for the sign-in, with the same policy as magnaopera.cc/admin, and `worker/access.js` checks Access's signed token again on every request.
+
+- **Reports** lists border reports with their pictures, a status, and downloads: the report as a Word document, the captured map and the reference map. Deleting one deletes its files.
+- **Feature flags** switches Timeline, Export to URL and Contribute. Contribute is off until switched on. Off, visitors do not see it and new reports are refused at once.
+- **Report a border** opens the form at `/admin/contribute`, which works whether or not the flag is on.
+
+Reports and flags are in the `ReportStore` Durable Object (`worker/reportStore.js`). To change who may sign in, edit the policy in Cloudflare Zero Trust under **Access → Applications → Terra Historica admin**. If that application is ever made again, put its new Audience tag in `ACCESS_AUD` in `wrangler.jsonc`; until then `/admin` is closed.
+
+To correct the atlas from a report, see [Working from a border report](../scripts/atlas/README.md#working-from-a-border-report).
+
+## Self-hosted Node server
+
 Requires Node.js 22.6+ and a writable persistent disk. Copy `.env.example` to `.env`, set a strong `ADMIN_PASSWORD`, and start with `npm run dev`. Open `/admin` to sign in; it then opens the Admin view inside the app. The app itself shows no link to it. Choose Explore or Create to leave. The portal also works in `npm run preview`.
 
 For production, run `npm run build` then `npm start`. Serve this Node process behind HTTPS and set `ADMIN_ORIGIN` to the exact public origin (for example `https://terrahistorica.example`, with no trailing slash). The default listener is `127.0.0.1:3000`; `HOST` and `PORT` override it. Keep one server process per data directory. A static-only host or the offline HTML artifact cannot provide this portal or its authorization. Deploy `package.json`, `server/`, `src/featureFlagDefinitions.js`, and the whole of `dist/`, not just `dist/`. `dist/viewer-shell.html` must be included, or **Download interactive map** fails.
@@ -22,9 +38,9 @@ const settings = await getProductionConfig('settings');
 const bytes = await getProductionFile('dataset.json');
 ```
 
-The two supported flags are `timeline` (default on) and `export_to_url` (default on). Existing stores receive any missing defaults. The UI offers only these switches. Timeline hides the timeline dock and stops its playback; export to URL hides link-export controls and guards link creation while retaining image/data downloads and existing incoming links. Turning flags off retains feature code and project data.
+The supported flags are `timeline` (default on), `export_to_url` (default on) and `contribute` (default off). This server cannot receive border reports, so with `contribute` on its visitors can only download the document. Existing stores receive any missing defaults. The UI offers only these switches. Timeline hides the timeline dock and stops its playback; export to URL hides link-export controls and guards link creation while retaining image/data downloads and existing incoming links. Turning flags off retains feature code and project data.
 
-`GET /api/features` exposes only these public boolean states. The app loads them before mounting, refreshes on window focus and every 15 seconds, and updates immediately after changes in the Admin view. Static/offline copies use built-in defaults, since they have no live backend. These are product availability controls; client-side code is not an access-control boundary for data already downloaded.
+`GET /api/features` exposes only these public boolean states. The app loads them before mounting, refreshes on window focus and every minute, and updates immediately after changes in the Admin view. Static/offline copies use built-in defaults, since they have no live backend. These are product availability controls; client-side code is not an access-control boundary for data already downloaded.
 
 ## API
 

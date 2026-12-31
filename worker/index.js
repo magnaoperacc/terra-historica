@@ -5,8 +5,10 @@ import { WorkerEntrypoint } from 'cloudflare:workers';
 import { MapError, buildHistory, changeHistory, expandAtlas, lookUp } from './history.js';
 import { decodeState } from '../src/share.js';
 import { mapsApi, openMap, saveMap } from './maps.js';
+import { admin, features, reportsApi } from './reports.js';
 
 export { SaveBudget } from './budget.js';
+export { ReportStore } from './reportStore.js';
 
 const SUITE = 'https://terracognita.magnaopera.cc/mcp';
 
@@ -76,6 +78,10 @@ export default {
     const url = new URL(request.url);
 
     if (/^\/api\/maps(\/|$)/.test(url.pathname)) return mapsApi(request, env, (promise) => ctx.waitUntil(promise), () => loadAtlas(env));
+
+    if (url.pathname === '/api/features') return features(env);
+    if (url.pathname === '/api/reports') return reportsApi(request, env);
+    if (/^\/admin(\/|$)/.test(url.pathname)) return admin(request, env);
 
     if (url.pathname === '/mcp') {
       // A person who opens the connector address in a browser gets the instructions.

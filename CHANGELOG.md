@@ -4,6 +4,10 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ## December 31, 2026
 
+### Added
+
+- **Report a border.** Contribute opens the atlas with a form beside it. Capture the map, circle the border that is wrong, say what it should be, and add a better map or its source. Send the report, or download it as a Word document. It is off until it is opened to the public.
+
 ### Fixed
 
 - **Neighbors no longer share a color.** Colored by polity or by shaded empires, no two states or territories that border each other look the same, in any year. A country keeps one color through time. Some countries and empires have new colors, and neighboring territories of one owner take different shades of its color.

@@ -462,6 +462,11 @@ function MapView({ regions, frame = null, land = null, rivers, lakes, waterIn = 
           lakePaths: hydro.lakes ? hydro.lakes.features.map(f => exportPath(f)) : []
         });
       },
+      /** A function from a point of the view, as it is now, to `[lng, lat]`. It keeps its answer when the view moves. */
+      unprojector() {
+        const t = transformRef.current;
+        return (x, y) => proj.invert?.(t.invert([x, y])) || null;
+      },
       zoomBy(f) {
         if (!(f > 0) || !Number.isFinite(f)) return;
         const t = flightTargetRef.current || transformRef.current;

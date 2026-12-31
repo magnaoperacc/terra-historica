@@ -24,7 +24,7 @@ async function fetchDataset(name) {
     return data;
   }
   if (!Object.hasOwn(DATA_FILES, name)) throw new Error(`Unknown dataset asset ${name}`);
-  const res = await fetch(DATA_FILES[name]);
+  const res = await fetch(`/${DATA_FILES[name]}`);
   if (!res.ok) throw new Error(`Failed to load ${name}: HTTP ${res.status}`);
   return res.json();
 }

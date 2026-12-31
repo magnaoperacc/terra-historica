@@ -194,7 +194,7 @@ button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
 }
 .icon-btn.add { color: var(--cu-accent); font-weight: var(--cu-font-weight-bold); }
 
-.search-select-trigger, input[type='text'], input[type='number'], input[type='search'], input:not([type]), textarea {
+.search-select-trigger, input[type='text'], input[type='number'], input[type='search'], input[type='email'], input:not([type]), textarea {
   min-height: 2rem;
   padding: 0 var(--cu-space-2);
   color: var(--cu-text);

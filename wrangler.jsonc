@@ -7,7 +7,7 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     // Everything else is served as plain files without running (or billing) the Worker.
-    "run_worker_first": ["/mcp", "/api/maps", "/api/maps/*"]
+    "run_worker_first": ["/mcp", "/api/maps", "/api/maps/*", "/api/features", "/api/reports", "/admin", "/admin/*"]
   },
   // The Terra Suite MCP server, in Terra Cognita's Worker, answers /mcp here too.
   // It calls back through HistoryMaps in worker/index.js, so deploy this Worker first.
@@ -15,8 +15,22 @@
   // Maps behind share links, from the app and the MCP server. The first deployment creates the namespace.
   "kv_namespaces": [{ "binding": "MAPS" }],
   // Counts what saving costs, so that nobody can run up a bill: worker/budget.js.
-  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "SaveBudget" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SaveBudget"] }],
+  // REPORTS keeps border reports and the feature flags: worker/reportStore.js.
+  "durable_objects": { "bindings": [
+    { "name": "BUDGET", "class_name": "SaveBudget" },
+    { "name": "REPORTS", "class_name": "ReportStore" }
+  ] },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["SaveBudget"] },
+    { "tag": "v2", "new_sqlite_classes": ["ReportStore"] }
+  ],
+  // Who may open /admin is set in Cloudflare Zero Trust, in the Access application "Terra
+  // Historica admin". These name it, so that worker/access.js accepts its sign-ins and no
+  // others. Neither is secret. Without them /admin is closed to everyone.
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://magnaopera.cloudflareaccess.com",
+    "ACCESS_AUD": "4dc10b65628a9d0106fe0bfe025fdc36db97b10aaed70d35ce3add9b90f950f6"
+  },
   // The most CPU time one request may be billed for. Real ones need a fraction of it.
   "limits": { "cpu_ms": 3000 },
   // Per address per minute, counted separately in each Cloudflare location.

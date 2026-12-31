@@ -43,6 +43,8 @@ import { ATLAS_SOURCES } from './atlas/sources.js';
 import { AtlasCredit, AtlasInspector, AtlasLegend, AtlasPanel, AtlasSearch, AtlasTimeline } from './ui/atlas/AtlasPanels.jsx';
 import { useFeatureFlags, refreshFeatureFlags } from './features.js';
 import { detectWebGL } from './webgl.js';
+import { navigate } from './router.js';
+import { ContributePanel } from './contribute/ContributePanel.jsx';
 
 const AdminPortal = lazy(() => import('./ui/panels/AdminPortal.jsx'));
 const GlobeView = lazy(() => import('./GlobeView.jsx'));
@@ -51,7 +53,9 @@ const GlobeView = lazy(() => import('./GlobeView.jsx'));
 const NO_REGIONS = [];
 const UTILITY_PANELS = ['view', 'export'];
 
-export default function App() {
+/** `contribute` is `public` or `owner` where the atlas is open for reporting a border: the map and its timeline, without the rest. */
+export default function App({ contribute = null }) {
+  const homePanel = contribute ? 'contribute' : null;
   const featureFlags = useFeatureFlags();
   const s = useStore((x) => x);
   const [globeMounted, setGlobeMounted] = useState(false);
@@ -94,6 +98,7 @@ export default function App() {
   // decides what (if anything) should be open.
   const [panel, setPanel] = useState(() => {
     if (exportedMap) return null;
+    if (contribute) return homePanel;
     if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('admin') === '1') return 'admin';
     if (typeof location !== 'undefined' && /^#[dm]=/.test(location.hash)) return null;
     return DESTINATION_PANELS[getState().destination] || 'explore';
@@ -114,9 +119,9 @@ export default function App() {
   };
   const lastDestination = useRef(s.destination);
   useEffect(() => {
-    if (lastDestination.current !== s.destination && !s.viewOnly) setPanel(DESTINATION_PANELS[s.destination]);
+    if (lastDestination.current !== s.destination && !s.viewOnly && !contribute) setPanel(DESTINATION_PANELS[s.destination]);
     lastDestination.current = s.destination;
-  }, [s.destination, s.viewOnly]);
+  }, [s.destination, s.viewOnly, contribute]);
   const pickPanel = (next) => {
     if (panel === 'data' && jsonDraft.trim() && next !== 'data') setPendingPanel(next);
     else showPanel(next);
@@ -188,6 +193,8 @@ export default function App() {
       return undefined;
     }
 
+    if (contribute) return undefined;
+
     // Pasting a share link into an already-open tab only changes the hash, so
     // the load has to be driven by hashchange as well as by first paint.
     let lastHash = '';
@@ -215,7 +222,7 @@ export default function App() {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
      
-  }, [say]);
+  }, [say, contribute]);
 
   // Theme and favicon are applied for every route by `useThemeSync` in Root.
 
@@ -254,7 +261,7 @@ export default function App() {
     const onKey = (e) => {
       const mod = e.metaKey || e.ctrlKey;
       // Loading a map is itself an undo step; in view-only it would undo to nothing.
-      if (getState().viewOnly || !mod || e.key.toLowerCase() !== 'z') return;
+      if (getState().viewOnly || contribute || !mod || e.key.toLowerCase() !== 'z') return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       e.preventDefault();
@@ -262,21 +269,23 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [contribute]);
 
   const regionsByKey = useMemo(() => new Map(regions.map((r) => [r.key, r])), [regions]);
   const selected = s.selection ? regionsByKey.get(s.selection) : null;
 
   const pal = useMemo(() => getMapPalette(s.theme, s.mapColors), [s.theme, s.mapColors]);
 
+  // The project's own focus would dim the map for someone comparing borders.
+  const mapFocus = contribute ? null : s.focus;
   // A focus set at the other detail level is kept but cannot be drawn: its key
   // comes from a different Natural Earth file. Switching back restores it.
   const focused = useMemo(
-    () => resolveFocus(s.focus, regionsByKey, focusDetail),
-    [s.focus, regionsByKey, focusDetail]
+    () => resolveFocus(mapFocus, regionsByKey, focusDetail),
+    [mapFocus, regionsByKey, focusDetail]
   );
   const focusKey = focused ? focused.key : null;
-  const focusBox = isBoxFocus(s.focus) ? s.focus : null;
+  const focusBox = isBoxFocus(mapFocus) ? mapFocus : null;
 
   // Which regions the focus covers. One key for a region focus; for a drawn
   // area, every region whose label point falls inside it — computed once per
@@ -469,14 +478,14 @@ export default function App() {
     setHover(null);
     // View and Export share the right edge with the region panel, so choosing a
     // region takes their place rather than stacking on top of them.
-    setPanel((open) => (UTILITY_PANELS.includes(open) ? null : open));
+    setPanel((open) => (UTILITY_PANELS.includes(open) ? homePanel : open));
     if (current.destination === 'explore' && region) {
       if (!selectionCameras.current) selectionCameras.current = {
         map: mapApi.current?.getCamera(), globe: globeApi.current?.pointOfView()
       };
       set({ selection: key, playing: false, focus: focusFor(region, current.detail), rotationsPerMinute: 0 });
     } else set({ selection: key, playing: false });
-  }, [regionsByKey, closeSelection]);
+  }, [regionsByKey, closeSelection, homePanel]);
   useEffect(() => { selectionCameras.current = null; }, [s.destination]);
   const onHover = useCallback((h) => setHover(h), []);
   // A name or number on the map stands for its region wherever it lies, so it
@@ -504,7 +513,7 @@ export default function App() {
   const pendingFit = useRef(null);
   const onAtlasPick = (key, year) => {
     pendingFit.current = key;
-    setPanel((open) => (UTILITY_PANELS.includes(open) ? null : open));
+    setPanel((open) => (UTILITY_PANELS.includes(open) ? homePanel : open));
     set({ atlasYear: year, selection: key, playing: false });
   };
   useEffect(() => {
@@ -921,7 +930,7 @@ export default function App() {
   };
 
   // `year` is an atlas frame; without one the year on screen is used.
-  const composeCurrentFrame = async ({ year = atlasFrame, pixelRatio = 1, maxWidth, frameIndex, renderer, model: given, highlight = true, labels } = {}) => {
+  const composeCurrentFrame = async ({ year = atlasFrame, pixelRatio = 1, maxWidth, frameIndex, renderer, model: given, highlight = true, labels, legend = exportOptions.legend, caption = exportOptions.caption } = {}) => {
     const st = getState();
     const model = given || colorModelRef.current;
     // The replay renderer is handed the wrapped colour function, not the raw
@@ -938,11 +947,11 @@ export default function App() {
       source,
       background: getMapPalette(st.theme, st.mapColors).spaceBg,
       chrome: readChrome(),
-      legend: exportOptions.legend ? model.legend : null,
-      meta: exportOptions.includeMeta ? st.shareMeta : null,
+      legend: legend ? model.legend : null,
+      meta: !contribute && exportOptions.includeMeta ? st.shareMeta : null,
       credits,
       creditReserve: credits,
-      caption: exportOptions.caption && year ? formatAtlasYear(year.year) : exportOptions.caption && !historical && hasTimeline(st.timeline)
+      caption: caption && year ? formatAtlasYear(year.year) : caption && !historical && hasTimeline(st.timeline)
         ? yearAt(st.timeline, frameIndex ?? st.frameIndex)
         : null,
       logo: await loadImage(st.theme === 'dark' ? logoMarkDark : logoMarkLight),
@@ -966,6 +975,20 @@ export default function App() {
     const context = joined.getContext('2d'); context.fillStyle = getMapPalette(st.theme, st.mapColors).spaceBg;
     context.fillRect(0, 0, joined.width, joined.height); context.drawImage(composed, 0, 0); context.drawImage(second, composed.width, 0);
     return joined;
+  };
+
+  /** The map as it stands, for a border report, and where on the Earth each point of it is. */
+  const captureBorder = async () => {
+    if (!atlasFrame || !activeApi()) throw new Error('The map is still loading. Try again in a moment.');
+    set({ playing: false, rotationsPerMinute: 0 });
+    await settle();
+    const { width } = activeApi().size(), wanted = 2000 / (width * (window.devicePixelRatio || 1));
+    const locate = activeApi().unprojector();
+    const canvas = await composeCurrentFrame({ pixelRatio: Math.max(1, Math.min(4, wanted)), maxWidth: 2200, legend: false, caption: true });
+    return {
+      canvas, viewWidth: width, locate, year: atlasFrame.year,
+      polity: selected && { id: selected.key, name: selected.name }, borders: selected && [selected.atlas.from, selected.atlas.to]
+    };
   };
 
   // Let React commit the new frame and both renderers repaint before reading
@@ -1152,14 +1175,16 @@ export default function App() {
     { id: 'explore', label: 'Explore', icon: '◎', hint: 'Discover countries, facts and historical data', disabled: s.viewOnly && s.destination !== 'explore' },
     { id: 'create', label: 'Create', icon: '＋', hint: 'Import, style and share your data', disabled: s.viewOnly }
   ];
-  const pickDestination = next => pickPanel(DESTINATION_PANELS[next]);
+  if (featureFlags.contribute && !exportedMap && !s.viewOnly) navItems.push({ id: 'contribute', label: 'Contribute', icon: '✎', hint: 'Report a border that is wrong' });
+  const pickDestination = next => (next === 'contribute' ? navigate('/contribute') : pickPanel(DESTINATION_PANELS[next]));
   const panelTitles = {
     history: ['History', 'The world’s borders, year by year'],
     explore: ['Explore the world'],
     view: ['View settings'],
     data: ['Create a map'],
     style: ['Style & calculate'],
-    export: ['Export this scene']
+    export: ['Export this scene'],
+    contribute: ['Report a border', 'Help make the atlas more exact']
   };
   const showTimeline = !historical && featureFlags.timeline && (panel === 'timeline' || (hasTimeline(s.timeline) && !s.staticTimeline));
   const utilityOpen = UTILITY_PANELS.includes(panel);
@@ -1172,15 +1197,16 @@ export default function App() {
           <ResponsiveBrand />
         </span>
 
-        {!exportedMap && <WorkNav items={navItems} active={s.destination} onPick={pickDestination} className="work-nav-top" />}
+        {contribute ? <span className="contribute-tag">Contribute</span>
+          : !exportedMap && <WorkNav items={navItems} active={s.destination} onPick={pickDestination} className="work-nav-top" />}
 
         <div className="topbar-tail">
-          {!s.viewOnly && <HistoryButtons />}
-          <button className="btn" onClick={() => pickPanel(panel === 'view' ? null : 'view')} aria-expanded={panel === 'view'}>View</button>
+          {!s.viewOnly && !contribute && <HistoryButtons />}
+          <button className="btn" onClick={() => pickPanel(panel === 'view' ? homePanel : 'view')} aria-expanded={panel === 'view'}>View</button>
           {/* Beside an AI assistant's chat, downloads are blocked, so the way on is the map's own page. */}
-          {exportedMap?.host ? <button className="btn primary" onClick={() => exportedMap.host.open()}>Open in Terra Historica ↗</button>
+          {contribute ? <button className="btn" onClick={() => navigate(contribute === 'owner' ? '/admin' : '/app')}>{contribute === 'owner' ? 'Back to admin' : 'Exit'}</button> : exportedMap?.host ? <button className="btn primary" onClick={() => exportedMap.host.open()}>Open in Terra Historica ↗</button>
             : <button className="btn primary" onClick={() => pickPanel(panel === 'export' ? null : 'export')} aria-expanded={panel === 'export'}>Export ↗</button>}
-          <HelpLink className="help-link help-link-top" />
+          {!contribute && <HelpLink className="help-link help-link-top" />}
           <ThemeSwitch />
         </div>
       </header>
@@ -1202,22 +1228,22 @@ export default function App() {
       <div className="stage-toolbar" data-panel-keep>
         <div className="scene-heading"><strong>{historical ? `The world in ${formatAtlasYear(s.atlasYear)}` : s.choropleth.field || (s.destination === 'explore' ? 'Present-day Earth' : 'Your map')}</strong>
           <span className="dim small">{historical ? atlasFrame?.era || 'Loading the atlas…' : s.destination === 'explore' && s.atlas ? `World Bank WDI · retrieved ${Object.values(s.sources.series).find(source => source?.kind === 'world-bank')?.retrievedAt?.slice(0, 10) || '—'}` : s.destination === 'explore' ? 'Country guides and World Bank maps' : 'Your data'}</span></div>
-        {!s.viewOnly && <ProjectsMenu />}
+        {!s.viewOnly && !contribute && <ProjectsMenu />}
         {historical ? <AtlasSearch atlas={atlas} year={s.atlasYear} onPick={onAtlasPick} /> : <SearchBox regions={regions} onPick={onSearchPick} />}
         <div className="btn-group" aria-label="Map view">
           <button className={`btn ${s.view === 'map' ? 'active' : ''}`} aria-pressed={s.view === 'map'} onClick={() => set({ view: 'map' })}>2D map</button>
           <button className={`btn ${s.view === 'globe' ? 'active' : ''}`} aria-pressed={s.view === 'globe'} disabled={!s.webglOk} onClick={() => set({ view: 'globe' })}>3D globe</button>
         </div>
-        {!panel && <button className="btn task-toggle" onClick={() => pickPanel(DESTINATION_PANELS[s.destination])} aria-expanded={false}>Open panel</button>}
+        {!panel && <button className="btn task-toggle" onClick={() => pickPanel(homePanel || DESTINATION_PANELS[s.destination])} aria-expanded={false}>{contribute ? 'Open form' : 'Open panel'}</button>}
       </div>
 
       <main className={`stage ${comparing ? 'map-comparison' : ''}`} hidden={panel === 'admin'}
-        onDragEnter={(event) => { if (s.viewOnly || !event.dataTransfer.types.includes('Files')) return; event.preventDefault(); dragDepth.current++; setDraggingFile(true); }}
-        onDragOver={(event) => { if (!s.viewOnly && event.dataTransfer.types.includes('Files')) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; } }}
+        onDragEnter={(event) => { if (s.viewOnly || contribute || !event.dataTransfer.types.includes('Files')) return; event.preventDefault(); dragDepth.current++; setDraggingFile(true); }}
+        onDragOver={(event) => { if (!s.viewOnly && !contribute && event.dataTransfer.types.includes('Files')) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; } }}
         onDragLeave={() => { dragDepth.current = Math.max(0, dragDepth.current - 1); if (!dragDepth.current) setDraggingFile(false); }}
         onDrop={(event) => {
           event.preventDefault(); dragDepth.current = 0; setDraggingFile(false);
-          if (s.viewOnly) return;
+          if (s.viewOnly || contribute) return;
           const file = [...event.dataTransfer.files].find((entry) => /\.(csv|json)$/i.test(entry.name));
           if (file) onImportFile(file, 'auto'); else say('Could not import: drop a CSV or JSON file.');
         }}>
@@ -1257,7 +1283,7 @@ export default function App() {
             owns the bottom-right, the zoom stack the bottom-left, and the
             timeline dock the full width beneath them. */}
         <div className="stage-chips">
-          {s.focus && <FocusBar
+          {mapFocus && <FocusBar
             focus={s.focus}
             region={focused}
             regions={regions}
@@ -1287,17 +1313,18 @@ export default function App() {
             className={utilityOpen ? 'utility-sheet' : 'destination-panel'}
             title={panelTitles[panel][0]}
             subtitle={panelTitles[panel][1]}
-            onClose={() => { setJsonDraft(''); showPanel(pendingPanel === undefined ? null : pendingPanel); setPendingPanel(undefined); }}
+            onClose={() => { setJsonDraft(''); showPanel(pendingPanel === undefined ? (utilityOpen ? homePanel : null) : pendingPanel); setPendingPanel(undefined); }}
             discardRequested={pendingPanel !== undefined}
             onKeepEditing={() => setPendingPanel(undefined)}
             hasDraft={panel === 'data' && !!jsonDraft.trim()}
           >
             {createPanel && <nav className="create-steps" aria-label="Create steps">{[['data', '1 · Data'], ['style', '2 · Style']].map(([id, label]) => <button className={`btn ${panel === id ? 'active' : ''}`} key={id} onClick={() => pickPanel(id)} aria-current={panel === id ? 'step' : undefined}>{label}</button>)}</nav>}
             {panel === 'history' && <AtlasPanel frame={atlasFrame} locked={s.staticTimeline} />}
+            {panel === 'contribute' && <ContributePanel subject={selected} year={s.atlasYear} capture={captureBorder} owner={contribute === 'owner'} />}
             {panel === 'explore' && <CountryExplorer readOnly={s.viewOnly} onNotice={say} />}
             {panel === 'view' && <ExplorePanel
               projections={PROJECTIONS}
-              hasFocus={!!s.focus}
+              hasFocus={!!contribute || !!s.focus}
               onDraw={startDrawing}
               drawing={drawing}
             >
@@ -1350,11 +1377,11 @@ export default function App() {
               {s.view === 'map' && <PixelMapPanel busy={!!exporting} progress={exportingPixels ? exporting : ''}
                 onExport={exportPixelMap} onCancelExport={cancelExport} />}
             </SharePanel>}
-            <HelpLink className="help-link help-link-panel">Help and guide</HelpLink>
+            {!contribute && <HelpLink className="help-link help-link-panel">Help and guide</HelpLink>}
           </WorkPanel>
         )}
 
-        {utilityOpen ? null : historical ? s.selection && atlasFrame && <AtlasInspector key={s.selection} atlas={atlas} entityId={s.selection} frame={atlasFrame}
+        {utilityOpen || contribute ? null : historical ? s.selection && atlasFrame && <AtlasInspector key={s.selection} atlas={atlas} entityId={s.selection} frame={atlasFrame}
           onSelect={key => set({ selection: key })} onClose={() => set({ selection: null })} isFocus={focusKey === s.selection} onFocus={() => applyFocus(selected)} /> : selected && s.destination === 'explore' ? <ExplorerCountryDetail region={selected} onClose={closeSelection} onFocus={() => applyFocus(selected)} isFocus={focusKey === selected.key} /> : selected && <RegionPanel
           region={selected}
           onClose={() => set({ selection: null })}
@@ -1375,7 +1402,7 @@ export default function App() {
       </main>
 
       {panel === 'admin' && !s.viewOnly && <Suspense fallback={<div role="status">Loading Admin…</div>}><AdminPortal /></Suspense>}
-      {!exportedMap && <WorkNav items={navItems} active={s.destination} onPick={pickDestination} className="work-nav-bottom" />}
+      {!exportedMap && !contribute && <WorkNav items={navItems} active={s.destination} onPick={pickDestination} className="work-nav-bottom" />}
 
       <div className="sr-only" role="status" aria-live="polite">{typeof hover === 'string' ? regionsByKey.get(hover)?.name : ''}</div>
       <Tooltip hover={named || hover} regionsByKey={regionsByKey} data={tooltipData} year={atlasFrame?.year} />
