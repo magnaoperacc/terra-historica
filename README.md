@@ -196,7 +196,7 @@ Runtime data is in `public/data/`:
 
 Build-only source files live in `data/source/`. The preparation script uses shared TopoJSON arcs and a common one-millionth-degree quantization grid so borders and layers stay aligned. Recheck microstates and arc sharing when changing this grid.
 
-Natural Earth v5 assigns Crimea and Sevastopol to Russia. `SOVEREIGNTY_FIXES` in `scripts/prepare-geography.mjs` changes the generated province attributes and country geometry to Ukraine; geography tests guard this correction.
+Natural Earth v5 assigns Crimea and Sevastopol to Russia. `SOVEREIGNTY_FIXES` in `scripts/prepare-geography.mjs` changes the generated province attributes and country geometry to Ukraine; geography tests guard this correction. The historical atlas needs its own: Cliopatria's 2024 record does the same, and `data/atlas/corrections.json` replaces it with the 2023 outlines through 2026.
 
 ## Brand and design system
 

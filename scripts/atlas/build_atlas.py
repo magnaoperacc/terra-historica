@@ -510,13 +510,24 @@ def main():
                      'wiki': name.replace(' ', '_'), 'member': '', 'g': snapped(seaward(areal(shape(f['geometry'])), land))})
     rows = split_possessions(rows, territories['splits']['rules'])
     print(len(rows), 'rows', flush=True)
-    claims, state_steps = legal_extents(territories, json.loads(Path(args.areas).read_text())['features'])
+    areas = json.loads(Path(args.areas).read_text())['features']
+    claims, state_steps = legal_extents(territories, areas)
+    # Land the source draws only roughly as its owner's. The larger neighbour
+    # gives way to it, as it does wherever two outlines overlap.
+    for a in territories['additions']:
+        g = union_all([areal(shape(f['geometry'])) for f in areas if f['properties']['code'] in a['codes']])
+        g = seaward(areal(g.intersection(box(*a['box']))) if 'box' in a else g, land)
+        for r in rows:
+            # One polity can have several records in a year; join the one it borders.
+            if r['name'] == a['into'] and r['to'] >= a['from'] and r['g'].intersects(g):
+                r['area'] += km2_of(minus(overlap(g, land), r['g']))
+                r['g'] = snapped(union([r['g'], g]))
 
     covered = union_all([r['g'] for r in rows])
     parts = tiled(covered)
     print(len(parts), 'covered tiles', flush=True)
     changes = sorted({START} | {r['from'] for r in rows if r['from'] > START} | {r['to'] + 1 for r in rows if r['to'] < SOURCE_END}
-                     | {y for c in corrections['geometry'] for y in (c['from'], c['to'] + 1)}
+                     | {y for c in corrections['geometry'] for y in (c['from'], c['to'] + 1) if y <= END}
                      | {y for c in claims for y in (c['from'], c['to'] + 1) if y <= END} | {y for y, _, _ in state_steps})
     resolved, by_year = {}, {}
     leftover, derived, serial = {}, {}, itertools.count()

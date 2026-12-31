@@ -81,6 +81,14 @@ for (const [lng, lat] of [[-100.033, 36.224], [-100.028, 34.779], [-99.075, 34.2
   console.log(`2020: ${(100 * held / total).toFixed(1)}% of today's borders drawn as Natural Earth has them`);
   assert.ok(held / total > 0.85, 'modern borders follow Natural Earth');
 }
+// Crimea is Ukraine's in every year since independence. The source's 2024 record says otherwise.
+for (let year = 1991; year <= ATLAS_END; year++) {
+  for (const [lng, lat, place] of [[34.1, 45, 'Simferopol'], [33.6, 44.65, 'Sevastopol'], [36, 45.3, 'Kerch'], [36.6, 45.38, 'the Kerch cape'], [34.74, 45.88, 'the Syvash shore']]) {
+    assert.equal(holder(year, lng, lat), 'Ukraine', `${place} in ${year}`);
+  }
+  // The far shore of the Kerch Strait is Russia's.
+  for (const [lng, lat] of [[36.65, 45.13], [36.68, 45.35]]) assert.equal(holder(year, lng, lat), 'Russian Federation', `Taman in ${year}`);
+}
 // The source gives Germany parts of North Holland, Friesland and the southwest
 // delta from 1936. The occupation began in May 1940.
 for (const [lng, lat] of [[5, 52.85], [5.05, 52.75], [4.8, 52.8], [5.32, 53.024], [3.99, 51.71], [4.54, 51.75]]) {
