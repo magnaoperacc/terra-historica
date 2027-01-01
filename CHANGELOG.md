@@ -7,10 +7,13 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 ### Added
 
 - **Report a border.** Contribute opens the atlas with a form beside it. Capture the map, circle the border that is wrong, say what it should be, and add a better map or its source. Send the report, or download it as a Word document. It is off until it is opened to the public.
+- **Ask an assistant what happened.** Through the Terra Suite MCP, assistants can look up landmark events, periods and the years when most borders changed, the territories a state owned in a year, and the atlas's sources and limits.
+- **Assistants can read your maps.** Give one a link to a history map and it can say what the map shows and list the states on it. It can also open a project file you downloaded.
 - Each public page has its own title, description and address for search results and shared links, and its text can be read before the app loads. There is a sitemap and a robots.txt.
 
 ### Fixed
 
+- A shared map of data can be downloaded as a CSV through an assistant. Only history maps could before.
 - **No more British specks in American land.** The posts at Miami's town (Fort Wayne, Indiana) from 1783 to 1795 and Fort Miami (near Toledo, Ohio) from 1794 to 1795 are part of the United States.
 - An address that does not exist now says so to search engines. It still opens the app.
 - **Neighbors no longer share a color.** Colored by polity or by shaded empires, no two states or territories that border each other look the same, in any year. A country keeps one color through time. Some countries and empires have new colors, and neighboring territories of one owner take different shades of its color.
