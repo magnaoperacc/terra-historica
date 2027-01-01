@@ -2,7 +2,7 @@
 // only for the paths in wrangler.jsonc's `run_worker_first`, and when Terra
 // Cognita's Worker, which hosts the Terra Suite MCP server, calls HistoryMaps.
 import { WorkerEntrypoint } from 'cloudflare:workers';
-import { MapError, buildHistory, changeHistory, expandAtlas, lookUp } from './history.js';
+import { MapError, buildHistory, changeHistory, events, expandAtlas, lookUp, openProject, readHistory } from './history.js';
 import { decodeState } from '../src/share.js';
 import { mapsApi, openMap, saveMap } from './maps.js';
 import { admin, features, reportsApi } from './reports.js';
@@ -44,7 +44,7 @@ export class HistoryMaps extends WorkerEntrypoint {
   }
 
   /** `caller` is `{ pool, address }`, as for worker/budget.js. Answers `{ id, summary }`. */
-  create(spec, caller) { return this.#answer(async (known) => this.#save(await buildHistory(spec, known), caller)); }
+  create({ project, ...spec }, caller) { return this.#answer(async (known) => this.#save(await (project ? openProject(project, spec, known) : buildHistory(spec, known)), caller)); }
 
   change(id, changes, remove, caller) {
     return this.#answer(async (known) => {
@@ -54,6 +54,11 @@ export class HistoryMaps extends WorkerEntrypoint {
   }
 
   lookUp(query) { return this.#answer((known) => ({ text: lookUp(query, known) })); }
+
+  events(query) { return this.#answer((known) => ({ text: events(query, known) })); }
+
+  /** A saved history map in words. */
+  read(id, options) { return this.#answer(async (known) => ({ text: await readHistory((await this.#open(id)).state, options, known) })); }
 
   /**
    * A saved map as `{ state, spec, history }`, the last saying whether it shows the

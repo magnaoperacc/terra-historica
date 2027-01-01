@@ -1,10 +1,11 @@
+import { atlasCSV } from '../src/atlas/csv.js';
 import { createAtlas, searchAtlas, yearFor } from '../src/atlas/frames.js';
 import { ATLAS_END, ATLAS_LENSES, ATLAS_START, ERA, TERRITORY_MODES, atlasLegendRows, atlasStyle, formatAtlasYear, mergesTerritories, normalizeAtlasView, territoryMode } from '../src/atlas/model.js';
-import { ATLAS_SOURCES, atlasCoverage } from '../src/atlas/sources.js';
+import { ATLAS_CHANGES, ATLAS_LIMITS, ATLAS_SOURCES, atlasCoverage } from '../src/atlas/sources.js';
 import { focusForBox } from '../src/focus.js';
 import { PROJECTIONS } from '../src/mapProjections.js';
 import { foldName } from '../src/regionNames.js';
-import { decodeState, encodeState } from '../src/share.js';
+import { decodeState, encodeState, sanitizePayload } from '../src/share.js';
 
 // Maps of the historical atlas for an AI assistant. The Terra Suite MCP server,
 // in Terra Cognita's Worker, takes the requests and calls this through
@@ -126,6 +127,32 @@ export async function buildHistory(spec, atlas, kept = null) {
   return { state: await encodeState(document, { viewOnly: !spec.editable, meta, interactiveTimeline: !spec.hide_timeline }), summary: describe({ year, frame, summary, groups, view, focus, still: spec.hide_timeline }) };
 }
 
+/** A saved history map in words: its settings under the names the tools take, and what it shows. `data` adds the states of its year. */
+export async function readHistory(encoded, { data = false } = {}, atlas) {
+  const map = await decodeState(encoded);
+  if (map.destination !== 'history') throw new MapError('That map does not show the historical atlas.');
+  const view = normalizeAtlasView(map.atlasView), year = map.atlasYear, { focus = null } = map, { title, show_only: key, ...settings } = specOf(map);
+  const frame = atlas.frame(checkYear(year), mergesTerritories(view)), summary = summaryOf(frame, view), groups = summary.rows.filter((row) => !row.swatchless);
+  if (key) settings.show_only = groups.find((row) => row.key === key)?.label || key;
+  if (focus?.kind === 'box') settings.focus_area = { west: focus.west, south: focus.south, east: focus.east, north: focus.north, ...(focus.name ? { name: focus.name } : {}) };
+  else if (focus) settings.focus = focus.name || focus.key;
+  return [title, '', `Settings: ${JSON.stringify(settings)}`, '', describe({ year, frame, summary, groups, view, focus, still: map.staticTimeline }),
+    ...(data ? ['', `The states of ${formatAtlasYear(year)}:`, atlasCSV(frame)] : [])].join('\n');
+}
+
+/** A history map from a project file the app wrote, with any settings changed. */
+export async function openProject(text, changes, atlas) {
+  let project;
+  try { project = JSON.parse(text); } catch { throw new MapError('project is not valid JSON. Send the whole project file.'); }
+  if (!project || typeof project !== 'object' || project.v !== 1) throw new MapError('project is not a Terra Historica project file.');
+  if (project.destination !== 'history') throw new MapError('That project shows data, not the historical atlas. Open it with create_map.');
+  let encoded;
+  // Opens as a view-only map, like any other made here, unless editable is asked for.
+  try { encoded = await encodeState(sanitizePayload(project), { viewOnly: !changes.editable, meta: { author: 'Made with an AI assistant', ...project.meta } }); }
+  catch (error) { throw new MapError(`The project could not be read: ${error.message}`); }
+  return changeHistory(encoded, changes, [], atlas);
+}
+
 function describe({ year, frame, summary, groups, view, focus, still }) {
   const lines = [`Opens on ${formatAtlasYear(year)}${frame.era ? ` (${frame.era})` : ''}, with ${summary.polities} states on the map.`];
   lines.push(still ? 'It shows only that year, without the timeline.' : `The viewer can play or step through every year from ${FIRST} to ${ATLAS_END}.`);
@@ -165,24 +192,70 @@ export async function changeHistory(encoded, changes, remove, atlas) {
   return buildHistory({ ...spec, ...changes }, atlas, remove.includes('focus') || remove.includes('focus_area') ? null : map.focus);
 }
 
-/** What the atlas knows: every state of one year, or states by name. */
-export function lookUp({ query, year }, atlas) {
+/** The facts the app's inspector shows about a state in one year. */
+function inspect({ atlas: { area, holds, ownerName } }) {
+  const lines = [];
+  if (ownerName) lines.push(`  Owner on the map: ${ownerName}.`);
+  if (holds.length) {
+    lines.push(`  Home territory ${km2(area)}, with all it owned ${km2(holds.reduce((sum, held) => sum + held.area, area))}.`,
+      `  Territories it owned: ${holds.map((held) => `${held.name} (${km2(held.area)})`).join(', ')}.`);
+  }
+  return lines;
+}
+
+/** What the atlas knows: every state of one year, states by name, or with `about` where it comes from. */
+export function lookUp({ query, year, about }, atlas) {
   if (year != null) checkYear(year);
+  const credits = about ? ['Sources:', ...ATLAS_SOURCES.map(({ attribution, license, source_url }) => `- ${attribution}. ${license}. ${source_url}`),
+    '', 'Changes made to the source:', ...ATLAS_CHANGES.map((text) => `- ${text}`), '', 'Limits:', ...ATLAS_LIMITS.map((text) => `- ${text}`)].join('\n') : '';
   if (!query) {
+    if (year == null && about) return credits;
     if (year == null) throw new MapError('Give a name to look up, a year to list its states, or both.');
     const frame = atlas.frame(year), regions = [...frame.regions].sort((a, b) => b.atlas.area - a.atlas.area);
     return [`${formatAtlasYear(year)}${frame.era ? `, ${frame.era}` : ''}: ${regions.length} states, largest first.`,
-      ...(frame.events?.length ? [`Events: ${frame.events.map(({ title, desc }) => `${title}. ${desc}`).join(' ')}`] : []), '', ...regions.map(aboutState)].join('\n');
+      ...(frame.events?.length ? [`Events: ${frame.events.map(({ title, desc }) => `${title}. ${desc}`).join(' ')}`] : []), '', ...regions.map(aboutState), ...(about ? ['', credits] : [])].join('\n');
   }
   const wanted = foldName(query), hits = searchAtlas(atlas.index, query, year ?? ATLAS_END);
   for (const item of atlas.index) if (!hits.some(({ id }) => id === item.id) && item.aliases.some((name) => foldName(name) === wanted)) hits.unshift(item);
   if (!hits.length) throw new MapError(`No state in the atlas is called "${query}". Try a shorter or more common English name, or list a year.`);
+  // One state is given in full. Several are kept short enough to choose from.
+  const limit = hits.length === 1 ? Infinity : 12;
   return hits.map(({ id, name, from, to }) => {
     const { eras, wiki } = atlas.meta.entities[id], region = year != null && atlas.frame(year).byKey.get(id);
     return [`${name}, on the map between ${formatAtlasYear(from)} and ${formatAtlasYear(to)}, largest from ${formatAtlasYear(peakYear(atlas, id))}`,
-      ...(year == null ? [] : [region ? `  In ${formatAtlasYear(year)}: ${aboutState(region)}` : `  Not on the map in ${formatAtlasYear(year)}.`]),
-      ...eras.slice(0, 12).map((era) => `  ${span(era[ERA.from], era[ERA.to])}: ${era[ERA.name]}, ${era[ERA.form]}${era[ERA.ruler] ? `, ruled by ${era[ERA.ruler]}` : ''}${era[ERA.bloc] ? `, part of ${era[ERA.bloc]}` : ''}`),
-      ...(eras.length > 12 ? [`  and ${eras.length - 12} more periods`] : []),
+      ...(year == null ? [] : region ? [`  In ${formatAtlasYear(year)}: ${aboutState(region)}`, ...inspect(region)] : [`  Not on the map in ${formatAtlasYear(year)}.`]),
+      ...eras.slice(0, limit).map((era) => `  ${span(era[ERA.from], era[ERA.to])}: ${era[ERA.name]}, ${era[ERA.form]}${era[ERA.ruler] ? `, ruled by ${era[ERA.ruler]}` : ''}${era[ERA.bloc] ? `, part of ${era[ERA.bloc]}` : ''}`),
+      ...(eras.length > limit ? [`  and ${eras.length - limit} more periods. Use its full name to list them all`] : []),
       ...(wiki ? [`  https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.replaceAll(' ', '_'))}`] : [])].join('\n');
-  }).join('\n\n');
+  }).concat(credits || []).join('\n\n');
+}
+
+const MAX_EVENTS = 120;
+
+/** What happened over a span of years: its periods, its noted events, and when borders changed the most. */
+export function events({ search, from_year: first, to_year: last }, atlas) {
+  const from = checkYear(first ?? (last == null || search ? ATLAS_START : last)), to = checkYear(last ?? (first == null || search ? ATLAS_END : first));
+  if (from > to) throw new MapError('from_year must not be after to_year.');
+  if (!search?.trim() && first == null && last == null) throw new MapError('Give search, or from_year and to_year.');
+  const words = foldName(search || '').split(' ').filter(Boolean), periods = [], found = [], changes = new Map();
+  for (const { syr } of atlas.meta.slices) if (syr > ATLAS_START && syr >= from && syr <= to) changes.set(syr, (changes.get(syr) || 0) + 1);
+  for (let year = from; year <= to; year++) {
+    const { era, events: noted = [] } = atlas.meta.years[year];
+    if (era && periods.at(-1)?.era === era) periods.at(-1).to = year; else if (era) periods.push({ era, from: year, to: year });
+    for (const event of noted) {
+      const text = foldName(`${event.title} ${event.desc} ${event.tag}`);
+      if (words.every((word) => text.includes(word))) found.push(`${formatAtlasYear(year)}: ${event.title} (${event.tag}). ${event.desc}`);
+    }
+  }
+  const lines = [`${found.length} ${found.length === 1 ? 'event' : 'events'} noted from ${span(from, to)}${words.length ? ` for "${search.trim()}"` : ''}${found.length > MAX_EVENTS ? `, the first ${MAX_EVENTS} shown. Ask for fewer years, or add words` : ''}.`, ...found.slice(0, MAX_EVENTS)];
+  if (words.length) return lines.join('\n');
+  lines.push('', `Periods: ${periods.map((period) => `${period.era} (${span(period.from, period.to)})`).join('; ')}.`);
+  if (from === to) {
+    const { changed, byKey } = atlas.frame(from), names = [...changed].map((key) => byKey.get(key)?.name).filter(Boolean);
+    lines.push('', names.length ? `New or changed borders in ${formatAtlasYear(from)}: ${names.join(', ')}.` : `No borders changed in ${formatAtlasYear(from)}.`);
+  } else {
+    const busiest = [...changes].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 15);
+    lines.push('', busiest.length ? `Years with the most border changes: ${busiest.map(([year, count]) => `${year} (${count})`).join(', ')}.` : 'No borders changed in these years.');
+  }
+  return lines.join('\n');
 }

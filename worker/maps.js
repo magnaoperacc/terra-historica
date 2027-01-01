@@ -1,6 +1,8 @@
 import { atlasCSV } from '../src/atlas/csv.js';
 import { mergesTerritories } from '../src/atlas/model.js';
+import { dataToCSV } from '../src/parsers.js';
 import { decodeState, fromBase64Url } from '../src/share.js';
+import { observationCSV } from '../src/worldBank.js';
 import { callerKey, within } from './caller.js';
 
 // Saved maps. Each is written once and never changed, so a link keeps showing
@@ -78,12 +80,14 @@ async function isMap(state) {
   } catch { return false; }
 }
 
-/** The states of a history map's year as a CSV, or any map as a project the app can import. */
+/** The states of a history map's year, or the data of any other map, as a CSV, or any map as a project the app can import. */
 async function dataFile(saved, extension, loadAtlas) {
   const { viewOnly, staticTimeline, ...map } = await decodeState(saved.state);
-  if (extension === 'csv' && map.destination !== 'history') return json({ error: 'Only maps of the historical atlas have a CSV here. Use .json, or export the CSV in the app.' }, 404);
   const name = (map.meta?.title || 'terra-historica').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 80) || 'terra-historica';
-  const text = extension === 'json' ? JSON.stringify(map, null, 2) : atlasCSV((await loadAtlas()).frame(map.atlasYear, mergesTerritories(map.atlasView)));
+  const text = extension === 'json' ? JSON.stringify(map, null, 2)
+    : map.destination === 'history' ? atlasCSV((await loadAtlas()).frame(map.atlasYear, mergesTerritories(map.atlasView)))
+      // Places go by their codes, which the importer reads as well as names.
+      : map.timeline?.years?.length ? observationCSV(map) : dataToCSV(map.data || {}, []);
   return new Response(text, { headers: {
     'Content-Type': extension === 'json' ? 'application/json' : 'text/csv; charset=utf-8',
     'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(`${name}.${extension}`)}`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'

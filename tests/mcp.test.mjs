@@ -98,12 +98,46 @@ const refuse = async (answer, pattern) => { const { error } = await answer; asse
   console.log('PASS states are found by name and by year');
 }
 {
+  // What the inspector, the change strip and the credits show a person.
+  const spain = (await history.lookUp({ query: 'Kingdom of Portugal', year: 1900 })).text, one = (await history.lookUp({ query: 'Ottoman Empire', year: 1700 })).text;
+  assert.match(spain + one, /Home territory [\d,]+ km², with all it owned [\d,]+ km²/); assert.match(spain + one, /Territories it owned: [^\n]+\([\d,]+ km²\)/);
+  const about = (await history.lookUp({ about: true })).text; for (const word of ['Cliopatria', 'CC BY 4.0', 'Changes made to the source', 'Limits']) assert(about.includes(word), word);
+
+  const war = (await history.events({ from_year: 1910, to_year: 1920 })).text;
+  assert.match(war, /1914: [^\n]*World War I/); assert.match(war, /Periods: [^\n]*Collapse of Continental Empires \(1914 to 1918\)/); assert.match(war, /most border changes: 1920 \(\d+\)/);
+  const raw = JSON.parse(await readFile(new URL('../public/data/atlas/atlas_metadata.json', import.meta.url), 'utf8')).years;
+  assert.equal(Number(war.match(/1919 \((\d+)\)/)[1]), raw[1919].churn, 'the same count as the strip under the timeline');
+  const found = (await history.events({ search: 'constantinople' })).text; assert.match(found, /1453/); assert.doesNotMatch(found, /Periods/);
+  assert.match((await history.events({ from_year: 1919 })).text, /New or changed borders in 1919: [^\n]+,/);
+  await refuse(history.events({}), /Give search/); await refuse(history.events({ from_year: 1900, to_year: 1800 }), /must not be after/); await refuse(history.events({ from_year: 3000 }), /0 AD to 2026/);
+  console.log('PASS events, periods, border changes, holdings and credits');
+}
+{
+  const made = await make({ year: 1914, title: 'Empires', focus: 'Ottoman Empire', color_by: 'empire', show_only: 'British Empire', seconds_per_year: 0.02, theme: 'dark' });
+  assert.equal(made.map.atlasView.speed, 0.02, 'the fastest the app plays');
+  const { text } = await history.read(made.id); assert.match(text, /^Empires\n/); assert.match(text, /Opens on 1914/); assert.match(text, /Framed on Ottoman/); assert.doesNotMatch(text, /name,form,ruler/);
+  const settings = JSON.parse(text.match(/Settings: (.*)/)[1]); assert.equal(settings.show_only, 'British Empire'); assert.equal(settings.theme, 'dark'); assert.equal(settings.seconds_per_year, 0.02);
+  const { title, ...again } = { title: 'Empires', ...settings }; assert.deepEqual((await make({ title, ...again })).map.atlasView, made.map.atlasView, 'the settings make the same map');
+  assert.match((await history.read(made.id, { data: true })).text, /\nname,form,ruler,part_of,area_km2/);
+  await refuse(history.read('c'.repeat(20)), /historical atlas/); await refuse(history.read('d'.repeat(20)), /not found/);
+
+  const file = await (await get(`/api/maps/${made.id}.json`)).text(), opened = await done(history.create({ project: file, title: 'Mine', theme: 'light' }, caller));
+  assert.equal(opened.map.atlasYear, 1914); assert.equal(opened.map.meta.title, 'Mine'); assert.equal(opened.map.themePreference, 'light'); assert.equal(opened.map.viewOnly, true); assert.deepEqual(opened.map.focus, made.map.focus);
+  assert.equal((await done(history.create({ project: file, title: 'Mine', editable: true }, caller))).map.viewOnly, undefined);
+  await refuse(history.create({ project: '{', title: 'T' }, caller), /valid JSON/); await refuse(history.create({ project: '{"v":1,"destination":"create"}', title: 'T' }, caller), /create_map/); await refuse(history.create({ project: '[]', title: 'T' }, caller), /project file/);
+  console.log('PASS a history map can be read back, and a project file opened');
+}
+{
   const { id } = await make({ year: 1900, title: 'My map' });
   assert.equal((await get(`/api/maps/${id}`)).headers.get('access-control-allow-origin'), '*');
   const csv = await get(`/api/maps/${id}.csv`); assert.match(csv.headers.get('content-disposition'), /My-map\.csv/);
   const text = await csv.text(); assert.match(text, /^name,form,ruler,part_of,area_km2/); assert.match(text, /# Borders: Cliopatria/);
   const project = await (await get(`/api/maps/${id}.json`)).json(); assert.equal(project.atlasYear, 1900); assert.equal(project.viewOnly, undefined);
-  assert.equal((await get(`/api/maps/${'c'.repeat(20)}.csv`)).status, 404); assert.equal((await get(`/api/maps/${id}.exe`)).status, 404);
+  assert.equal((await get(`/api/maps/${id}.exe`)).status, 404);
+  // Maps of data have a CSV too, as in the app.
+  const keep = async (key, map) => { stored.set(key.repeat(20), { value: JSON.stringify({ state: await encodeState(map) }), metadata: { renewed: 9e9 } }); return (await get(`/api/maps/${key.repeat(20)}.csv`)).text(); };
+  assert.equal(await keep('e', { destination: 'create', data: { FRA: { color: '#ff0000', fields: [{ k: 'Tea', v: '2' }] } }, timeline: {} }), 'region,color,Tea\nFRA,#ff0000,2');
+  assert.match(await keep('f', { destination: 'create', data: {}, timeline: { label: 'P', years: ['2000'], values: { FRA: { 2000: '5' } }, series: { P: { years: ['2000'], values: { FRA: { 2000: '5' } } } } } }), /\nFRA,,P,,2000,5,/);
 
   assert.equal(writes.at(-1).expirationTtl, 400 * 86400);
   const count = writes.length; await openMap(env.MAPS, id); assert.equal(writes.length, count, 'a recent map is not rewritten');

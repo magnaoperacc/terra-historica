@@ -127,6 +127,12 @@ export default function Support({ path }) {
               Choose a period there to go to it. A search for a state that is not on the map moves to the nearest
               year when it was.
             </p>
+            <h3>Water that changed</h3>
+            <p>
+              Coasts, lakes and rivers follow the year where the change is large and well recorded. The
+              Aral Sea shrinks from 1970, the Salton Sea appears in 1905, and reservoirs appear with
+              their dams.
+            </p>
             <h3>Reading the borders with care</h3>
             <ul>
               {ATLAS_LIMITS.map((text) => <li key={text}>{text}</li>)}
@@ -404,14 +410,16 @@ CHN,14687744000000,17820460000000,17881782000000`}</pre>
               <li><strong>A year</strong>: &ldquo;Show the world in 1500, colored by empire.&rdquo;</li>
               <li><strong>A state</strong>: &ldquo;Show the Mongol Empire at its height.&rdquo; The map opens on the year it was largest, framed on it.</li>
               <li><strong>An answer</strong>: &ldquo;Who ruled Egypt in 1200?&rdquo; or &ldquo;When was Prussia on the map?&rdquo;</li>
+              <li><strong>What happened</strong>: &ldquo;Which borders changed in 1919?&rdquo; or &ldquo;What were the main events of the 15th century?&rdquo;</li>
+              <li><strong>What a state held</strong>: &ldquo;Which territories did Portugal own in 1600?&rdquo;</li>
+              <li><strong>Your map</strong>: give the assistant a history map you shared, or a project file you downloaded, and ask what it shows or ask for a change.</li>
               <li><strong>A file</strong>: &ldquo;Make a GIF of these borders from 1900 to 1950.&rdquo; Images, animations and web pages are deleted after a week, and only so many can be made each day.</li>
               <li><strong>Your own numbers</strong>: these open in Terra Cognita, which can draw each year from 1900 with the borders of that year.</li>
             </ul>
             <p>
               Where the assistant supports it, the map opens beside the chat. You always get a link too,
               which opens the map view-only. Choose <strong>Make an editable copy</strong> to work on it
-              yourself. Ask for a change and you get a new link; the old one keeps showing the old map. You
-              can also give the assistant a history map you shared from the app.
+              yourself. Ask for a change and you get a new link; the old one keeps showing the old map.
             </p>
             <h3>If you connected before</h3>
             <p>
