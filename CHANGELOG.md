@@ -6,6 +6,7 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ### Fixed
 
+- **Countries shown as someone else's.** Persia and the Dutch East Indies no longer trade names in 1895 to 1897. Poland, Czechoslovakia, Hungary, Romania and Bulgaria are no longer Soviet after the war, Czechoslovakia is no longer Soviet from 1969 to 1990, Afghanistan stays whole from 1979 to 1991, and Iraq is not American from 2006 to 2013. Nagorno-Karabakh is Azerbaijan's from 2023, Antofagasta is Chile's from 1885, and Arunachal Pradesh is not Bhutan's in 1939 to 1952.
 - **One color no longer covers the world from 1963 to 1966.** A scrap of Morocco's outline near Ceuta had no land left in it, and the map filled the whole world with Morocco's color. The atlas build now drops such scraps.
 - **Ceuta and Melilla are Spain's from 1963 to 1975.** The source files them under Zanzibar, which also kept the sultanate on the map until 1975. It now leaves the map after 1966.
 

@@ -137,6 +137,101 @@
         "https://history.state.gov/historicaldocuments/frus1940v01/ch6",
         "https://encyclopedia.ushmm.org/content/en/article/the-netherlands"
       ]
+    },
+    {
+      "from": 1895,
+      "to": 1897,
+      "source_year": 1898,
+      "names": ["Qajar Dynasty", "Dutch East Indies"],
+      "reason": "The source's 1895-1897 records have these two names exchanged, so that Persia is filed as the Dutch East Indies and Java as the Qajar Dynasty. Its 1898 records have the same outline of Persia under the right name, and very nearly the same Indies.",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Qajar_Iran",
+        "https://en.wikipedia.org/wiki/Dutch_East_Indies"
+      ]
+    },
+    {
+      "from": 1945,
+      "to": 1952,
+      "source_year": 1953,
+      "names": ["Republic of Poland"],
+      "reason": "The source files Poland under the Soviet Union until 1953. Its government was recognized by the United States and the United Kingdom on 5 July 1945. Uses the source's first postwar outline of Poland, which its later records keep. It does not say how free that government was.",
+      "evidence": [
+        "https://www.trumanlibrary.gov/library/public-papers/77/statement-president-announcing-establishment-diplomatic-relations-new"
+      ]
+    },
+    {
+      "from": 1949,
+      "to": 1952,
+      "source_year": 1953,
+      "names": ["Union of Soviet Socialist Republics"],
+      "reason": "The Soviet outline without Poland, to go with the entry above. In 1945-1948 the source's own records stay, since they also hold the occupation zones; the states restored in them are cut out.",
+      "evidence": [
+        "https://www.trumanlibrary.gov/library/public-papers/77/statement-president-announcing-establishment-diplomatic-relations-new"
+      ]
+    },
+    {
+      "from": 1945,
+      "to": 1946,
+      "source_year": 1947,
+      "names": ["Czechoslovakia", "Hungary", "Kingdom of Romania", "Kingdom of Bulgaria"],
+      "reason": "The source files these states under the Soviet Union in 1945 and 1946, and as themselves from 1947. Soviet troops were there, but Czechoslovakia was one of the Allies, and the others signed the 1947 peace treaties as states. Uses the 1947 outlines.",
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1945v05/ch12",
+        "https://history.state.gov/historicaldocuments/frus1946v04"
+      ]
+    },
+    {
+      "from": 1969,
+      "to": 1990,
+      "source_year": 1968,
+      "names": ["Czechoslovakia", "Union of Soviet Socialist Republics"],
+      "reason": "The source files Czechoslovakia under the Soviet Union from the invasion of August 1968 until 1991, and from 1979 parts of Afghanistan too. Neither was annexed. The 1968 Soviet outline is the same as that of 1953 and has neither in it.",
+      "evidence": [
+        "https://history.state.gov/milestones/1961-1968/soviet-invasion-czechoslavkia",
+        "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan"
+      ]
+    },
+    {
+      "from": 1979,
+      "to": 1991,
+      "source_year": 1978,
+      "names": ["Republic of Afghanistan", "Afghanistan", "Mujahideen"],
+      "reason": "The source divides Afghanistan between the Soviet Union and the resistance. The state went on, under the government in Kabul, until that fell in April 1992. Uses the whole 1978 outline, and does not show who held which district.",
+      "evidence": [
+        "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan"
+      ]
+    },
+    {
+      "from": 2006,
+      "to": 2013,
+      "source_year": 2014,
+      "names": ["United States of America", "Republic of Iraq"],
+      "reason": "The source files Iraq under the United States in these years. Security Council Resolution 1546 has the occupation end and Iraq reassert its full sovereignty by 30 June 2004. The United States outline of 2014 is the same as that of 2005.",
+      "evidence": [
+        "https://digitallibrary.un.org/record/523025"
+      ]
+    },
+    {
+      "from": 2023,
+      "to": 2026,
+      "source_year": 2024,
+      "names": ["Republic of Azerbaijan"],
+      "priority": 100,
+      "reason": "Show Nagorno-Karabakh and the districts around it as Azerbaijan's from 2023, when it took control of what it had not in 2020. The source gives them to Armenia to the end. The outline is completed by the azerbaijan addition in territories.json, and has precedence over the source's Armenia. The districts Azerbaijan regained in 2020 still show as Armenia's in 2020-2022, for which the source has no outline.",
+      "evidence": [
+        "https://www.aljazeera.com/news/2023/10/1/un-team-in-nagorno-karabakh-a-first-in-30-years-as-ethnic-armenians-flee",
+        "https://www.pbs.org/newshour/world/talks-on-fate-of-nagorno-karabakh-begin-as-azerbaijan-claims-full-control-of-that-region"
+      ]
+    },
+    {
+      "from": 1939,
+      "to": 1952,
+      "source_year": 1938,
+      "names": ["Kingdom of Bhutan"],
+      "reason": "The source's 1939-1952 Bhutan takes in most of what is now Arunachal Pradesh, which its records before and after give to India. Uses the 1938 outline. The arunachal claim in territories.json gives the land back.",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/North-East_Frontier_Agency"
+      ]
     }
   ],
   "names": {
