@@ -46,7 +46,14 @@ const forbiddenKeys = new Set(['__proto__', 'constructor', 'prototype']);
 const plainObject = (value) => value !== null && typeof value === 'object'
   && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 
-/** Remove unsafe keys throughout both imported projects and decoded links. */
+const SOURCE_LINKS = ['url', 'termsUrl', 'apiUrl', 'licenseUrl'];
+/** A map may come from anyone, and its source links are there to be clicked: `javascript:` must not run. */
+function isWebAddress(value) {
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return false;
+  try { return new URL(value).protocol === 'https:'; } catch { return false; }
+}
+
+/** Remove unsafe keys and source links throughout both imported projects and decoded links. */
 export function sanitizePayload(payload) {
   if (!plainObject(payload)) throw new Error('The project must be an object.');
   const requireObject = (value, label) => {
@@ -73,7 +80,7 @@ export function sanitizePayload(payload) {
   if (safe.atlasYear !== undefined) safe.atlasYear = clampAtlasYear(safe.atlasYear);
   if (safe.atlasView !== undefined) safe.atlasView = normalizeAtlasView(safe.atlasView);
   const source = (value) => plainObject(value) && typeof value.kind === 'string'
-    ? { ...value, kind: value.kind, name: typeof value.name === 'string' ? value.name : '' } : null;
+    ? { ...Object.fromEntries(Object.entries(value).filter(([key, entry]) => !SOURCE_LINKS.includes(key) || isWebAddress(entry))), kind: value.kind, name: typeof value.name === 'string' ? value.name : '' } : null;
   safe.sources = {
     data: source(safe.sources?.data),
     series: Object.fromEntries(Object.entries(plainObject(safe.sources?.series) ? safe.sources.series : {})
