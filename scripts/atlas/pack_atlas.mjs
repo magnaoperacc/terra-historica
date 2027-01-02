@@ -17,6 +17,7 @@ import { createReadStream, readFileSync, writeFileSync, mkdirSync } from 'node:f
 import { createInterface } from 'node:readline';
 import { packOutlines, readOutlines } from '../../src/atlas/outlines.js';
 import { straighten } from './straighten.mjs';
+import { dropHollow } from './hollow.mjs';
 import { colorAtlas } from './color_atlas.mjs';
 import { inlandLines } from '../../src/atlas/frames.js';
 import { resolve } from 'node:path';
@@ -51,7 +52,7 @@ function pack(features, weight, grid) {
 
 /** Simplify, quantize, and store the outlines the short way. */
 function finish({ inland, ...raw }, weight, grid) {
-  const topo = quantize(straighten(simplify(presimplify(raw), weight)), grid);
+  const topo = dropHollow(quantize(straighten(simplify(presimplify(raw), weight)), grid));
   topo.inland = inland;
   topo.outlines = packOutlines(topo.objects.shapes.geometries);
   topo.objects = {};

@@ -7,6 +7,7 @@ import { buildAtlasColorModel } from '../src/atlas/colors.js';
 import { ATLAS_END, ATLAS_LENSES, ATLAS_START, DEFAULT_ATLAS_VIEW, ERA, SOURCE_END, TERRITORY_MODES, colonyShade, normalizeAtlasView, territoryMode } from '../src/atlas/model.js';
 import { ATLAS_SOURCES, resolveAtlasYear } from '../src/atlas/sources.js';
 import { getMapPalette } from '../src/palette.js';
+import { dropHollow, isHollow } from '../scripts/atlas/hollow.mjs';
 
 const file = name => new URL(`../${name}`, import.meta.url);
 const text = name => readFileSync(file(name), 'utf8');
@@ -116,6 +117,30 @@ assert.match(holder(1806, -93.2, 46.32), /^United States/, 'a post in Minnesota'
 for (let year = 1783; year <= 1795; year++) {
   assert.match(holder(year, -85.28, 41.1), /^United States/, `Miami's town in ${year}`);
   if (year >= 1794) assert.match(holder(year, -83.5, 41.49), /^United States/, `Fort Miami in ${year}`);
+}
+// The source files Ceuta and Melilla under Zanzibar. They were Spain's.
+for (let year = 1963; year <= 1975; year++) {
+  for (const [lng, lat, place] of [[-5.31, 35.88, 'Ceuta'], [-2.95, 35.28, 'Melilla']]) assert.equal(holder(year, lng, lat), 'Francoist Spain', `${place} in ${year}`);
+  assert.match(holder(year, 39.35, -6.1), year < 1967 ? /^Sultanate of Zanzibar$/ : /^Tanzania$/, `Zanzibar in ${year}`);
+  assert.equal(atlas.frame(year).regions.some(r => r.name === 'Sultanate of Zanzibar'), year < 1967, `the sultanate in ${year}`);
+}
+// A polygon with no land left between its outer ring and its holes has a
+// negative area, and d3 fills the whole world with it. Morocco had one in 1963.
+for (const topology of [json(packed[0]), json(packed[2]).topology]) {
+  const shapeOf = readOutlines(topology.outlines), seen = new Set();
+  for (const [id, ...numbers] of topology.outlines.shapes) {
+    const shape = shapeOf(id);
+    numbers.forEach((n, i) => {
+      if (seen.has(n)) return;
+      seen.add(n);
+      assert.ok(!isHollow(topology, shape.arcs[i]), `outline ${id} has land in every polygon`);
+    });
+  }
+}
+{
+  const arcs = [[[0, 0], [1, 0], [1, 1], [0, 0]], [[0, 0], [3, 0], [3, 3], [0, 0]]], big = [[1], [0]], hollow = [[0], [1]];
+  const geometries = dropHollow({ type: 'Topology', arcs, objects: { shapes: { geometries: [{ type: 'MultiPolygon', id: 7, arcs: [big, hollow] }, { type: 'Polygon', id: 8, arcs: big }] } } }).objects.shapes.geometries;
+  assert.deepEqual(geometries.map(g => g.arcs), [[big], big], 'only a polygon with no land is dropped');
 }
 // Outlines that overlap by a sliver still join into closed rings.
 {
