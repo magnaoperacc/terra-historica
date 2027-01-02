@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FEATURE_FLAGS } from '../../featureFlagDefinitions.js';
 import { applyFeatureFlags } from '../../features.js';
 import { SearchSelect } from '../common/SearchSelect.jsx';
+import { CopyableBlock, CopyButton } from '../common/CopyButton.jsx';
 import './adminPortal.css';
 
 export default function AdminPortal() {
@@ -77,12 +78,12 @@ export default function AdminPortal() {
       }); }}>
         <SearchSelect label="Change type" value={kind} onChange={setKind} options={[{ value: 'config', label: 'Configuration' }, { value: 'file', label: 'File upload' }]} />
         <label>Production key / file name<input value={key} onChange={event => setKey(event.target.value)} pattern="[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}" maxLength={100} required /></label>
-        {kind === 'config' ? <label>Configuration (JSON)<textarea rows={5} value={value} onChange={event => setValue(event.target.value)} /></label> : <label>File (up to 10 MiB)<input type="file" onChange={event => setFile(event.target.files[0])} required /></label>}
+        {kind === 'config' ? <label>Configuration (JSON)<span className="copyable-block"><textarea rows={5} value={value} onChange={event => setValue(event.target.value)} /><CopyButton text={value} /></span></label> : <label>File (up to 10 MiB)<input type="file" onChange={event => setFile(event.target.files[0])} required /></label>}
         <button className="btn primary" disabled={busy}>Save to staging</button>
       </form><h2>Pending changes</h2><button className="btn" disabled={busy} onClick={() => run(refresh)}>Refresh</button>
       {!staged.items.length && <p>No pending changes.</p>}
       {staged.items.map(item => <article key={item.id}><h3>{item.key}</h3><p>{item.kind} · {new Date(item.stagedAt).toLocaleString()}</p>
-        {item.kind === 'config' && <pre>{JSON.stringify(item.value, null, 2)}</pre>}
+        {item.kind === 'config' && <CopyableBlock text={JSON.stringify(item.value, null, 2)} />}
         <button className="btn primary" disabled={busy} onClick={() => run(async () => { await api('push', { ids: [item.id] }); await refresh(); setMessage(`${item.key} pushed to production.`); })}>Push to Production</button>
       </article>)}<h2>Production releases</h2>
       {!staged.pushes.length && <p>No releases yet.</p>}

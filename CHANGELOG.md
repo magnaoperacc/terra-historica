@@ -2,6 +2,12 @@
 
 What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
+## January 1, 2027
+
+### Added
+
+- **Copy buttons.** Support examples, MCP addresses, the offline build command, staged admin JSON, and a share link that could not be copied automatically now have a copy control. It copies the exact text and confirms with Copied.
+
 ## December 31, 2026
 
 ### Added
