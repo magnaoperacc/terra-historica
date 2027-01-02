@@ -28,9 +28,16 @@
     { "id": "crimea", "from": 1991, "into": "Ukraine", "codes": ["UA-43", "UA-40"],
       "basis": "UN General Assembly Resolution 68/262. The source's outline of Ukraine stops short of the Kerch cape, which left it to Russia, and of the eastern Syvash shore. Crimea and Sevastopol are joined to it whole." },
     { "id": "taman", "from": 1992, "into": "Russian Federation", "codes": ["RU-KDA"], "box": [36.4, 44.9, 37.0, 45.6],
-      "basis": "The Russian shore of the Kerch Strait. The source leaves it blank, and it would otherwise go to the nearest outline, Crimea's." }
+      "basis": "The Russian shore of the Kerch Strait. The source leaves it blank, and it would otherwise go to the nearest outline, Crimea's." },
+    { "id": "antofagasta", "from": 1885, "into": "Republic of Chile", "codes": ["CL-AN"],
+      "basis": "Chile occupied the Bolivian coast in 1879, governed it under the truce of Valparaíso, 4 April 1884, and was ceded it by the treaty of 20 October 1904. The source leaves it Bolivian until 1905, and its interior after that. 1885 is the first year of the source's record of Chile after the war." },
+    { "id": "azerbaijan", "from": 2024, "into": "Republic of Azerbaijan", "codes": ["AZE"],
+      "basis": "Nagorno-Karabakh and the districts around it, which Azerbaijan has held whole since September 2023. The source's last record, 2024, gives them to Armenia. An entry in corrections.json uses the completed outline for 2023 as well, and puts it before Armenia's." }
   ],
   "claims": [
+    { "id": "arunachal", "from": 1939, "to": 1950, "into": ["British Raj", "Republic of India"],
+      "areas": [{ "codes": ["IN-AR"] }],
+      "basis": "The North-East Frontier Tracts, administered with Assam, south of the McMahon Line of 1914. The source gives them to Bhutan in these years only; corrections.json takes them off it. Tawang stays Tibet's, as the source has it, until 1951." },
     { "id": "british-ruperts-land", "from": 1713, "to": 1820, "into": ["British Colonial Empire"],
       "areas": [{ "set": "rupert_canada", "inside": "ruperts" }],
       "basis": "Hudson's Bay Company charter, 1670; France gave up its rival claim in the Treaty of Utrecht, 1713." },

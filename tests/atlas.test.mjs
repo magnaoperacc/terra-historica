@@ -143,6 +143,20 @@ for (const [lng, lat] of [[5, 52.85], [5.05, 52.75], [4.8, 52.8], [5.32, 53.024]
   assert.equal(holder(1941, lng, lat), 'Nazi Germany', `1941 at ${lng}, ${lat}`);
 }
 
+// States the source files under someone else: an army's presence, or a mistake.
+// Neighbours who must keep their own land are here too.
+for (const [from, to, lng, lat, name, place] of [
+  [1886, 1923, 51.4, 35.7, /^Qajar Dynasty$/, 'Tehran'], [1886, 1941, 106.8, -6.3, /^Dutch East Indies$/, 'Batavia'],
+  [1945, 2026, 21, 52.2, /^Republic of Poland$/, 'Warsaw'], [1945, 1990, 24, 49.8, /Soviet/, 'Lviv'],
+  [1945, 1992, 14.4, 50.1, /^Czechoslovakia$/, 'Prague'], [1945, 1992, 17.1, 48.2, /^Czechoslovakia$/, 'Bratislava'],
+  [1945, 1955, 19.05, 47.5, /^Hungar/, 'Budapest'], [1945, 1989, 26.1, 44.4, /Romania$/, 'Bucharest'], [1945, 1989, 23.3, 42.7, /Bulgaria$/, 'Sofia'],
+  [1978, 1986, 69.2, 34.5, /^Democratic Republic of Afghanistan$/, 'Kabul'], [1978, 1991, 68.9, 36.7, /Afghanistan$/, 'Kunduz'], [1978, 1991, 62.2, 34.3, /Afghanistan$/, 'Herat'],
+  [1961, 2026, 44.4, 33.3, /Iraq/, 'Baghdad'], [2023, 2026, 46.75, 39.82, /^Republic of Azerbaijan$/, 'Stepanakert'], [2023, 2026, 46.04, 40.1, /^Republic of Azerbaijan$/, 'Kalbajar'],
+  [1992, 2026, 44.5, 40.2, /^Republic of Armenia$/, 'Yerevan'], [1992, 2026, 46.4, 39.2, /^Republic of Armenia$/, 'Kapan'],
+  [1914, 2026, 94, 28.6, /^(British Raj|Republic of India)$/, 'the Siang valley'], [1914, 2026, 89.6, 27.5, /^Kingdom of Bhutan$/, 'Thimphu'],
+  [1886, 2026, -69, -23.5, /^Republic of Chile$/, 'Antofagasta'], [1886, 2026, -66.8, -20.5, /Bolivia/, 'Uyuni']
+]) for (let year = from; year <= to; year++) assert.match(holder(year, lng, lat) || 'nobody', name, `${place} in ${year}`);
+
 // --- land a polity owned is its owner's, whether or not it was settled --------
 const owned = (year, lng, lat) => {
   const inside = r => r.feature.geometry.coordinates.some(([outer, ...holes]) => inRing(outer, lng, lat) && !holes.some(h => inRing(h, lng, lat)));

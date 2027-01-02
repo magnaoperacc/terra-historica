@@ -4,6 +4,10 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ## January 2, 2027
 
+### Fixed
+
+- **Countries shown as someone else's.** Persia and the Dutch East Indies no longer trade names in 1895 to 1897. Poland, Czechoslovakia, Hungary, Romania and Bulgaria are no longer Soviet after the war, Czechoslovakia is no longer Soviet from 1969 to 1990, Afghanistan stays whole from 1979 to 1991, and Iraq is not American from 2006 to 2013. Nagorno-Karabakh is Azerbaijan's from 2023, Antofagasta is Chile's from 1885, and Arunachal Pradesh is not Bhutan's in 1939 to 1952.
+
 ### Security
 
 - A map from someone else can no longer carry a source link that runs code or opens anything but an `https` address.
