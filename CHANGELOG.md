@@ -4,6 +4,11 @@ What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
 ## January 2, 2027
 
+### Fixed
+
+- **One color no longer covers the world from 1963 to 1966.** A scrap of Morocco's outline near Ceuta had no land left in it, and the map filled the whole world with Morocco's color. The atlas build now drops such scraps.
+- **Ceuta and Melilla are Spain's from 1963 to 1975.** The source files them under Zanzibar, which also kept the sultanate on the map until 1975. It now leaves the map after 1966.
+
 ### Security
 
 - A map from someone else can no longer carry a source link that runs code or opens anything but an `https` address.
