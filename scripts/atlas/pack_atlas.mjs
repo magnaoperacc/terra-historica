@@ -101,7 +101,7 @@ if (command === 'inputs') {
   // Present-day outlines that data/atlas/territories.json is built from.
   const states = read(resolve(ROOT, 'public/data/ne_10m_admin_1_states_provinces_sharp.topo.json'));
   const areas = [
-    ...feature(states, Object.values(states.objects)[0]).features.filter(f => /^((US|CA)-[A-Z]{2}|UA-4[03]|RU-KDA|CL-AN|IN-AR)$/.test(f.properties.iso_3166_2)).map(f => [f.properties.iso_3166_2, f.geometry]),
+    ...feature(states, Object.values(states.objects)[0]).features.filter(f => /^((US|CA)-[A-Z]{2}|UA-4[03]|RU-KDA|CL-AN|IN-AR|ES-CE|ES-ML)$/.test(f.properties.iso_3166_2)).map(f => [f.properties.iso_3166_2, f.geometry]),
     ...countries.filter(f => ['AUS', 'NZL', 'GRL', 'CHN', 'RUS', 'AZE'].includes(codeOf(f))).map(f => [codeOf(f), f.geometry])
   ].map(([code, geometry]) => ({ type: 'Feature', properties: { code }, geometry }));
   writeFileSync(resolve(target, 'areas.json'), JSON.stringify({ type: 'FeatureCollection', features: areas }));

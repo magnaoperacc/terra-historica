@@ -29,6 +29,8 @@
       "basis": "UN General Assembly Resolution 68/262. The source's outline of Ukraine stops short of the Kerch cape, which left it to Russia, and of the eastern Syvash shore. Crimea and Sevastopol are joined to it whole." },
     { "id": "taman", "from": 1992, "into": "Russian Federation", "codes": ["RU-KDA"], "box": [36.4, 44.9, 37.0, 45.6],
       "basis": "The Russian shore of the Kerch Strait. The source leaves it blank, and it would otherwise go to the nearest outline, Crimea's." },
+    { "id": "ceuta", "from": 1963, "into": "Francoist Spain", "codes": ["ES-CE", "ES-ML"],
+      "basis": "The source draws Ceuta a few kilometres south of where it is, which left part of the city to Morocco. The cities are joined whole to the outlines the splits below give back to Spain." },
     { "id": "antofagasta", "from": 1885, "into": "Republic of Chile", "codes": ["CL-AN"],
       "basis": "Chile occupied the Bolivian coast in 1879, governed it under the truce of Valparaíso, 4 April 1884, and was ceded it by the treaty of 20 October 1904. The source leaves it Bolivian until 1905, and its interior after that. 1885 is the first year of the source's record of Chile after the war." },
     { "id": "azerbaijan", "from": 2024, "into": "Republic of Azerbaijan", "codes": ["AZE"],
