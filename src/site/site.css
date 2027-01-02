@@ -201,6 +201,18 @@
   font-size: var(--cu-text-sm);
   line-height: var(--cu-leading-data);
 }
+.prose .copyable-block { margin: var(--cu-space-4) 0; }
+.prose .copyable-block pre { margin: 0; padding-right: 6.4rem; }
+.prose .copyable-block-code { display: inline-flex; width: fit-content; max-width: 100%; }
+.prose .copyable-block-inline { margin: 0 0.15em; }
+.prose .copyable-block-code code,
+.prose .copyable-block-inline code {
+  padding: 0.45em 6.4rem 0.45em 0.7em;
+  background: var(--cd-surface);
+  border: var(--cu-border-width) solid var(--cd-border);
+  border-radius: var(--cu-radius-md);
+  font-size: var(--cu-text-sm);
+}
 .prose .callout {
   padding: var(--cu-space-4);
   border-left: 3px solid var(--cu-warning);

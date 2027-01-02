@@ -30,7 +30,7 @@ function MetaFields({ meta, setMeta }) {
 }
 
 export function SharePanel({
-  onCopyLink, sharing = false, onSaveHTML, savingHTML = false, onExport, onCancelExport, onExportJSON, onExportCSV, exporting, progress, options, setOptions,
+  onCopyLink, sharing = false, copied = false, onSaveHTML, savingHTML = false, onExport, onCancelExport, onExportJSON, onExportCSV, exporting, progress, options, setOptions,
   urlExportEnabled = true, historical = false, timeline, view, readOnly, shareOptions, setShareOptions, meta, setMeta, credits = [], hasFocus = false, pixelExport = false, children
 }) {
   const timed = hasTimeline(timeline);
@@ -42,7 +42,7 @@ export function SharePanel({
       {urlExportEnabled && <div className="panel-section">
         <h3>Link</h3>
         <button className="btn wide" disabled={sharing} onClick={onCopyLink}>
-          {sharing ? 'Saving the map…' : shareOptions?.viewOnly ? '🔗 Copy view-only link' : '🔗 Copy shareable link'}
+          {sharing ? 'Saving the map…' : copied ? 'Copied' : shareOptions?.viewOnly ? '🔗 Copy view-only link' : '🔗 Copy shareable link'}
         </button>
         <div className="dim small">Saves a copy of this map and its data on our server. Anyone with the link can open it. It is deleted after at least a year without being opened, and you cannot delete it sooner.</div>
         {!readOnly && (

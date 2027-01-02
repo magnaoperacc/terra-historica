@@ -933,6 +933,94 @@ textarea { padding-block: var(--cu-space-2); }
 
 .toast:empty { padding: 0; border: 0; box-shadow: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Copy controls sit inside the block they copy, in both themes. */
+.copyable-block { position: relative; }
+.copyable-block pre,
+.copyable-block-code code,
+.copyable-block-inline code {
+  display: block;
+  margin: 0;
+  padding-right: 6.4rem;
+}
+.copyable-block-code,
+.copyable-block-inline {
+  display: inline-flex;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.copyable-block-code { margin: var(--cu-space-3) 0; }
+.copyable-block-code code,
+.copyable-block-inline code {
+  min-height: 2.5rem;
+  padding: 0.45em 6.4rem 0.45em 0.7em;
+  background: var(--cu-surface);
+  border: var(--cu-border-width) solid var(--cu-border);
+  border-radius: var(--cu-radius-md);
+  font-family: var(--cu-font-data);
+  font-size: var(--cu-text-sm);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.copyable-block-code .copy-btn,
+.copyable-block-inline .copy-btn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.copy-btn {
+  position: absolute;
+  top: var(--cu-space-2);
+  right: var(--cu-space-2);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.45rem;
+  color: var(--cu-text);
+  background: var(--cu-surface);
+  border: var(--cu-border-width) solid var(--cu-border);
+  border-radius: var(--cu-radius-sm);
+  box-shadow: var(--cu-shadow-sm);
+  cursor: pointer;
+}
+.copy-btn svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.copy-btn-label {
+  font-size: var(--cu-text-xs);
+  font-weight: var(--cu-font-weight-medium);
+}
+.copy-btn.copied {
+  color: var(--cu-success);
+  border-color: var(--cu-success);
+  background: var(--cu-accent-soft);
+}
+.copy-btn:focus-visible {
+  outline: 2px solid var(--cu-focus-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .copy-btn:hover { border-color: var(--cu-border-strong); background: var(--cu-surface-subtle); }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .copy-btn { min-width: 44px; min-height: 44px; padding: 0.55rem; }
+  .copyable-block pre,
+  .copyable-block-code code,
+  .copyable-block-inline code { padding-right: 6.6rem; }
+  .copyable-block-code,
+  .copyable-block-inline { width: 100%; }
+  .copyable-block-code code,
+  .copyable-block-inline code { min-height: 44px; width: 100%; }
+}
 .search-results [aria-selected="true"] { background: var(--cu-surface); outline: 2px solid currentColor; outline-offset: -2px; }
 .error-card { max-width: 34rem; margin: 15vh auto; padding: 2rem; }
 

@@ -31,6 +31,8 @@ import logoMarkDark from './assets/logo-mark-dark.svg';
 import { DESTINATION_PANELS, destinationFor } from './workspace.js';
 import { ProjectsMenu } from './ui/common/ProjectsMenu.jsx';
 import { HelpLink } from './ui/common/HelpLink.jsx';
+import { CopyableBlock } from './ui/common/CopyButton.jsx';
+import { copyText } from './copyText.js';
 import { CountryExplorer, ExplorerCountryDetail } from './ui/panels/CountryExplorer.jsx';
 import { sourceCredits, observationCSV } from './worldBank.js';
 import { normalizeDataset } from './datasets.js';
@@ -148,6 +150,7 @@ export default function App({ contribute = null }) {
   const [draggingFile, setDraggingFile] = useState(false);
   const dragDepth = useRef(0);
   const [pendingShare, setPendingShare] = useState(null);
+  const [shareCopied, setShareCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [drawing, setDrawing] = useState(false);
   const globeApi = useRef(null);
@@ -637,8 +640,11 @@ export default function App({ contribute = null }) {
         meta: shareOptions.viewOnly ? getState().shareMeta : null,
         interactiveTimeline: shareOptions.interactiveTimeline !== false
       });
-      await navigator.clipboard.writeText(url);
-      say(`${shareOptions.viewOnly ? 'View-only link' : 'Share link'} copied.`);
+      if (await copyText(url)) {
+        say(`${shareOptions.viewOnly ? 'View-only link' : 'Share link'} copied.`);
+        setShareCopied(true);
+        setTimeout(() => setShareCopied(false), 1500);
+      } else setPendingShare(url);
     } catch (e) {
       // Saving can outlast the moment in which a browser allows copying.
       if (url) setPendingShare(url);
@@ -1355,6 +1361,7 @@ export default function App({ contribute = null }) {
               savingHTML={savingHTML}
               onCopyLink={copyShareLink}
               sharing={sharing}
+              copied={shareCopied}
               onExport={exportImage}
               onCancelExport={cancelExport}
               onExportJSON={exportJSON}
@@ -1430,10 +1437,11 @@ export default function App({ contribute = null }) {
         onImportFile({ name, text: async () => text }, mode, true);
       }} />}
       {featureFlags.export_to_url && pendingShare && <WorkPanel title="Your share link is ready" onClose={() => setPendingShare(null)} className="share-warning">
+        <CopyableBlock kind="code" text={pendingShare} />
         <label className="control-label">Share link<input readOnly value={pendingShare} onFocus={event => event.target.select()} /></label>
         <button className="btn primary" onClick={async () => {
-          try { await navigator.clipboard.writeText(pendingShare); setPendingShare(null); say('Share link copied.'); }
-          catch { say('Could not copy automatically. Select the link and copy it.'); }
+          if (await copyText(pendingShare)) { setPendingShare(null); say('Share link copied.'); }
+          else say('Could not copy automatically. Select the link and copy it.');
         }}>Copy link</button>
       </WorkPanel>}
 

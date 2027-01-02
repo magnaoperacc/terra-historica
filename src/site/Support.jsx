@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { SitePage, SiteLink } from './SiteChrome.jsx';
 import { ATLAS_LIMITS } from '../atlas/sources.js';
 import { CONTACT_LINKS } from './contact.js';
+import { CopyableBlock } from '../ui/common/CopyButton.jsx';
 
 const SECTIONS = [
   ['getting-started', 'Getting started'],
@@ -183,10 +184,10 @@ export default function Support({ path }) {
 
           <Section id="importing" title="CSV and JSON import">
             <p>Open <strong>Create → Data</strong> and choose <strong>Import CSV or JSON</strong>, drop a file on the map, or use <strong>Paste data</strong>. A simple file has one row per region:</p>
-            <pre>{`code,GDP
+            <CopyableBlock text={`code,GDP
 USA,29298013000000
 CAN,2242182000000
-Japan,4204494000000`}</pre>
+Japan,4204494000000`} />
             <h3>Check the columns</h3>
             <p>
               A CSV opens a preview first, with the number of rows that matched and a role for
@@ -233,10 +234,10 @@ Japan,4204494000000`}</pre>
               straight back in with your History, Explore and Create maps. You can also write region
               data by hand, using codes rather than names:
             </p>
-            <pre>{`{
+            <CopyableBlock text={`{
   "USA": { "fields": [{ "k": "GDP", "v": "$27.4T" }] },
   "CAN": { "color": "#c0392b" }
-}`}</pre>
+}`} />
             <p>
               JSON replaces rather than adds: hand-written data replaces your region data, and a
               project file replaces the whole open project. Choose <strong>New project</strong> in the
@@ -246,9 +247,9 @@ Japan,4204494000000`}</pre>
 
           <Section id="points" title="Latitude and longitude points">
             <p>A CSV with latitude and longitude columns adds dots to the map and the globe:</p>
-            <pre>{`name,lat,lng,size,color
+            <CopyableBlock text={`name,lat,lng,size,color
 Nairobi,-1.29,36.82,8,#1f77b4
-Lima,-12.05,-77.04,5,#e76f51`}</pre>
+Lima,-12.05,-77.04,5,#e76f51`} />
             <ul>
               <li>The coordinates must be decimal degrees, in columns named <code>lat</code> or <code>latitude</code> and <code>lng</code>, <code>lon</code>, or <code>longitude</code>. Columns with other names can be given the role in the preview.</li>
               <li><code>name</code>, <code>size</code> (2 to 30), and <code>color</code> (a six-digit hex code) are optional.</li>
@@ -297,9 +298,9 @@ Lima,-12.05,-77.04,5,#e76f51`}</pre>
 
           <Section id="timelines" title="Timelines">
             <p>A timeline is one wide CSV: the region down the first column, the year across the top row.</p>
-            <pre>{`GDP (current US$),2020,2021,2022
+            <CopyableBlock text={`GDP (current US$),2020,2021,2022
 USA,21375281000000,23725645000000,26054614000000
-CHN,14687744000000,17820460000000,17881782000000`}</pre>
+CHN,14687744000000,17820460000000,17881782000000`} />
             <ul>
               <li>Import it like any other CSV. A header row that is mostly four-digit years, with at least two of them, is read as a timeline.</li>
               <li>The top-left cell names the series. A general heading such as <code>Country Code</code> is ignored, and the series is called “Value”.</li>
@@ -400,7 +401,7 @@ CHN,14687744000000,17820460000000,17881782000000`}</pre>
               connectors make maps for you, here and in <a href="https://terracognita.magnaopera.cc/">Terra
               Cognita</a>. Add a custom connector with this address, then ask for a map:
             </p>
-            <p><code>https://terracognita.magnaopera.cc/mcp</code></p>
+            <CopyableBlock kind="code" text="https://terracognita.magnaopera.cc/mcp" />
             <p>
               No account or key is needed. Setup for each assistant, and a reference for every tool, is on
               the <a href="https://terracognita.magnaopera.cc/docs/mcp">Terra Suite MCP documentation</a> page.
@@ -424,7 +425,7 @@ CHN,14687744000000,17820460000000,17881782000000`}</pre>
             <h3>If you connected before</h3>
             <p>
               Terra Historica used to have its own server
-              at <code>https://terrahistorica.magnaopera.cc/mcp</code>, which could not use the historical
+              at <CopyableBlock kind="inline" text="https://terrahistorica.magnaopera.cc/mcp" />, which could not use the historical
               atlas. That address now reaches the Terra Suite MCP. Remove the connector and add it again to
               get the new tools.
             </p>
@@ -457,7 +458,7 @@ CHN,14687744000000,17820460000000,17881782000000`}</pre>
             </p>
             <p>
               Developers with the source code can build the whole workspace as one HTML file that
-              works without a connection, using <code>npm run build:offline</code>.
+              works without a connection, using <CopyableBlock kind="inline" text="npm run build:offline" />.
             </p>
           </Section>
 
