@@ -34,3 +34,9 @@ const ordinary = await decodeState(await encodeState({ data: {}, destination: 'c
 assert.equal(ordinary.detail, 'provinces'); assert.equal(ordinary.atlasYear, undefined);
 assert(sanitizePayload({ data: {}, workspaceScenes: { history: { data: {} }, other: { data: {} } } }).workspaceScenes.history);
 console.log('PASS shared years of history');
+
+// Links come with the map, so anyone can write one. Only web addresses may be opened.
+const linked = (url) => sanitizePayload({ sources: { series: { GDP: { kind: 'world-bank', code: 'X', url, termsUrl: url, apiUrl: url } } } }).sources.series.GDP;
+for (const bad of ['javascript:alert(1)', 'java\nscript:alert(1)', 'data:text/html,x', 'http://a.example', 7]) assert.deepEqual(linked(bad), { kind: 'world-bank', code: 'X', name: '' }, String(bad));
+assert.equal(linked('https://data.worldbank.org/indicator/X').url, 'https://data.worldbank.org/indicator/X');
+console.log('PASS addresses in a map that are not web addresses are dropped');

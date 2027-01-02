@@ -2,6 +2,12 @@
 
 What changed in Terra Historica, newest first. Dates are Las Vegas time.
 
+## January 2, 2027
+
+### Security
+
+- A map from someone else can no longer carry a source link that runs code or opens anything but an `https` address.
+
 ## January 1, 2027
 
 ### Added
